@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — NEXUS AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>.tabular-nums { font-variant-numeric: tabular-nums; }</style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12 pb-6 border-b border-light-outline">
+    <p class="font-label text-label-sm text-light-text-muted mb-2">NEXUS AI Component Kit</p>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Table</h1>
+    <p class="text-body-md text-light-text-secondary">
+      Generous, breathable editorial data tables with clean hairline dividers and tabular numerals.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <!-- COMPONENT: table-standard -->
+    <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md border border-light-outline bg-light-surface-elevated overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-light-outline bg-light-surface">
+            <th scope="col" class="px-6 py-3.5 text-label-sm text-light-text-secondary font-medium">
+              <span data-design-text-token="label-sm">Invoice</span>
+            </th>
+            <th scope="col" class="px-6 py-3.5 text-label-sm text-light-text-secondary font-medium">
+              <span data-design-text-token="label-sm">Vendor</span>
+            </th>
+            <th scope="col" class="px-6 py-3.5 text-label-sm text-light-text-secondary font-medium text-right">
+              <span data-design-text-token="label-sm">Amount</span>
+            </th>
+            <th scope="col" class="px-6 py-3.5 text-label-sm text-light-text-secondary font-medium">
+              <span data-design-text-token="label-sm">Status</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline">
+          <tr class="hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-6 py-4 text-body-sm font-medium text-light-on-surface tabular-nums">INV-2026-0419</td>
+            <td class="px-6 py-4 text-body-md text-light-on-surface">Kestrel Cloud Infra</td>
+            <td class="px-6 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹4,18,500</td>
+            <td class="px-6 py-4">
+              <span class="inline-flex items-center gap-2 rounded-full bg-light-surface border border-light-outline-strong px-3 py-1 text-light-emerald">
+                <span class="h-2 w-2 rounded-full bg-light-emerald" aria-hidden="true"></span>
+                <span class="text-label-sm">Verified</span>
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</body>
+</html>

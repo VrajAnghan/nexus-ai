@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">AI Assistant</a>
+        <a href="Analytics.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../exports/Exports.html" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline px-3.5 py-1.5 text-label-sm text-light-on-surface hover:border-light-outline-strong">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">download</span>
+          <span>Export report</span>
+        </a>
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-12">
+
+    <!-- Page Header & Period Selector -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-light-outline">
+      <div>
+        <p class="font-editorial italic text-body-md text-light-text-secondary mb-1">Deterministic Financial Intelligence</p>
+        <h1 class="font-display text-display-lg text-light-on-surface">Spending &amp; GST Analytics</h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Reporting period">
+        <button type="button" data-period="6m" class="period-btn rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 text-label-sm">Last 6 months</button>
+        <button type="button" data-period="fy" class="period-btn rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">FY 2026–27</button>
+        <button type="button" data-period="q3" class="period-btn rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">Q3 only</button>
+      </div>
+    </section>
+
+    <!-- 4 Open Editorial KPIs -->
+    <section aria-label="Financial KPIs" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-light-outline">
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Total spend</span>
+        <span id="kpi-spend" class="font-display text-display-lg text-light-on-surface tabular-nums">₹48,92,410</span>
+        <span class="text-body-sm text-light-emerald">+11.4% vs prior period</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Input GST credit</span>
+        <span id="kpi-gst" class="font-display text-display-lg text-light-on-surface tabular-nums">₹7,46,300</span>
+        <span class="text-body-sm text-light-text-secondary">100% GSTR-2B matched</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Average approval time</span>
+        <span id="kpi-time" class="font-display text-display-lg text-light-on-surface tabular-nums">4.2 hrs</span>
+        <span class="text-body-sm text-light-emerald">1.8 hrs faster than Q2</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Approval rate</span>
+        <span id="kpi-rate" class="font-display text-display-lg text-light-on-surface tabular-nums">97.6%</span>
+        <span class="text-body-sm text-light-text-secondary">284 approved · 3 rejected</span>
+      </div>
+    </section>
+
+    <!-- Monthly Spending Trend (Clean Editorial SVG Chart) -->
+    <section class="rounded-md bg-light-surface-elevated border border-light-outline p-8">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Monthly spending &amp; invoice volume</h2>
+          <p class="text-body-sm text-light-text-secondary mt-1">Taxable base vs. GST across July – December 2026</p>
+        </div>
+        <div class="flex items-center gap-6 text-label-sm text-light-text-secondary">
+          <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-light-primary inline-block"></span>Taxable Spend</span>
+          <span class="inline-flex items-center gap-2"><span class="w-3 h-3 rounded-sm bg-light-outline-strong inline-block"></span>Input GST</span>
+        </div>
+      </div>
+
+      <div class="w-full overflow-x-auto">
+        <svg viewBox="0 0 880 280" class="w-full min-w-[600px] h-auto" role="img" aria-label="Monthly spending bar chart from July to December 2026">
+          <!-- Horizontal Hairline Grid -->
+          <line x1="60" y1="30" x2="850" y2="30" stroke="#E5E3DC" stroke-width="1" />
+          <line x1="60" y1="85" x2="850" y2="85" stroke="#E5E3DC" stroke-width="1" />
+          <line x1="60" y1="140" x2="850" y2="140" stroke="#E5E3DC" stroke-width="1" />
+          <line x1="60" y1="195" x2="850" y2="195" stroke="#E5E3DC" stroke-width="1" />
+          <line x1="60" y1="240" x2="850" y2="240" stroke="#CECBC2" stroke-width="1" />
+
+          <!-- Y-axis Labels -->
+          <text x="50" y="34" text-anchor="end" fill="#6F6E69" font-size="11" font-family="Plus Jakarta Sans">₹12L</text>
+          <text x="50" y="89" text-anchor="end" fill="#6F6E69" font-size="11" font-family="Plus Jakarta Sans">₹9L</text>
+          <text x="50" y="144" text-anchor="end" fill="#6F6E69" font-size="11" font-family="Plus Jakarta Sans">₹6L</text>
+          <text x="50" y="199" text-anchor="end" fill="#6F6E69" font-size="11" font-family="Plus Jakarta Sans">₹3L</text>
+          <text x="50" y="244" text-anchor="end" fill="#6F6E69" font-size="11" font-family="Plus Jakarta Sans">₹0</text>
+
+          <!-- July -->
+          <rect x="105" y="128" width="44" height="112" rx="4" fill="#141414" />
+          <rect x="155" y="214" width="24" height="26" rx="4" fill="#CECBC2" />
+          <text x="142" y="264" text-anchor="middle" fill="#52514E" font-size="12" font-family="Plus Jakarta Sans">Jul</text>
+
+          <!-- August -->
+          <rect x="230" y="110" width="44" height="130" rx="4" fill="#141414" />
+          <rect x="280" y="210" width="24" height="30" rx="4" fill="#CECBC2" />
+          <text x="267" y="264" text-anchor="middle" fill="#52514E" font-size="12" font-family="Plus Jakarta Sans">Aug</text>
+
+          <!-- September -->
+          <rect x="355" y="122" width="44" height="118" rx="4" fill="#141414" />
+          <rect x="405" y="212" width="24" height="28" rx="4" fill="#CECBC2" />
+          <text x="392" y="264" text-anchor="middle" fill="#52514E" font-size="12" font-family="Plus Jakarta Sans">Sep</text>
+
+          <!-- October -->
+          <rect x="480" y="92" width="44" height="148" rx="4" fill="#141414" />
+          <rect x="530" y="205" width="24" height="35" rx="4" fill="#CECBC2" />
+          <text x="517" y="264" text-anchor="middle" fill="#52514E" font-size="12" font-family="Plus Jakarta Sans">Oct</text>
+
+          <!-- November -->
+          <rect x="605" y="76" width="44" height="164" rx="4" fill="#141414" />
+          <rect x="655" y="200" width="24" height="40" rx="4" fill="#CECBC2" />
+          <text x="642" y="264" text-anchor="middle" fill="#52514E" font-size="12" font-family="Plus Jakarta Sans">Nov</text>
+
+          <!-- December -->
+          <rect x="730" y="54" width="44" height="186" rx="4" fill="#B45309" />
+          <rect x="780" y="195" width="24" height="45" rx="4" fill="#CECBC2" />
+          <text x="767" y="264" text-anchor="middle" fill="#141414" font-weight="600" font-size="12" font-family="Plus Jakarta Sans">Dec</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Two-Column Breakdown: Vendor-Wise Spending & GST + Approvals -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+      <!-- Vendor-wise Spending -->
+      <div class="lg:col-span-7 rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col gap-6">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Top vendors by spend</h2>
+          <a href="../invoices/Invoices.html" class="text-label-lg text-light-text-secondary hover:text-light-on-surface">View invoices →</a>
+        </div>
+
+        <div class="flex flex-col gap-5">
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-2">
+              <span class="font-medium text-light-on-surface">Meridian Cloud India Pvt Ltd</span>
+              <span class="tabular-nums text-light-on-surface font-medium">₹14,20,000 <span class="text-light-text-muted font-normal">(29%)</span></span>
+            </div>
+            <div class="h-2 rounded-full bg-light-bg-subtle overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full" style="width: 78%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-2">
+              <span class="font-medium text-light-on-surface">Apex Logistics Pvt Ltd</span>
+              <span class="tabular-nums text-light-on-surface font-medium">₹11,48,500 <span class="text-light-text-muted font-normal">(23%)</span></span>
+            </div>
+            <div class="h-2 rounded-full bg-light-bg-subtle overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full" style="width: 63%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-2">
+              <span class="font-medium text-light-on-surface">Horizon Freight &amp; Cargo</span>
+              <span class="tabular-nums text-light-on-surface font-medium">₹8,94,200 <span class="text-light-text-muted font-normal">(18%)</span></span>
+            </div>
+            <div class="h-2 rounded-full bg-light-bg-subtle overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full" style="width: 49%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-2">
+              <span class="font-medium text-light-on-surface">Zenith Facilities Management</span>
+              <span class="tabular-nums text-light-on-surface font-medium">₹6,82,400 <span class="text-light-text-muted font-normal">(14%)</span></span>
+            </div>
+            <div class="h-2 rounded-full bg-light-bg-subtle overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full" style="width: 37%"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-2">
+              <span class="font-medium text-light-on-surface">PaperCraft Office Supplies</span>
+              <span class="tabular-nums text-light-on-surface font-medium">₹3,12,810 <span class="text-light-text-muted font-normal">(6%)</span></span>
+            </div>
+            <div class="h-2 rounded-full bg-light-bg-subtle overflow-hidden">
+              <div class="h-full bg-light-primary rounded-full" style="width: 18%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GST Breakdown & Approval Statistics -->
+      <div class="lg:col-span-5 flex flex-col gap-8">
+        <!-- GST Breakdown -->
+        <div class="rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col gap-5">
+          <h2 class="font-headline text-headline-md text-light-on-surface">GST breakdown</h2>
+          <div class="divide-y divide-light-outline border-y border-light-outline">
+            <div class="py-3.5 flex items-center justify-between text-body-md">
+              <span class="text-light-text-secondary">CGST (Central)</span>
+              <span class="tabular-nums font-medium text-light-on-surface">₹2,14,120</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between text-body-md">
+              <span class="text-light-text-secondary">SGST (State)</span>
+              <span class="tabular-nums font-medium text-light-on-surface">₹2,14,120</span>
+            </div>
+            <div class="py-3.5 flex items-center justify-between text-body-md">
+              <span class="text-light-text-secondary">IGST (Integrated)</span>
+              <span class="tabular-nums font-medium text-light-on-surface">₹3,18,060</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between text-body-md font-semibold">
+            <span>Total Input Tax Credit</span>
+            <span class="tabular-nums">₹7,46,300</span>
+          </div>
+        </div>
+
+        <!-- Approval Statistics -->
+        <div class="rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Approval pipeline</h2>
+          <div class="h-3 rounded-full bg-light-bg-subtle overflow-hidden flex">
+            <div class="h-full bg-light-emerald" style="width: 96%"></div>
+            <div class="h-full bg-light-amber" style="width: 3%"></div>
+            <div class="h-full bg-light-crimson" style="width: 1%"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-4 pt-2 text-body-sm">
+            <div>
+              <span class="block text-light-emerald font-medium tabular-nums">284 Approved</span>
+              <span class="text-light-text-muted">97.6%</span>
+            </div>
+            <div>
+              <span class="block text-light-amber font-medium tabular-nums">7 Pending</span>
+              <span class="text-light-text-muted">2.4%</span>
+            </div>
+            <div>
+              <span class="block text-light-crimson font-medium tabular-nums">3 Rejected</span>
+              <span class="text-light-text-muted">1.0%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Financial Summary -->
+    <section class="rounded-md bg-light-surface border border-light-outline p-8">
+      <p class="text-label-sm text-light-text-muted mb-2">Executive Financial Summary</p>
+      <p class="font-editorial text-editorial-lg text-light-on-surface leading-relaxed max-w-4xl">
+        Infrastructure and logistics accounted for 70% of Q3 expenditure. All 284 approved invoices carry validated supplier GSTINs, securing ₹7,46,300 in eligible input tax credit ahead of the December GSTR-3B filing window.
+      </p>
+    </section>
+
+  </main>
+
+  <!-- Slide-over Secondary Navigation Drawer -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="../overview/Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="../assistant/UnifiedAssistant.html" class="block py-1 hover:text-light-signal">AI Assistant</a></li>
+          <li><a href="Analytics.html" class="block py-1 text-light-signal">Analytics</a></li>
+          <li><a href="../exports/Exports.html" class="block py-1 hover:text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Team &amp; Members</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline mt-2">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+
+      var datasets = {
+        '6m': { spend: '₹48,92,410', gst: '₹7,46,300', time: '4.2 hrs', rate: '97.6%' },
+        'fy': { spend: '₹82,14,900', gst: '₹12,53,120', time: '4.6 hrs', rate: '96.9%' },
+        'q3': { spend: '₹29,40,180', gst: '₹4,48,500', time: '3.9 hrs', rate: '98.2%' }
+      };
+
+      document.querySelectorAll('.period-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.period-btn').forEach(function (b) {
+            b.className = 'period-btn rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong';
+          });
+          btn.className = 'period-btn rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 text-label-sm';
+          var d = datasets[btn.getAttribute('data-period')];
+          if (d) {
+            document.getElementById('kpi-spend').textContent = d.spend;
+            document.getElementById('kpi-gst').textContent = d.gst;
+            document.getElementById('kpi-time').textContent = d.time;
+            document.getElementById('kpi-rate').textContent = d.rate;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

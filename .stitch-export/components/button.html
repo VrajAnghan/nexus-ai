@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Button — NEXUS AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12 pb-6 border-b border-light-outline">
+    <p class="font-label text-label-sm text-light-text-muted mb-2">NEXUS AI Component Kit</p>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Button</h1>
+    <p class="text-body-md text-light-text-secondary">
+      Refined editorial buttons with subtle 6px corners, generous padding, and calm hover transitions.
+    </p>
+  </header>
+
+  <section class="mb-12 pb-8 border-b border-light-outline">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Primary &amp; Accent</h2>
+    <p class="text-body-sm text-light-text-secondary mb-6">
+      Primary uses deep charcoal ink; Signal uses warm amber for review/approval triggers.
+    </p>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: button-primary -->
+      <button
+        data-component-id="button-primary"
+        data-component-type="button"
+        data-component-variant="primary"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg border border-light-primary transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+      >
+        <span data-design-text-token="label-lg">Upload invoices</span>
+      </button>
+
+      <!-- COMPONENT: button-signal -->
+      <button
+        data-component-id="button-signal"
+        data-component-type="button"
+        data-component-variant="signal"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded bg-light-signal text-light-on-signal px-5 py-2.5 text-label-lg border border-light-signal transition-opacity duration-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-signal"
+      >
+        <span data-design-text-token="label-lg">Approve invoice</span>
+      </button>
+
+      <!-- COMPONENT: button-secondary -->
+      <button
+        data-component-id="button-secondary"
+        data-component-type="button"
+        data-component-variant="secondary"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded bg-light-surface-elevated text-light-on-surface px-5 py-2.5 text-label-lg border border-light-outline-strong transition-colors duration-state-change hover:bg-light-bg-subtle focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary"
+      >
+        <span data-design-text-token="label-lg">Export report</span>
+      </button>
+
+      <!-- COMPONENT: button-ghost -->
+      <button
+        data-component-id="button-ghost"
+        data-component-type="button"
+        data-component-variant="tertiary"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded bg-transparent text-light-text-secondary px-4 py-2.5 text-label-lg transition-colors duration-state-change hover:text-light-on-surface hover:bg-light-bg-subtle"
+      >
+        <span data-design-text-token="label-lg">Cancel</span>
+      </button>
+
+      <!-- COMPONENT: button-danger -->
+      <button
+        data-component-id="button-danger"
+        data-component-type="button"
+        data-component-variant="destructive"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 rounded bg-light-crimson text-light-on-crimson px-5 py-2.5 text-label-lg border border-light-crimson transition-opacity duration-state-change hover:opacity-90"
+      >
+        <span data-design-text-token="label-lg">Reject invoice</span>
+      </button>
+
+      <!-- COMPONENT: button-icon -->
+      <button
+        data-component-id="button-icon"
+        data-component-type="button"
+        data-component-variant="icon"
+        type="button"
+        aria-label="Close dialog"
+        class="inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface-elevated text-light-text-secondary border border-light-outline-strong transition-colors duration-state-change hover:text-light-on-surface hover:bg-light-bg-subtle"
+      >
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+  </section>
+
+</body>
+</html>

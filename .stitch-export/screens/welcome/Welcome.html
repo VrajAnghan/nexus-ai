@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Workspace Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="Welcome.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 lg:px-8 py-14 flex flex-col gap-14">
+
+    <!-- Personalised, Calm Welcome Header -->
+    <section class="flex flex-col gap-3 max-w-3xl">
+      <div class="inline-flex items-center gap-2 text-label-sm text-light-text-secondary">
+        <span class="w-2 h-2 rounded-full bg-light-emerald inline-block"></span>
+        <span>Default Workspace · Welcome back, your workspace is ready</span>
+      </div>
+      <h1 id="welcome-greeting" class="font-display text-display-xl text-light-on-surface text-balance">
+        Good morning, Aarav. Welcome back to your workspace.
+      </h1>
+      <p class="font-editorial text-editorial-lg text-light-text-secondary">
+        What would you like to explore today?
+      </p>
+    </section>
+
+    <!-- Three Primary Destinations (Ask Nexus prominent & inviting) -->
+    <section aria-label="Primary destinations" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+      <!-- Prominent Entry Point: Ask Nexus -->
+      <div class="lg:col-span-6 rounded-md bg-light-primary text-light-on-primary p-8 flex flex-col justify-between gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 text-label-sm text-light-outline-strong">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span>Unified AI Assistant</span>
+            </span>
+            <a href="../assistant/UnifiedAssistant.html" class="text-label-sm text-light-outline-strong hover:text-light-on-primary">Open full assistant →</a>
+          </div>
+          <h2 class="font-display text-display-lg text-light-on-primary">Ask Nexus</h2>
+          <p class="text-body-md text-light-outline-strong leading-relaxed">
+            Ask questions and get answers from your business data.
+          </p>
+        </div>
+
+        <form action="../assistant/UnifiedAssistant.html" class="flex flex-col gap-3">
+          <label for="quick-ask" class="sr-only">Ask Nexus a question</label>
+          <div class="flex items-center gap-2 rounded bg-light-on-primary/10 border border-light-on-primary/20 px-4 py-2.5">
+            <input id="quick-ask" type="text" placeholder="e.g. How much did we spend on stationery in November?" class="w-full border-0 bg-transparent p-0 text-body-md text-light-on-primary placeholder:text-light-outline-strong focus:ring-0">
+            <button type="submit" aria-label="Ask Nexus" class="shrink-0 w-9 h-9 rounded bg-light-on-primary text-light-primary inline-flex items-center justify-center hover:opacity-90">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="../assistant/UnifiedAssistant.html" class="rounded-full border border-light-on-primary/25 px-3 py-1 text-label-sm text-light-outline-strong hover:text-light-on-primary">Continue: November stationery spend</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Entry Point 2: Invoices -->
+      <a href="../invoices/Invoices.html" class="lg:col-span-3 rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col justify-between gap-8 hover:border-light-primary transition-colors">
+        <div class="flex flex-col gap-3">
+          <span class="material-symbols-outlined text-[24px] text-light-on-surface" aria-hidden="true">receipt_long</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Invoices</h2>
+          <p class="text-body-md text-light-text-secondary leading-relaxed">
+            Review, organise and understand your business invoices.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-light-outline flex items-center justify-between text-label-lg text-light-on-surface">
+          <span>7 awaiting review</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </div>
+      </a>
+
+      <!-- Entry Point 3: Knowledge -->
+      <a href="../knowledge/KnowledgeWorkspace.html" class="lg:col-span-3 rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col justify-between gap-8 hover:border-light-primary transition-colors">
+        <div class="flex flex-col gap-3">
+          <span class="material-symbols-outlined text-[24px] text-light-iris" aria-hidden="true">library_books</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface">Knowledge</h2>
+          <p class="text-body-md text-light-text-secondary leading-relaxed">
+            Explore the information your business already knows.
+          </p>
+        </div>
+        <div class="pt-4 border-t border-light-outline flex items-center justify-between text-label-lg text-light-on-surface">
+          <span>38 documents</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </div>
+      </a>
+    </section>
+
+    <!-- Returning-User Continuity: Continue Where You Left Off -->
+    <section aria-label="Continue where you left off" class="flex flex-col gap-5 pt-4 border-t border-light-outline">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Continue where you left off</h2>
+        <a href="../overview/Overview.html" class="text-label-lg text-light-text-secondary hover:text-light-on-surface">Full executive overview →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <a href="../invoices/Invoices.html" class="rounded-md bg-light-surface border border-light-outline p-5 hover:border-light-outline-strong transition-colors flex flex-col gap-1.5">
+          <span class="text-label-sm text-light-text-muted">Recently viewed invoice</span>
+          <span class="font-headline text-title-md text-light-on-surface">INV-0417 · Apex Logistics</span>
+          <span class="text-body-sm text-light-text-secondary tabular-nums">₹1,14,200 · GST verified</span>
+        </a>
+
+        <a href="../knowledge/KnowledgeWorkspace.html" class="rounded-md bg-light-surface border border-light-outline p-5 hover:border-light-outline-strong transition-colors flex flex-col gap-1.5">
+          <span class="text-label-sm text-light-text-muted">Recently accessed document</span>
+          <span class="font-headline text-title-md text-light-on-surface">Vendor_Policy_v3.pdf</span>
+          <span class="text-body-sm text-light-text-secondary">Vendor Contracts · 24 chunks</span>
+        </a>
+
+        <a href="../assistant/UnifiedAssistant.html" class="rounded-md bg-light-surface border border-light-outline p-5 hover:border-light-outline-strong transition-colors flex flex-col gap-1.5">
+          <span class="text-label-sm text-light-text-muted">Previous conversation</span>
+          <span class="font-headline text-title-md text-light-on-surface">November stationery spend</span>
+          <span class="text-body-sm text-light-text-secondary">4 cited invoices · ₹12,450</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Compact Workspace Summary (Whitespace & Editorial Typography) -->
+    <section aria-label="Compact workspace summary" class="grid grid-cols-1 lg:grid-cols-12 gap-10 pt-8 border-t border-light-outline">
+      <div class="lg:col-span-5 flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md text-light-on-surface">At a glance</h2>
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <span class="block text-body-sm text-light-text-secondary">Invoice volume</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">₹48,92,410</span>
+          </div>
+          <div>
+            <span class="block text-body-sm text-light-text-secondary">GST verified</span>
+            <span class="font-display text-headline-lg text-light-emerald tabular-nums">97.6%</span>
+          </div>
+          <div>
+            <span class="block text-body-sm text-light-text-secondary">Pending approvals</span>
+            <span class="font-display text-headline-lg text-light-amber tabular-nums">7</span>
+          </div>
+          <div>
+            <span class="block text-body-sm text-light-text-secondary">Active collections</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Recent activity</h2>
+        <div class="divide-y divide-light-outline border-y border-light-outline">
+          <div class="py-3.5 flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-light-on-surface">Batch upload: 4 GST invoices extracted and validated</span>
+            <span class="text-light-text-muted shrink-0">12m ago</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-light-on-surface"><span class="font-medium">Vendor_Policy_v3.pdf</span> indexed into Vendor Contracts</span>
+            <span class="text-light-text-muted shrink-0">1h ago</span>
+          </div>
+          <div class="py-3.5 flex items-center justify-between gap-4 text-body-sm">
+            <span class="text-light-on-surface">Invoice #INV-0417 approved by Aarav Mehta</span>
+            <span class="text-light-text-muted shrink-0">3h ago</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Slide-over Secondary Navigation Drawer -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="Welcome.html" class="block py-1 text-light-signal">Workspace Home</a></li>
+          <li><a href="../overview/Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="../assistant/UnifiedAssistant.html" class="block py-1 hover:text-light-signal">AI Assistant</a></li>
+          <li><a href="../analytics/Analytics.html" class="block py-1 hover:text-light-signal">Analytics</a></li>
+          <li><a href="../exports/Exports.html" class="block py-1 hover:text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Team &amp; Members</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../landing/Landing.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface mt-2">Public Website</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+
+      var greetingEl = document.getElementById('welcome-greeting');
+      if (greetingEl) {
+        var h = new Date().getHours();
+        var salutation = h < 12 ? 'Good morning' : (h < 17 ? 'Good afternoon' : 'Good evening');
+        greetingEl.textContent = salutation + ', Aarav. Welcome back to your workspace.';
+      }
+    })();
+  </script>
+</body>
+</html>

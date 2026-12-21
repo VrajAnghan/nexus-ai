@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Sign in &amp; Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <div class="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+    <!-- Left 50%: Warm Alabaster Editorial Form -->
+    <main class="flex flex-col justify-between p-8 sm:p-12 lg:p-16 bg-light-bg">
+      <header class="flex items-center justify-between">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <span class="font-body text-body-sm text-light-text-muted">Unified Business Workspace</span>
+      </header>
+
+      <div class="my-12 max-w-md w-full mx-auto">
+        <!-- Mode Switcher Tabs -->
+        <div role="tablist" aria-label="Authentication mode" class="flex items-center gap-6 border-b border-light-outline mb-8">
+          <button type="button" role="tab" aria-selected="true" data-auth-tab="login" class="pb-3 text-label-lg text-light-on-surface border-b-2 border-light-primary transition-colors duration-state-change">
+            Sign in
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-auth-tab="register" class="pb-3 text-label-lg text-light-text-muted border-b-2 border-transparent hover:text-light-on-surface transition-colors duration-state-change">
+            Admin setup
+          </button>
+          <button type="button" role="tab" aria-selected="false" data-auth-tab="workspace" class="pb-3 text-label-lg text-light-text-muted border-b-2 border-transparent hover:text-light-on-surface transition-colors duration-state-change">
+            Workspaces
+          </button>
+        </div>
+
+        <!-- Panel 1: Sign in -->
+        <section id="panel-login" class="flex flex-col gap-6">
+          <div>
+            <h1 class="font-display text-display-lg text-light-on-surface mb-2">Welcome back</h1>
+            <p class="font-editorial text-body-md text-light-text-secondary">
+              Sign in to access your GST invoice ledger, knowledge library, and assistant.
+            </p>
+          </div>
+
+          <form action="../overview/Overview.html" class="flex flex-col gap-5">
+            <div class="flex flex-col gap-1.5">
+              <label for="login-email" class="text-label-sm text-light-text-secondary">Work email</label>
+              <input id="login-email" type="email" value="aarav@kestrel-ops.in" class="w-full rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0" required>
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <label for="login-pass" class="text-label-sm text-light-text-secondary">Password</label>
+                <a href="#" class="text-label-sm text-light-text-muted hover:text-light-on-surface">Forgot password?</a>
+              </div>
+              <input id="login-pass" type="password" value="••••••••••••" class="w-full rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-3 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0" required>
+            </div>
+
+            <button type="submit" class="w-full rounded bg-light-primary text-light-on-primary px-5 py-3 text-label-lg hover:opacity-90 transition-opacity duration-state-change mt-2">
+              Enter workspace
+            </button>
+          </form>
+        </section>
+
+        <!-- Panel 2: Initial Admin Registration -->
+        <section id="panel-register" hidden class="flex flex-col gap-6">
+          <div>
+            <h1 class="font-display text-display-lg text-light-on-surface mb-2">Initialize admin</h1>
+            <p class="font-editorial text-body-md text-light-text-secondary">
+              First-time setup assigns migrated Default Workspace invoices and documents to your administrator account.
+            </p>
+          </div>
+
+          <form action="../overview/Overview.html" class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-name" class="text-label-sm text-light-text-secondary">Full name</label>
+              <input id="reg-name" type="text" placeholder="Aarav Mehta" class="w-full rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-email" class="text-label-sm text-light-text-secondary">Admin email</label>
+              <input id="reg-email" type="email" placeholder="admin@company.com" class="w-full rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="reg-pass" class="text-label-sm text-light-text-secondary">Password</label>
+              <input id="reg-pass" type="password" placeholder="Minimum 12 characters" class="w-full rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+            </div>
+            <button type="submit" class="w-full rounded bg-light-primary text-light-on-primary px-5 py-3 text-label-lg hover:opacity-90 transition-opacity duration-state-change mt-2">
+              Create admin &amp; migrate data
+            </button>
+          </form>
+        </section>
+
+        <!-- Panel 3: Workspace Selection & Creation -->
+        <section id="panel-workspace" hidden class="flex flex-col gap-6">
+          <div>
+            <h1 class="font-display text-display-lg text-light-on-surface mb-2">Choose workspace</h1>
+            <p class="font-editorial text-body-md text-light-text-secondary">
+              Each workspace maintains isolated SQLite records and scoped ChromaDB vector collections.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <a href="../overview/Overview.html" class="flex items-center justify-between p-4 rounded-md bg-light-surface-elevated border border-light-outline-strong hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="font-headline text-title-md text-light-on-surface">Default Workspace</div>
+                <div class="text-body-sm text-light-text-secondary">291 invoices · 38 documents · Admin</div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">arrow_forward</span>
+            </a>
+
+            <a href="../overview/Overview.html" class="flex items-center justify-between p-4 rounded-md bg-light-surface-elevated border border-light-outline hover:border-light-primary transition-colors duration-state-change">
+              <div>
+                <div class="font-headline text-title-md text-light-on-surface">APAC Operations</div>
+                <div class="text-body-sm text-light-text-secondary">84 invoices · 12 documents · Manager</div>
+              </div>
+              <span class="material-symbols-outlined text-[20px] text-light-text-secondary" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="pt-4 border-t border-light-outline">
+            <label for="new-ws" class="block text-label-sm text-light-text-secondary mb-2">Create a new workspace</label>
+            <div class="flex gap-2">
+              <input id="new-ws" type="text" placeholder="e.g. Finance FY27" class="flex-1 rounded bg-light-surface-elevated border border-light-outline-strong px-3.5 py-2 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+              <a href="../overview/Overview.html" class="rounded bg-light-primary text-light-on-primary px-4 py-2 text-label-lg inline-flex items-center">Create</a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer class="flex items-center justify-between text-body-sm text-light-text-muted">
+        <span>Protected with scrypt &amp; SHA-256 session tokens</span>
+        <span>v1.0</span>
+      </footer>
+    </main>
+
+    <!-- Right 50%: Architectural Atmospheric Showcase (False Saint & Loiter inspired) -->
+    <aside class="hidden lg:flex flex-col justify-between p-16 bg-light-primary text-light-on-primary relative overflow-hidden">
+      <div class="flex items-center justify-between z-10">
+        <span class="text-label-sm text-light-outline-strong">Workspace Intelligence</span>
+        <span class="text-label-sm text-light-outline-strong">3 Connected Modules</span>
+      </div>
+
+      <!-- Loiter-inspired Central Editorial Instrument -->
+      <div class="my-auto z-10 max-w-lg">
+        <p class="font-editorial italic text-editorial-lg text-light-outline mb-6">
+          “A powerful application should feel effortless to use.”
+        </p>
+        <div class="border-t border-light-text-secondary/40 pt-6 grid grid-cols-3 gap-6">
+          <div>
+            <div class="font-headline text-headline-md text-light-on-primary mb-1">Invoices</div>
+            <p class="text-body-sm text-light-outline-strong">Deterministic GST validation &amp; approvals</p>
+          </div>
+          <div>
+            <div class="font-headline text-headline-md text-light-on-primary mb-1">Knowledge</div>
+            <p class="text-body-sm text-light-outline-strong">Source-cited semantic RAG retrieval</p>
+          </div>
+          <div>
+            <div class="font-headline text-headline-md text-light-on-primary mb-1">Assistant</div>
+            <p class="text-body-sm text-light-outline-strong">Unified Gemini tool orchestration</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-body-sm text-light-outline-strong z-10">
+        <span>Zero data loss · Automatic SQLite backups</span>
+        <span>ChromaDB synced</span>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('[data-auth-tab]');
+      var panels = {
+        login: document.getElementById('panel-login'),
+        register: document.getElementById('panel-register'),
+        workspace: document.getElementById('panel-workspace')
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-auth-tab');
+          tabs.forEach(function (t) {
+            var active = t.getAttribute('data-auth-tab') === target;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            t.classList.toggle('border-light-primary', active);
+            t.classList.toggle('text-light-on-surface', active);
+            t.classList.toggle('border-transparent', !active);
+            t.classList.toggle('text-light-text-muted', !active);
+          });
+          Object.keys(panels).forEach(function (k) {
+            if (k === target) panels[k].removeAttribute('hidden');
+            else panels[k].setAttribute('hidden', '');
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

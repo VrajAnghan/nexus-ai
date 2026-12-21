@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Unified AI Assistant</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline shrink-0">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="UnifiedAssistant.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="toggle-history" type="button" class="inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">dock_to_left</span>
+          <span class="hidden sm:inline">History</span>
+        </button>
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Assistant Workspace -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-6 lg:px-8 flex gap-10">
+
+    <!-- Collapsible Conversation History Rail -->
+    <aside id="history-rail" class="hidden md:flex flex-col w-64 shrink-0 py-10 pr-6 border-r border-light-outline">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="font-headline text-title-md text-light-on-surface">Conversations</h2>
+        <button id="new-thread-btn" type="button" aria-label="New conversation" class="w-8 h-8 rounded-full border border-light-outline bg-light-surface-elevated hover:border-light-outline-strong inline-flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        </button>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <button type="button" data-thread="stationery" class="thread-item text-left px-3.5 py-2.5 rounded-md bg-light-surface-elevated border border-light-outline-strong text-body-sm font-medium text-light-on-surface">
+          <span class="block truncate">November stationery spend</span>
+          <span class="block text-label-sm text-light-text-muted mt-0.5 font-normal">Today · 4 sources</span>
+        </button>
+        <button type="button" data-thread="gst" class="thread-item text-left px-3.5 py-2.5 rounded-md hover:bg-light-bg-subtle text-body-sm text-light-text-secondary">
+          <span class="block truncate">Q3 GST reconciliation check</span>
+          <span class="block text-label-sm text-light-text-muted mt-0.5">Yesterday · 12 invoices</span>
+        </button>
+        <button type="button" data-thread="policy" class="thread-item text-left px-3.5 py-2.5 rounded-md hover:bg-light-bg-subtle text-body-sm text-light-text-secondary">
+          <span class="block truncate">Vendor payment &amp; credit terms</span>
+          <span class="block text-label-sm text-light-text-muted mt-0.5">Dec 18 · Knowledge Base</span>
+        </button>
+        <button type="button" data-thread="freight" class="thread-item text-left px-3.5 py-2.5 rounded-md hover:bg-light-bg-subtle text-body-sm text-light-text-secondary">
+          <span class="block truncate">Horizon Freight duplicate check</span>
+          <span class="block text-label-sm text-light-text-muted mt-0.5">Dec 15 · Resolved</span>
+        </button>
+      </div>
+
+      <div class="mt-auto pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-1">Active Context</p>
+        <p class="text-body-sm text-light-text-secondary">291 invoices · 38 documents</p>
+      </div>
+    </aside>
+
+    <!-- Primary Editorial Conversation Column -->
+    <main class="flex-1 flex flex-col max-w-3xl mx-auto py-10 min-w-0">
+
+      <!-- Page Header & Suggested Questions -->
+      <div class="pb-8 border-b border-light-outline mb-8">
+        <p class="font-editorial italic text-body-md text-light-text-secondary mb-1">Gemini Tool-Calling Orchestrator</p>
+        <h1 class="font-display text-display-lg text-light-on-surface mb-5">Unified AI Assistant</h1>
+        <div class="flex flex-wrap gap-2" aria-label="Suggested questions">
+          <button type="button" class="prompt-chip rounded-full bg-light-surface-elevated border border-light-outline px-3.5 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong hover:text-light-on-surface transition-colors">
+            How much did we spend on stationery in November?
+          </button>
+          <button type="button" class="prompt-chip rounded-full bg-light-surface-elevated border border-light-outline px-3.5 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong hover:text-light-on-surface transition-colors">
+            Show pending invoices above ₹50,000
+          </button>
+          <button type="button" class="prompt-chip rounded-full bg-light-surface-elevated border border-light-outline px-3.5 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong hover:text-light-on-surface transition-colors">
+            Summarize Vendor_Policy_v3.pdf approval limits
+          </button>
+        </div>
+      </div>
+
+      <!-- Conversation Thread -->
+      <div id="chat-thread" class="flex-1 flex flex-col gap-8 mb-10">
+
+        <!-- User Turn 1 -->
+        <div class="flex justify-end">
+          <div class="max-w-xl rounded-md bg-light-primary text-light-on-primary px-5 py-3.5 text-body-md">
+            How much did we spend on stationery in November?
+          </div>
+        </div>
+
+        <!-- Assistant Turn 1 -->
+        <article class="flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-light-iris inline-block"></span>
+            <span class="text-label-sm text-light-text-secondary font-medium">NEXUS Assistant</span>
+            <span class="text-label-sm text-light-text-muted">· Verified across Invoices &amp; Knowledge Base</span>
+          </div>
+
+          <div class="font-editorial text-editorial-lg text-light-on-surface leading-relaxed">
+            You spent <strong class="font-semibold tabular-nums">₹12,450</strong> on stationery across <strong class="font-semibold tabular-nums">4 invoices</strong> in November 2026.
+          </div>
+
+          <p class="text-body-md text-light-text-secondary leading-relaxed">
+            This includes <span class="tabular-nums font-medium text-light-on-surface">₹10,551</span> in taxable value and <span class="tabular-nums font-medium text-light-on-surface">₹1,899</span> in input GST (9% CGST + 9% SGST). PaperCraft Office Supplies accounted for 68% of the category total, and all four invoices passed automated GSTIN verification.
+          </p>
+
+          <!-- Expandable Source Citations & Tool Activity -->
+          <div class="rounded-md bg-light-surface-elevated border border-light-outline">
+            <button id="toggle-sources" type="button" aria-expanded="true" class="w-full px-5 py-3.5 flex items-center justify-between text-left hover:bg-light-surface transition-colors">
+              <span class="flex items-center gap-2.5 text-label-lg text-light-on-surface">
+                <span class="material-symbols-outlined text-[18px] text-light-iris" aria-hidden="true">fact_check</span>
+                <span>Source Citations &amp; Tool Activity (5)</span>
+              </span>
+              <span id="sources-chevron" class="material-symbols-outlined text-[18px] text-light-text-muted" aria-hidden="true">expand_less</span>
+            </button>
+
+            <div id="sources-panel" class="border-t border-light-outline px-5 py-4 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center gap-2 text-label-sm text-light-text-secondary">
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-light-bg-subtle px-3 py-1">
+                  <span class="material-symbols-outlined text-[14px] text-light-emerald" aria-hidden="true">check_circle</span>
+                  <span>query_invoices(category="stationery", month="2026-11")</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-light-bg-subtle px-3 py-1">
+                  <span class="material-symbols-outlined text-[14px] text-light-emerald" aria-hidden="true">check_circle</span>
+                  <span>search_knowledge("stationery expense policy")</span>
+                </span>
+              </div>
+
+              <div class="divide-y divide-light-outline border-t border-light-outline">
+                <div class="py-2.5 flex items-center justify-between gap-4 text-body-sm">
+                  <div>
+                    <a href="../invoices/Invoices.html" class="font-medium text-light-on-surface hover:underline">INV-0402 · PaperCraft Office Supplies</a>
+                    <span class="text-light-text-muted ml-2">Nov 04, 2026</span>
+                  </div>
+                  <span class="tabular-nums font-medium text-light-on-surface">₹5,120</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4 text-body-sm">
+                  <div>
+                    <a href="../invoices/Invoices.html" class="font-medium text-light-on-surface hover:underline">INV-0409 · PaperCraft Office Supplies</a>
+                    <span class="text-light-text-muted ml-2">Nov 14, 2026</span>
+                  </div>
+                  <span class="tabular-nums font-medium text-light-on-surface">₹3,345</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4 text-body-sm">
+                  <div>
+                    <a href="../invoices/Invoices.html" class="font-medium text-light-on-surface hover:underline">INV-0412 · Archival Print &amp; Bind</a>
+                    <span class="text-light-text-muted ml-2">Nov 21, 2026</span>
+                  </div>
+                  <span class="tabular-nums font-medium text-light-on-surface">₹2,485</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-4 text-body-sm">
+                  <div>
+                    <a href="../invoices/Invoices.html" class="font-medium text-light-on-surface hover:underline">INV-0415 · Metro Stationers</a>
+                    <span class="text-light-text-muted ml-2">Nov 28, 2026</span>
+                  </div>
+                  <span class="tabular-nums font-medium text-light-on-surface">₹1,500</span>
+                </div>
+                <div class="pt-3 flex items-center justify-between gap-4 text-body-sm">
+                  <a href="../knowledge/KnowledgeWorkspace.html" class="inline-flex items-center gap-1.5 text-light-iris hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
+                    <span>Vendor_Policy_v3.pdf · Section 2.4 (Office Supplies Cap)</span>
+                  </a>
+                  <span class="text-label-sm text-light-text-muted">94% match</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- User Turn 2 -->
+        <div class="flex justify-end">
+          <div class="max-w-xl rounded-md bg-light-primary text-light-on-primary px-5 py-3.5 text-body-md">
+            Approve invoice #14 if its GSTIN matches our verified vendor list.
+          </div>
+        </div>
+
+        <!-- Assistant Turn 2: Action Confirmation Card -->
+        <article class="flex flex-col gap-4">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-light-iris inline-block"></span>
+            <span class="text-label-sm text-light-text-secondary font-medium">NEXUS Assistant</span>
+            <span class="text-label-sm text-light-text-muted">· Action requires confirmation</span>
+          </div>
+
+          <p class="text-body-md text-light-text-secondary">
+            Invoice #14 matches our verified vendor record for <span class="text-light-on-surface font-medium">Apex Logistics Pvt Ltd</span> (GSTIN <span class="tabular-nums">27AABCA9182K1Z5</span>) and falls within your Manager approval limit.
+          </p>
+
+          <!-- Action Confirmation Card -->
+          <div id="action-card" class="rounded-md bg-light-surface-elevated border border-light-outline-strong p-6 flex flex-col gap-5">
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-amber/30 text-light-amber px-2.5 py-0.5 text-label-sm mb-2">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+                  <span>Approval Confirmation</span>
+                </span>
+                <h3 class="font-headline text-headline-md text-light-on-surface">Approve invoice #14?</h3>
+              </div>
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums">₹48,200</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 border-y border-light-outline text-body-sm">
+              <div>
+                <span class="block text-label-sm text-light-text-muted">Vendor</span>
+                <span class="font-medium text-light-on-surface">Apex Logistics</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-text-muted">Invoice ID</span>
+                <span class="tabular-nums text-light-on-surface">#INV-0014</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-text-muted">GSTIN Status</span>
+                <span class="text-light-emerald font-medium">Verified</span>
+              </div>
+              <div>
+                <span class="block text-label-sm text-light-text-muted">Tax (IGST 18%)</span>
+                <span class="tabular-nums text-light-on-surface">₹7,352</span>
+              </div>
+            </div>
+
+            <div id="action-buttons" class="flex flex-wrap items-center gap-3">
+              <button id="confirm-approve-btn" type="button" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90 transition-opacity">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                <span>Confirm approval</span>
+              </button>
+              <button id="dismiss-approve-btn" type="button" class="inline-flex items-center gap-2 rounded bg-light-surface border border-light-outline-strong px-5 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+                <span>Dismiss</span>
+              </button>
+            </div>
+
+            <div id="action-result" hidden class="flex items-center gap-2 text-body-sm font-medium"></div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Sticky Editorial Composer -->
+      <form id="assistant-form" class="sticky bottom-6 bg-light-surface-elevated border border-light-outline-strong rounded-md p-3 shadow-sm">
+        <div class="flex flex-col gap-3">
+          <label for="assistant-input" class="sr-only">Ask NEXUS Assistant</label>
+          <textarea id="assistant-input" rows="2" placeholder="Ask about invoices, GST filings, or indexed knowledge documents..." class="w-full resize-none border-0 bg-transparent px-2 py-1 text-body-md text-light-on-surface placeholder:text-light-text-muted focus:ring-0"></textarea>
+          <div class="flex items-center justify-between gap-4 pt-2 border-t border-light-outline">
+            <div class="flex items-center gap-2">
+              <label for="scope-select" class="sr-only">Search scope</label>
+              <select id="scope-select" class="rounded-full border border-light-outline bg-light-bg-subtle px-3 py-1 text-label-sm text-light-text-secondary focus:border-light-primary focus:ring-0">
+                <option value="all">All Workspace</option>
+                <option value="invoices">Invoices only</option>
+                <option value="knowledge">Knowledge Base</option>
+              </select>
+            </div>
+            <button type="submit" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-4 py-2 text-label-lg hover:opacity-90 transition-opacity">
+              <span>Send</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- Slide-over Secondary Navigation Drawer -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="../overview/Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="UnifiedAssistant.html" class="block py-1 text-light-signal">AI Assistant</a></li>
+          <li><a href="../analytics/Analytics.html" class="block py-1 hover:text-light-signal">Analytics</a></li>
+          <li><a href="../exports/Exports.html" class="block py-1 hover:text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Team &amp; Members</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline mt-2">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      // Menu drawer
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+
+      // Collapsible history rail
+      var toggleHistory = document.getElementById('toggle-history');
+      var historyRail = document.getElementById('history-rail');
+      if (toggleHistory && historyRail) {
+        toggleHistory.addEventListener('click', function () {
+          historyRail.classList.toggle('hidden');
+          historyRail.classList.toggle('md:flex');
+        });
+      }
+
+      // Expandable sources accordion
+      var toggleSources = document.getElementById('toggle-sources');
+      var sourcesPanel = document.getElementById('sources-panel');
+      var sourcesChevron = document.getElementById('sources-chevron');
+      if (toggleSources && sourcesPanel) {
+        toggleSources.addEventListener('click', function () {
+          var isHidden = sourcesPanel.hasAttribute('hidden');
+          if (isHidden) {
+            sourcesPanel.removeAttribute('hidden');
+            toggleSources.setAttribute('aria-expanded', 'true');
+            if (sourcesChevron) sourcesChevron.textContent = 'expand_less';
+          } else {
+            sourcesPanel.setAttribute('hidden', '');
+            toggleSources.setAttribute('aria-expanded', 'false');
+            if (sourcesChevron) sourcesChevron.textContent = 'expand_more';
+          }
+        });
+      }
+
+      // Action confirmation card
+      var confirmBtn = document.getElementById('confirm-approve-btn');
+      var dismissBtn = document.getElementById('dismiss-approve-btn');
+      var actionButtons = document.getElementById('action-buttons');
+      var actionResult = document.getElementById('action-result');
+      if (confirmBtn && actionButtons && actionResult) {
+        confirmBtn.addEventListener('click', function () {
+          actionButtons.setAttribute('hidden', '');
+          actionResult.removeAttribute('hidden');
+          actionResult.className = 'flex items-center gap-2 text-body-sm font-medium text-light-emerald';
+          actionResult.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span><span>Invoice #INV-0014 approved by Aarav Mehta · Logged to audit trail</span>';
+        });
+      }
+      if (dismissBtn && actionButtons && actionResult) {
+        dismissBtn.addEventListener('click', function () {
+          actionButtons.setAttribute('hidden', '');
+          actionResult.removeAttribute('hidden');
+          actionResult.className = 'flex items-center gap-2 text-body-sm font-medium text-light-text-secondary';
+          actionResult.innerHTML = '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">cancel</span><span>Action dismissed · Invoice #INV-0014 remains pending</span>';
+        });
+      }
+
+      // Prompt chips fill composer
+      var input = document.getElementById('assistant-input');
+      document.querySelectorAll('.prompt-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          if (input) {
+            input.value = chip.textContent.trim();
+            input.focus();
+          }
+        });
+      });
+
+      // Live message submission
+      var form = document.getElementById('assistant-form');
+      var thread = document.getElementById('chat-thread');
+      if (form && input && thread) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = input.value.trim();
+          if (!text) return;
+
+          var userDiv = document.createElement('div');
+          userDiv.className = 'flex justify-end';
+          var bubble = document.createElement('div');
+          bubble.className = 'max-w-xl rounded-md bg-light-primary text-light-on-primary px-5 py-3.5 text-body-md';
+          bubble.textContent = text;
+          userDiv.appendChild(bubble);
+          thread.appendChild(userDiv);
+
+          var replyArticle = document.createElement('article');
+          replyArticle.className = 'flex flex-col gap-3';
+          replyArticle.innerHTML = '<div class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-light-iris inline-block"></span><span class="text-label-sm text-light-text-secondary font-medium">NEXUS Assistant</span></div><p class="text-body-md text-light-text-secondary leading-relaxed">Searched across your active workspace records. All matching invoices and policy chunks are indexed and ready for review in <a href="../invoices/Invoices.html" class="text-light-on-surface underline underline-offset-4">Invoices</a>.</p>';
+          thread.appendChild(replyArticle);
+
+          input.value = '';
+          replyArticle.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

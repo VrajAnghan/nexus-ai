@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Everything Your Business Needs to Know</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    :root {
+      --idea-white: #FFFFFF;
+      --idea-black: #0A0A0A;
+      --idea-charcoal: #1C1C1B;
+      --idea-charcoal-2: #141414;
+      --idea-chartreuse: #CCFF00;
+    }
+
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Smart Headroom Header */
+    #site-header {
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 240ms ease;
+    }
+    #site-header.header-hidden {
+      transform: translateY(-100%);
+    }
+
+    /* Opening line-by-line typography reveal */
+    .hero-line {
+      display: block;
+      animation: lineReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .hero-line-delay { animation-delay: 140ms; }
+    @keyframes lineReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .story-stage {
+      transition: border-color 260ms ease, background-color 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .panel-transition {
+      animation: panelFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes panelFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Draggable Signature Cards */
+    .inv-drag-card {
+      touch-action: none;
+      user-select: none;
+      transition: box-shadow 220ms ease, border-color 220ms ease;
+    }
+    .inv-drag-card.is-dragging {
+      cursor: grabbing !important;
+      z-index: 30 !important;
+    }
+
+    /* Editorial Table Row Hover */
+    .gov-row {
+      transition: background-color 200ms ease;
+    }
+    .gov-row:hover .gov-arrow {
+      transform: translate(3px, -3px);
+      color: var(--idea-chartreuse);
+    }
+    .gov-arrow {
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
+    }
+
+    /* Circular CTA Hover */
+    .circle-cta {
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .circle-cta:hover {
+      transform: scale(1.06) rotate(-6deg);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .hero-line, .panel-transition { animation: none !important; }
+      .story-stage, #site-header, .circle-cta, .gov-arrow { transition: none !important; }
+      [data-scroll-transform] { transform: none !important; filter: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-[#FFFFFF] text-[#0A0A0A] font-body antialiased min-h-screen">
+
+  <!-- Global Scroll Progress Hairline -->
+  <div class="fixed top-0 left-0 right-0 z-50 h-0.5 bg-[#E5E5E5] pointer-events-none" aria-hidden="true">
+    <div id="scroll-progress-bar" class="h-full bg-[#0A0A0A] origin-left" style="transform: scaleX(0);"></div>
+  </div>
+
+  <!-- 3. SMART NAVIGATION (Headroom: hides on scroll down, reveals on scroll up) -->
+  <header id="site-header" class="sticky top-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E5E5E5]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="Landing.html" class="flex items-center gap-2.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0A0A0A]">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#0A0A0A] inline-block"></span>
+        <span class="font-headline font-medium text-[15px] tracking-[0.06em] uppercase text-[#0A0A0A]">NEXUS AI</span>
+      </a>
+
+      <!-- Centered Uppercase Links with Vertical Hairline Separators -->
+      <nav aria-label="Public Navigation" class="hidden md:flex items-center text-[11px] font-medium uppercase tracking-[0.14em]">
+        <a href="#scene-inversion" data-nav-link="scene-inversion" class="nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors">Story</a>
+        <span class="w-px h-3.5 bg-[#D4D4D4]" aria-hidden="true"></span>
+        <a href="#invoices" data-nav-link="invoices" class="nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors">Invoices</a>
+        <span class="w-px h-3.5 bg-[#D4D4D4]" aria-hidden="true"></span>
+        <a href="#knowledge" data-nav-link="knowledge" class="nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors">Knowledge</a>
+        <span class="w-px h-3.5 bg-[#D4D4D4]" aria-hidden="true"></span>
+        <a href="#assistant" data-nav-link="assistant" class="nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors">Assistant</a>
+        <span class="w-px h-3.5 bg-[#D4D4D4]" aria-hidden="true"></span>
+        <a href="#security" data-nav-link="security" class="nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors">Governance</a>
+      </nav>
+
+      <!-- Minimal Outlined CTA -->
+      <div class="flex items-center gap-4">
+        <a href="../auth/Authentication.html" class="hidden sm:inline-block text-[11px] font-medium uppercase tracking-[0.14em] text-[#525252] hover:text-[#0A0A0A] transition-colors">Sign in</a>
+        <a href="../auth/Authentication.html" class="border border-[#0A0A0A] text-[#0A0A0A] hover:bg-[#0A0A0A] hover:text-[#FFFFFF] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.14em] transition-colors">Get Started</a>
+        <button id="mobile-menu-open" type="button" aria-label="Open navigation menu" class="md:hidden w-9 h-9 border border-[#E5E5E5] hover:border-[#0A0A0A] inline-flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 4. ASYMMETRIC HERO (Upper-left massive headline, right-aligned 60% offset block, intentional negative space) -->
+    <section id="hero-scene" data-chapter="01 · Opening" class="bg-[#FFFFFF] text-[#0A0A0A] border-b border-[#E5E5E5]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <div class="mb-6 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-[#525252]">
+          <span>Unified AI Business Workspace</span>
+          <span>01 / Introduction</span>
+        </div>
+
+        <!-- Massive Upper-Left Display Headline (Regular & Medium weights) -->
+        <h1 id="hero-headline" data-scroll-transform class="font-display font-normal text-[clamp(2.5rem,6vw,5.25rem)] leading-[1.03] tracking-[-0.03em] text-[#0A0A0A] max-w-5xl mb-14 lg:mb-20 will-change-transform origin-top-left">
+          <span class="hero-line">Everything your business needs to know.</span>
+          <span class="hero-line hero-line-delay font-editorial italic font-normal text-[#525252]">In one place.</span>
+        </h1>
+
+        <!-- Right-Aligned Offset Block (~60% width) -->
+        <div id="hero-subcopy" data-scroll-transform class="lg:ml-auto lg:w-[60%] flex flex-col gap-7 mb-20 lg:mb-24 will-change-transform">
+          <p class="font-editorial text-[20px] lg:text-[23px] text-[#3F3F3E] leading-[1.5] text-balance">
+            Manage GST invoices, search company documents, and get source-cited answers from your operational data — without switching between disconnected tools.
+          </p>
+          <div id="hero-cta-row" class="flex flex-wrap items-center gap-4">
+            <a href="../auth/Authentication.html" class="inline-flex items-center gap-3 bg-[#0A0A0A] text-[#FFFFFF] px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] hover:bg-[#1C1C1B] transition-colors">
+              <span>Get Started</span>
+              <span class="material-symbols-outlined text-[16px] text-[#CCFF00]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#scene-inversion" class="inline-flex items-center gap-2 border border-[#0A0A0A] text-[#0A0A0A] px-7 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] hover:bg-[#F5F5F5] transition-colors">
+              <span>Explore Story</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Product Demonstration Frame (Appears naturally in the scroll narrative) -->
+        <div id="hero-frame" data-scroll-transform class="border border-[#0A0A0A] bg-[#FFFFFF] overflow-hidden will-change-transform origin-center">
+          <div class="px-6 py-4 bg-[#FAFAFA] border-b border-[#E5E5E5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#525252]">
+              <span class="text-[#0A0A0A]">NEXUS AI</span>
+              <span>·</span>
+              <span>Interactive Sample Workspace</span>
+            </div>
+
+            <div role="tablist" aria-label="Product preview modes" class="flex flex-wrap items-center gap-2">
+              <button type="button" role="tab" aria-selected="true" data-hero-mode="invoices" class="hero-mode-btn bg-[#0A0A0A] text-[#FFFFFF] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors">
+                01 — Invoices
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-hero-mode="knowledge" class="hero-mode-btn bg-[#FFFFFF] border border-[#D4D4D4] text-[#525252] hover:border-[#0A0A0A] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors">
+                02 — Knowledge
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-hero-mode="assistant" class="hero-mode-btn bg-[#FFFFFF] border border-[#D4D4D4] text-[#525252] hover:border-[#0A0A0A] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors">
+                03 — Ask Nexus
+              </button>
+            </div>
+          </div>
+
+          <!-- Mode 01: Invoices -->
+          <div id="hero-panel-invoices" role="tabpanel" class="panel-transition p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-7 flex flex-col gap-6">
+              <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-[#E5E5E5]">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-1">Invoice #INV-0417</span>
+                  <h2 class="font-headline font-medium text-[22px] text-[#0A0A0A]">Apex Logistics Pvt Ltd</h2>
+                  <span class="text-body-sm text-[#525252] tabular-nums">GSTIN 27AABCA9182K1Z5 · Maharashtra (27)</span>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center rounded-full bg-[#FFFFFF] border border-[#15803D]/40 text-[#15803D] px-3 py-1 text-label-sm font-medium">GSTIN Verified</span>
+                  <span class="inline-flex items-center rounded-full bg-[#FFFFFF] border border-[#B45309]/40 text-[#B45309] px-3 py-1 text-label-sm font-medium">Pending Approval</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-6">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">Taxable amount</span>
+                  <span class="font-display font-medium text-[22px] text-[#0A0A0A] tabular-nums">₹96,780.00</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">IGST (18%)</span>
+                  <span class="font-display font-medium text-[22px] text-[#0A0A0A] tabular-nums">₹17,420.00</span>
+                </div>
+                <div>
+                  <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">Invoice total</span>
+                  <span class="font-display font-medium text-[22px] text-[#0A0A0A] tabular-nums">₹1,14,200.00</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-[#FAFAFA] border border-[#E5E5E5] p-6 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252]">Automated Checks</span>
+              <div class="divide-y divide-[#E5E5E5] text-body-sm">
+                <div class="py-2.5 flex justify-between"><span>Supplier GSTIN checksum</span><span class="text-[#15803D] font-medium">Passed</span></div>
+                <div class="py-2.5 flex justify-between"><span>HSN 996511 rate (18%)</span><span class="text-[#15803D] font-medium">Matched</span></div>
+                <div class="py-2.5 flex justify-between"><span>Approval status</span><span class="text-[#B45309] font-medium">Awaiting Manager</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 02: Knowledge -->
+          <div id="hero-panel-knowledge" role="tabpanel" hidden class="panel-transition p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252]">Collections</span>
+              <div class="border border-[#0A0A0A] bg-[#FAFAFA] px-4 py-2.5 flex justify-between text-body-sm font-medium"><span>Vendor Contracts</span><span class="tabular-nums text-[#525252]">14 docs</span></div>
+              <div class="border border-[#E5E5E5] px-4 py-2.5 flex justify-between text-body-sm text-[#525252]"><span>GST Compliance SOP</span><span class="tabular-nums">11 docs</span></div>
+              <div class="border border-[#E5E5E5] px-4 py-2.5 flex justify-between text-body-sm text-[#525252]"><span>Procurement Guidelines</span><span class="tabular-nums">9 docs</span></div>
+            </div>
+            <div class="lg:col-span-8 flex flex-col gap-4">
+              <div class="border border-[#E5E5E5] bg-[#FAFAFA] px-4 py-2.5 text-body-sm text-[#0A0A0A] flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-[#525252]" aria-hidden="true">search</span>
+                <span>Search results for "freight cap &amp; approval threshold"</span>
+              </div>
+              <div class="border border-[#E5E5E5] p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-label-sm">
+                  <span class="font-medium text-[#4338CA]">Vendor_Policy_v3.pdf · §2.4</span>
+                  <span class="text-[#525252]">Related: Approval_Limits.xlsx</span>
+                </div>
+                <p class="font-editorial text-body-md text-[#0A0A0A]">"Single-shipment freight invoices up to ₹1,25,000 require Manager sign-off when matched to an active GSTIN."</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mode 03: Ask Nexus -->
+          <div id="hero-panel-assistant" role="tabpanel" hidden class="panel-transition p-6 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-4">
+              <div class="self-end bg-[#0A0A0A] text-[#FFFFFF] px-4 py-2.5 text-body-sm">Does INV-0417 comply with our freight policy?</div>
+              <div class="border border-[#E5E5E5] bg-[#FAFAFA] p-5 flex flex-col gap-3">
+                <p class="font-editorial text-body-md text-[#0A0A0A] leading-relaxed">
+                  Yes. Apex Logistics invoice <span class="font-medium">#INV-0417</span> (<span class="tabular-nums font-medium">₹1,14,200</span>) is within your ₹1,25,000 freight cap and carries a verified GSTIN.
+                </p>
+                <div class="flex flex-wrap gap-2 text-label-sm">
+                  <span class="bg-[#FFFFFF] border border-[#E5E5E5] px-2.5 py-1 text-[#525252]">Citation: INV-0417</span>
+                  <span class="bg-[#FFFFFF] border border-[#E5E5E5] px-2.5 py-1 text-[#525252]">Citation: Vendor_Policy_v3.pdf, p. 4</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 border border-[#E5E5E5] bg-[#FAFAFA] p-6 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252]">Referenced Invoice</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A]">Apex Logistics · #INV-0417</span>
+              <span class="text-body-sm text-[#525252] tabular-nums">₹1,14,200 · GSTIN 27AABCA9182K1Z5</span>
+              <a href="#assistant" class="text-[11px] font-medium uppercase tracking-[0.12em] text-[#0A0A0A] underline underline-offset-4 pt-1">Try interactive assistant below →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIGNATURE DARK INVERSION SCENE (White -> Deep Black -> White, Pinned Serif Statement, 3 Tilted Draggable/Dismissible Cards) -->
+    <section id="scene-inversion" data-section="scene-inversion" data-chapter="02 · Synthesis" class="relative lg:min-h-[195vh] bg-[#FFFFFF] text-[#0A0A0A] border-b border-[#E5E5E5]">
+      <div class="lg:sticky lg:top-0 lg:min-h-screen max-w-7xl mx-auto px-6 lg:px-8 py-20 lg:py-24 flex flex-col justify-between gap-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <span id="inv-scene-label" class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00] bg-[#0A0A0A] px-3 py-1">02 / Unified Architecture</span>
+          <div class="flex items-center gap-3">
+            <span class="text-[11px] uppercase tracking-[0.14em] opacity-80 hidden sm:inline">Drag or dismiss cards to reveal statement</span>
+            <button id="inv-restore-btn" type="button" class="border border-current px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] hover:opacity-80 transition-opacity">
+              Reset Cards
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Large Serif Statement (Underneath overlapping tilted cards) -->
+        <div class="relative py-8 lg:py-16 flex items-center justify-center">
+          <h2 id="inv-pinned-statement" class="font-editorial font-normal text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.12] tracking-[-0.02em] text-center max-w-4xl mx-auto select-none">
+            Three disconnected sources, brought into <span class="italic">one unified</span> workspace.
+          </h2>
+
+          <!-- Three Tilted Draggable & Dismissible Product Cards -->
+          <div id="inv-cards-stage" class="lg:absolute lg:inset-0 grid grid-cols-1 md:grid-cols-3 gap-6 items-center pointer-events-none">
+            <!-- Card 01: Invoices -->
+            <article id="sig-card-0" data-card-idx="0" tabindex="0" class="inv-drag-card pointer-events-auto cursor-grab bg-[#1C1C1B] text-[#FFFFFF] border border-[#FFFFFF]/20 p-6 flex flex-col gap-4 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3">
+                <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-[#CCFF00]">01 · Invoices</span>
+                <button type="button" data-dismiss-card="0" aria-label="Dismiss Invoices card" class="w-7 h-7 border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#CCFF00] hover:text-[#0A0A0A] hover:border-[#CCFF00] inline-flex items-center justify-center text-[13px] transition-colors">×</button>
+              </div>
+              <div>
+                <span class="text-[11px] text-[#A3A3A3] block">Vanguard Precision Ltd</span>
+                <span class="font-display font-medium text-[24px] tabular-nums">₹99,120.00</span>
+              </div>
+              <div class="bg-[#141414] border border-[#FFFFFF]/10 p-3 text-[12px] flex flex-col gap-1.5">
+                <div class="flex justify-between"><span class="text-[#A3A3A3]">GSTIN</span><span class="tabular-nums">29AABCV3910M1Z4</span></div>
+                <div class="flex justify-between"><span class="text-[#A3A3A3]">CGST + SGST</span><span class="text-[#4ADE80] font-medium">18% Matched</span></div>
+              </div>
+            </article>
+
+            <!-- Card 02: Knowledge -->
+            <article id="sig-card-1" data-card-idx="1" tabindex="0" class="inv-drag-card pointer-events-auto cursor-grab bg-[#1C1C1B] text-[#FFFFFF] border border-[#FFFFFF]/20 p-6 flex flex-col gap-4 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3">
+                <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-[#CCFF00]">02 · Knowledge</span>
+                <button type="button" data-dismiss-card="1" aria-label="Dismiss Knowledge card" class="w-7 h-7 border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#CCFF00] hover:text-[#0A0A0A] hover:border-[#CCFF00] inline-flex items-center justify-center text-[13px] transition-colors">×</button>
+              </div>
+              <div>
+                <span class="text-[11px] text-[#A3A3A3] block">Vendor_Policy_v3.pdf · §2.4</span>
+                <p class="font-editorial text-[15px] text-[#FFFFFF] leading-snug mt-1">"Freight invoices up to ₹1,25,000 require Manager sign-off with active GSTIN."</p>
+              </div>
+              <div class="bg-[#141414] border border-[#FFFFFF]/10 p-3 text-[12px] flex justify-between">
+                <span class="text-[#A3A3A3]">Semantic match</span>
+                <span class="text-[#CCFF00] font-medium tabular-nums">98.4%</span>
+              </div>
+            </article>
+
+            <!-- Card 03: AI Assistant -->
+            <article id="sig-card-2" data-card-idx="2" tabindex="0" class="inv-drag-card pointer-events-auto cursor-grab bg-[#1C1C1B] text-[#FFFFFF] border border-[#FFFFFF]/20 p-6 flex flex-col gap-4 shadow-2xl">
+              <div class="flex items-center justify-between gap-2 border-b border-[#FFFFFF]/15 pb-3">
+                <span class="text-[11px] font-medium uppercase tracking-[0.14em] text-[#CCFF00]">03 · AI Assistant</span>
+                <button type="button" data-dismiss-card="2" aria-label="Dismiss AI Assistant card" class="w-7 h-7 border border-[#FFFFFF]/25 text-[#FFFFFF] hover:bg-[#CCFF00] hover:text-[#0A0A0A] hover:border-[#CCFF00] inline-flex items-center justify-center text-[13px] transition-colors">×</button>
+              </div>
+              <div class="bg-[#141414] border border-[#FFFFFF]/10 p-3 text-[12px] text-[#E5E5E5]">
+                "Approve invoice #14 if it complies with policy?"
+              </div>
+              <div class="text-[13px] leading-snug">
+                <span class="text-[#4ADE80] font-medium">Verified:</span> Within ₹2,50,000 Manager limit. Awaiting confirmation.
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-current/20 pt-4 text-[11px] uppercase tracking-[0.14em]">
+          <span>01 Invoices + 02 Knowledge + 03 AI Reasoning</span>
+          <span id="inv-assembly-status">Scroll to assemble</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03: INVOICE INTELLIGENCE (Pure White, 6 Scroll-Driven Stages + Pinned Invoice Preview) -->
+    <section id="invoices" data-section="invoices" data-chapter="03 · Invoice Intelligence" class="bg-[#FFFFFF] text-[#0A0A0A] border-b border-[#E5E5E5]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="flex flex-col gap-3 mb-2">
+            <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#525252]">03 / Invoice Intelligence</span>
+            <h2 class="font-display font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">
+              Every invoice, checked against the numbers that matter.
+            </h2>
+            <p class="font-editorial text-body-md text-[#525252] text-balance">
+              Scroll or select any of the six stages to watch a sample invoice transform into verified ledger data.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button type="button" data-inv-stage="0" class="inv-stage-btn story-stage text-left border border-[#0A0A0A] bg-[#FAFAFA] p-4">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#4338CA] font-medium block mb-0.5">01 · Document Arrival</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">Sample PDF uploaded</span>
+              <span class="text-body-sm text-[#525252]">Vanguard Precision.pdf enters the workspace queue without manual entry.</span>
+            </button>
+
+            <button type="button" data-inv-stage="1" class="inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5">02 · Vendor &amp; Invoice Details</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">Supplier &amp; date extracted</span>
+              <span class="text-body-sm text-[#525252]">Vanguard Precision Ltd, #INV-0421, and invoice date captured.</span>
+            </button>
+
+            <button type="button" data-inv-stage="2" class="inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5">03 · GSTIN &amp; Line Items</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">GSTIN &amp; HSN 8466 revealed</span>
+              <span class="text-body-sm text-[#525252]">15-digit GSTIN 29AABCV3910M1Z4 (Karnataka) and 2 line items parsed.</span>
+            </button>
+
+            <button type="button" data-inv-stage="3" class="inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5">04 · Taxable &amp; GST Amounts</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">CGST, SGST &amp; total appear</span>
+              <span class="text-body-sm text-[#525252]">₹84,000 taxable base + 9% CGST + 9% SGST = ₹99,120 total.</span>
+            </button>
+
+            <button type="button" data-inv-stage="4" class="inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5">05 · Deterministic Validation</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">GSTIN &amp; arithmetic verified</span>
+              <span class="text-body-sm text-[#525252]">Checksum, intra-state tax split, and HSN rate checks all pass.</span>
+            </button>
+
+            <button type="button" data-inv-stage="5" class="inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5">06 · Review Readiness</span>
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A] block mb-0.5">Ready for Manager approval</span>
+              <span class="text-body-sm text-[#525252]">Validation complete; routed cleanly to the Manager approval queue.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Central Invoice Interface -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24 border border-[#0A0A0A] bg-[#FFFFFF] p-6 lg:p-8 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E5E5E5]">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] block">Sample Invoice · Vanguard Precision.pdf</span>
+              <h3 class="font-headline font-medium text-[20px] text-[#0A0A0A]">Invoice #INV-0421 · 19 Nov 2026</h3>
+            </div>
+            <span id="inv-pin-badge" class="inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#D4D4D4] px-3 py-1 text-label-sm text-[#525252]">
+              Document arrived
+            </span>
+          </div>
+
+          <div id="inv-pin-vendor" class="bg-[#FAFAFA] border border-[#E5E5E5] p-4 transition-all">
+            <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252] mb-1">Vendor &amp; Invoice Details</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-headline font-medium text-title-md text-[#0A0A0A]">Vanguard Precision Ltd</span>
+              <span class="text-body-sm text-[#525252] tabular-nums">Place of supply: Karnataka (29)</span>
+            </div>
+          </div>
+
+          <div id="inv-pin-lines" class="bg-[#FAFAFA] border border-[#E5E5E5] p-4 flex flex-col gap-2.5 transition-all">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">GSTIN &amp; Line Items</span>
+              <span class="text-label-sm font-medium text-[#0A0A0A] tabular-nums">GSTIN 29AABCV3910M1Z4</span>
+            </div>
+            <div class="divide-y divide-[#E5E5E5] text-body-sm">
+              <div class="py-1.5 flex justify-between gap-4">
+                <span class="text-[#525252]">CNC Spindle Collet Set (HSN 8466 · Qty 4)</span>
+                <span class="tabular-nums font-medium">₹56,000</span>
+              </div>
+              <div class="py-1.5 flex justify-between gap-4">
+                <span class="text-[#525252]">Precision Calibration Service (SAC 9987 · 1 lot)</span>
+                <span class="tabular-nums font-medium">₹28,000</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="inv-pin-tax" class="grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#FAFAFA] border border-[#E5E5E5] p-4 transition-all">
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">Taxable</span>
+              <span class="font-display font-medium text-[20px] tabular-nums">₹84,000</span>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">CGST (9%)</span>
+              <span class="font-display font-medium text-[20px] tabular-nums">₹7,560</span>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">SGST (9%)</span>
+              <span class="font-display font-medium text-[20px] tabular-nums">₹7,560</span>
+            </div>
+            <div>
+              <span class="block text-[11px] uppercase tracking-[0.1em] text-[#525252]">Total</span>
+              <span class="font-display font-medium text-[20px] tabular-nums">₹99,120</span>
+            </div>
+          </div>
+
+          <div id="inv-pin-valid" class="bg-[#FAFAFA] border border-[#E5E5E5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+            <div class="text-body-sm">
+              <span class="font-medium text-[#0A0A0A] block">Deterministic GST Validation</span>
+              <span id="inv-pin-valid-sub" class="text-[#525252]">Reading Vanguard Precision.pdf...</span>
+            </div>
+            <span id="inv-pin-status" class="text-label-sm font-medium text-[#525252] shrink-0">Queued</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04: KNOWLEDGE INTELLIGENCE (Warm Charcoal #1C1C1B Section, 6 Scroll-Driven Stages + Graph) -->
+    <section id="knowledge" data-section="knowledge" data-chapter="04 · Knowledge Intelligence" class="bg-[#1C1C1B] text-[#FFFFFF] border-b border-[#FFFFFF]/15">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="flex flex-col gap-3 mb-2">
+            <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">04 / Knowledge Intelligence</span>
+            <h2 class="font-display font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#FFFFFF]">
+              Find the information hidden inside your business documents.
+            </h2>
+            <p class="font-editorial text-body-md text-[#D4D4D4] text-balance">
+              Scroll through the six stages or select any document node to inspect how NEXUS connects policies to answers.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-3">
+            <button type="button" data-kg-stage="0" class="kg-stage-btn story-stage text-left border border-[#CCFF00] bg-[#141414] p-4">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#CCFF00] block mb-0.5">01 · Document Previews Enter</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Policy &amp; contract files ingested</span>
+              <span class="text-body-sm text-[#A3A3A3]">PDFs and spreadsheets enter the workspace with page-level structure intact.</span>
+            </button>
+
+            <button type="button" data-kg-stage="1" class="kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5">02 · Organized into Collections</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Grouped by business domain</span>
+              <span class="text-body-sm text-[#A3A3A3]">Vendor Contracts, Tax &amp; Compliance, Operations, and Governance.</span>
+            </button>
+
+            <button type="button" data-kg-stage="2" class="kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5">03 · Related Documents Connect</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Cross-document links traced</span>
+              <span class="text-body-sm text-[#A3A3A3]">Vendor Policy connects directly to Approval Limits and Procurement Guidelines.</span>
+            </button>
+
+            <button type="button" data-kg-stage="3" class="kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5">04 · Relevant Passages Highlighted</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Exact clauses surfaced</span>
+              <span class="text-body-sm text-[#A3A3A3]">Key threshold rules are extracted verbatim without losing context.</span>
+            </button>
+
+            <button type="button" data-kg-stage="4" class="kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5">05 · Semantic Search Results</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Matched by meaning, not keywords</span>
+              <span class="text-body-sm text-[#A3A3A3]">Querying "freight cap &amp; approval threshold" finds §2.4 immediately.</span>
+            </button>
+
+            <button type="button" data-kg-stage="5" class="kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40">
+              <span class="text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5">06 · Source Citations Visible</span>
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF] block mb-0.5">Traceable to every AI answer</span>
+              <span class="text-body-sm text-[#A3A3A3]">Document name, section, and page number travel into every response.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Connected Document Graph & Source Passage -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24 flex flex-col gap-6">
+          <div class="bg-[#141414] border border-[#FFFFFF]/20 p-6 lg:p-8 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-headline font-medium text-title-md text-[#FFFFFF]">Connected Document Graph</span>
+              <span id="kg-stage-pill" class="border border-[#CCFF00]/50 px-3 py-1 text-[11px] uppercase tracking-[0.12em] text-[#CCFF00]">01 · Ingestion</span>
+            </div>
+
+            <div class="hidden sm:block relative">
+              <svg viewBox="0 0 600 260" class="w-full h-auto" role="img" aria-label="Interactive document relationship graph">
+                <line id="edge-vp-al" x1="150" y1="62" x2="450" y2="62" stroke="#CCFF00" stroke-width="2" stroke-dasharray="300" stroke-dashoffset="0" />
+                <line id="edge-vp-pg" x1="150" y1="62" x2="300" y2="135" stroke="#CCFF00" stroke-width="2" stroke-dasharray="170" stroke-dashoffset="0" />
+                <line id="edge-gst-pg" x1="150" y1="200" x2="300" y2="135" stroke="#525252" stroke-width="1.5" stroke-dasharray="170" stroke-dashoffset="0" />
+                <line id="edge-al-ifh" x1="450" y1="62" x2="450" y2="200" stroke="#525252" stroke-width="1.5" stroke-dasharray="140" stroke-dashoffset="0" />
+                <line id="edge-pg-ifh" x1="300" y1="135" x2="450" y2="200" stroke="#525252" stroke-width="1.5" stroke-dasharray="170" stroke-dashoffset="0" />
+                <line id="edge-gst-ifh" x1="150" y1="200" x2="450" y2="200" stroke="#525252" stroke-width="1.5" stroke-dasharray="300" stroke-dashoffset="0" />
+              </svg>
+
+              <button type="button" data-doc-node="vendor-policy" style="left: 5%; top: 13%;" class="kg-node absolute bg-[#CCFF00] text-[#0A0A0A] font-medium px-3.5 py-2 text-label-sm transition-all">Vendor Policy</button>
+              <button type="button" data-doc-node="approval-limits" style="left: 62%; top: 13%;" class="kg-node absolute bg-[#1C1C1B] border border-[#FFFFFF]/30 text-[#FFFFFF] px-3.5 py-2 text-label-sm hover:border-[#CCFF00] transition-all">Approval Limits</button>
+              <button type="button" data-doc-node="procurement" style="left: 34%; top: 43%;" class="kg-node absolute bg-[#1C1C1B] border border-[#FFFFFF]/30 text-[#FFFFFF] px-3.5 py-2 text-label-sm hover:border-[#CCFF00] transition-all">Procurement Guidelines</button>
+              <button type="button" data-doc-node="gst-sop" style="left: 4%; top: 69%;" class="kg-node absolute bg-[#1C1C1B] border border-[#FFFFFF]/30 text-[#FFFFFF] px-3.5 py-2 text-label-sm hover:border-[#CCFF00] transition-all">GST Compliance SOP</button>
+              <button type="button" data-doc-node="finance-handbook" style="left: 57%; top: 69%;" class="kg-node absolute bg-[#1C1C1B] border border-[#FFFFFF]/30 text-[#FFFFFF] px-3.5 py-2 text-label-sm hover:border-[#CCFF00] transition-all">Internal Finance Handbook</button>
+            </div>
+
+            <div class="sm:hidden flex flex-col gap-2">
+              <button type="button" data-doc-node="vendor-policy" class="kg-node-mobile text-left bg-[#CCFF00] text-[#0A0A0A] font-medium px-4 py-2.5 text-label-sm">Vendor Policy</button>
+              <button type="button" data-doc-node="gst-sop" class="kg-node-mobile text-left bg-[#1C1C1B] border border-[#FFFFFF]/20 text-[#FFFFFF] px-4 py-2.5 text-label-sm">GST Compliance SOP</button>
+              <button type="button" data-doc-node="procurement" class="kg-node-mobile text-left bg-[#1C1C1B] border border-[#FFFFFF]/20 text-[#FFFFFF] px-4 py-2.5 text-label-sm">Procurement Guidelines</button>
+              <button type="button" data-doc-node="approval-limits" class="kg-node-mobile text-left bg-[#1C1C1B] border border-[#FFFFFF]/20 text-[#FFFFFF] px-4 py-2.5 text-label-sm">Approval Limits</button>
+              <button type="button" data-doc-node="finance-handbook" class="kg-node-mobile text-left bg-[#1C1C1B] border border-[#FFFFFF]/20 text-[#FFFFFF] px-4 py-2.5 text-label-sm">Internal Finance Handbook</button>
+            </div>
+
+            <div id="kg-search-bar" class="bg-[#1C1C1B] border border-[#FFFFFF]/20 px-4 py-2.5 text-body-sm text-[#FFFFFF] flex items-center justify-between gap-2 transition-all">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px] text-[#CCFF00]" aria-hidden="true">search</span>
+                <span id="kg-search-query">Semantic query: "stationery &amp; approval threshold"</span>
+              </div>
+              <span class="text-label-sm text-[#CCFF00] font-medium shrink-0">98% match</span>
+            </div>
+
+            <div class="bg-[#1C1C1B] border border-[#FFFFFF]/20 p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span id="kg-collection" class="text-[11px] uppercase tracking-[0.12em] text-[#CCFF00] font-medium">Vendor Contracts</span>
+                <span id="kg-citation" class="text-label-sm text-[#A3A3A3]">§2.4 · Page 4</span>
+              </div>
+              <h3 id="kg-title" class="font-headline font-medium text-title-md text-[#FFFFFF]">Vendor_Policy_v3.pdf</h3>
+              <p id="kg-passage" class="font-editorial text-body-md text-[#E5E5E5] leading-relaxed">
+                "Monthly stationery and office supply expenses up to ₹15,000 are pre-approved when billed by a GST-registered vendor."
+              </p>
+              <div id="kg-cite-footer" class="text-body-sm flex flex-col sm:flex-row sm:justify-between gap-2 pt-2 border-t border-[#FFFFFF]/15">
+                <div><span class="text-[#A3A3A3]">Related: </span><span id="kg-related" class="font-medium text-[#FFFFFF]">Approval Limits, Procurement Guidelines</span></div>
+                <div id="kg-ai-link" class="text-[#CCFF00] font-medium">Cited in November stationery spend query</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 05: UNIFIED AI ASSISTANT (Pure White #FFFFFF, 7 Scroll-Driven Stages + Suggested Prompts) -->
+    <section id="assistant" data-section="assistant" data-chapter="05 · Unified AI Assistant" class="bg-[#FFFFFF] text-[#0A0A0A] border-b border-[#E5E5E5]">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-6">
+          <div class="flex flex-col gap-3">
+            <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#525252]">05 / Unified AI Assistant</span>
+            <h2 class="font-display font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#0A0A0A]">
+              Ask your business a question. Get an answer you can verify.
+            </h2>
+            <p class="font-editorial text-body-md text-[#525252] text-balance">
+              Scroll through the seven-step reasoning flow, or select any question below to test the assistant directly.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-2">
+            <button type="button" data-ai-stage="0" class="ai-stage-btn story-stage text-left border border-[#0A0A0A] bg-[#FAFAFA] px-4 py-2.5">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#4338CA] font-medium">01 · User question appears</span>
+            </button>
+            <button type="button" data-ai-stage="1" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">02 · Assistant response develops</span>
+            </button>
+            <button type="button" data-ai-stage="2" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">03 · Relevant invoice records revealed</span>
+            </button>
+            <button type="button" data-ai-stage="3" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">04 · Knowledge citations appear</span>
+            </button>
+            <button type="button" data-ai-stage="4" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">05 · Complete answer visible</span>
+            </button>
+            <button type="button" data-ai-stage="5" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">06 · Consequential action proposed</span>
+            </button>
+            <button type="button" data-ai-stage="6" class="ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]">
+              <span class="text-[11px] uppercase tracking-[0.1em] text-[#525252]">07 · Confirmation interface appears</span>
+            </button>
+          </div>
+
+          <div class="pt-4 border-t border-[#E5E5E5] flex flex-col gap-2" role="group" aria-label="Sample assistant questions">
+            <span class="text-[11px] uppercase tracking-[0.12em] text-[#525252] mb-1">Or try a sample question</span>
+            <button type="button" data-ai-q="stationery" class="ai-q-btn text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors">
+              How much did we spend on stationery in November?
+            </button>
+            <button type="button" data-ai-q="vanguard" class="ai-q-btn text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors">
+              Find invoices from Vanguard Precision.
+            </button>
+            <button type="button" data-ai-q="procurement" class="ai-q-btn text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors">
+              Summarise our procurement policy.
+            </button>
+            <button type="button" data-ai-q="pending" class="ai-q-btn text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors">
+              Which invoices need approval?
+            </button>
+            <button type="button" data-ai-q="approve14" class="ai-q-btn text-left border border-[#B45309]/40 bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#B45309] hover:border-[#B45309] transition-colors">
+              Approve invoice #14 (Confirmation demo)
+            </button>
+          </div>
+        </div>
+
+        <!-- Pinned Conversational Surface -->
+        <div class="lg:col-span-7 lg:sticky lg:top-24 border border-[#0A0A0A] bg-[#FFFFFF] p-6 lg:p-8 flex flex-col gap-6">
+          <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.12em] text-[#525252] border-b border-[#E5E5E5] pb-4">
+            <span>Unified Gemini Assistant</span>
+            <span id="ai-stage-badge" class="text-[#4338CA] font-medium">01 · Question</span>
+          </div>
+
+          <div class="flex justify-end">
+            <div id="ai-user-bubble" class="bg-[#0A0A0A] text-[#FFFFFF] px-5 py-3 text-body-md">
+              Approve invoice #14 from Apex Logistics if it complies with policy.
+            </div>
+          </div>
+
+          <div id="ai-response-wrap" class="border-t border-[#E5E5E5] pt-6 flex flex-col gap-4">
+            <p id="ai-answer-text" class="font-editorial text-editorial-lg text-[#0A0A0A] leading-relaxed">
+              Invoice #14 (Apex Logistics Pvt Ltd, ₹48,200) passed GSTIN verification and is within your Manager approval limit.
+            </p>
+            <p id="ai-answer-sub" class="text-body-sm text-[#525252]">
+              Because approving an invoice changes financial ledger state, NEXUS requires your explicit confirmation below.
+            </p>
+
+            <div>
+              <button id="ai-cite-toggle" type="button" aria-expanded="true" class="inline-flex items-center gap-2 text-label-sm text-[#4338CA] hover:underline">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">fact_check</span>
+                <span id="ai-cite-label">Hide source citations (2)</span>
+              </button>
+              <div id="ai-cite-panel" class="mt-3 bg-[#FAFAFA] border border-[#E5E5E5] p-4 divide-y divide-[#E5E5E5] text-body-sm">
+                <div id="ai-cite-inv-row" class="py-2 flex justify-between">
+                  <span>INV-0014 · Apex Logistics Pvt Ltd (GSTIN 27AABCA9182K1Z5)</span>
+                  <span class="tabular-nums font-medium">₹48,200</span>
+                </div>
+                <div id="ai-cite-doc-row" class="pt-2 text-[#4338CA]">
+                  Document citation: Approval_Limits_Matrix.xlsx (Manager Queue · ₹2,50,000 cap)
+                </div>
+              </div>
+            </div>
+
+            <div id="ai-confirm-card" class="bg-[#FAFAFA] border border-[#0A0A0A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300">
+              <div>
+                <span class="text-[11px] uppercase tracking-[0.12em] text-[#B45309] font-medium block mb-1">Simulated Confirmation Gate</span>
+                <h3 class="font-headline font-medium text-title-md text-[#0A0A0A]">Please confirm: approve invoice #14?</h3>
+                <span class="text-body-sm text-[#525252] tabular-nums">Apex Logistics · ₹48,200 · GSTIN 27AABCA9182K1Z5 verified</span>
+              </div>
+              <div id="ai-confirm-actions" class="flex items-center gap-3 shrink-0">
+                <button id="ai-sim-confirm" type="button" class="bg-[#0A0A0A] text-[#FFFFFF] px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-[#1C1C1B]">Confirm (Demo)</button>
+                <button id="ai-sim-dismiss" type="button" class="border border-[#0A0A0A] text-[#0A0A0A] px-4 py-2 text-[11px] uppercase tracking-[0.12em] hover:bg-[#F5F5F5]">Dismiss</button>
+              </div>
+              <div id="ai-confirm-status" hidden class="text-body-sm font-medium"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CAPABILITIES & GOVERNANCE (Full-Width Charcoal #1C1C1B, 4-Col Desktop Structures, Thin Horizontal Rules, Lime Labels) -->
+    <section id="security" data-section="security" data-chapter="06 · Capabilities & Governance" class="bg-[#1C1C1B] text-[#FFFFFF] border-b border-[#FFFFFF]/15">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 py-24 flex flex-col gap-20">
+        <!-- Part A: 3-Engine Architecture Strip -->
+        <div class="flex flex-col gap-10">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#FFFFFF]/15 pb-8">
+            <div class="max-w-2xl flex flex-col gap-3">
+              <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">06 / System Architecture</span>
+              <h2 class="font-display font-normal text-[clamp(2rem,3.6vw,3rem)] leading-[1.08] tracking-[-0.025em] text-[#FFFFFF]">
+                Three engines, working as one system.
+              </h2>
+            </div>
+            <p class="font-editorial text-body-md text-[#D4D4D4] max-w-md text-balance">
+              Deterministic GST accounting, workspace-scoped document retrieval, and tool-calling reasoning without guesswork.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 border-b border-[#FFFFFF]/15 divide-y md:divide-y-0 md:divide-x divide-[#FFFFFF]/15">
+            <div class="py-6 md:pr-8 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#CCFF00]">01 · Invoice Intelligence</span>
+              <h3 class="font-headline font-medium text-[20px] text-[#FFFFFF]">Deterministic ledger</h3>
+              <p class="text-body-sm text-[#D4D4D4] leading-relaxed">SQLite ledger with GSTIN checksums, HSN validation, and exact CGST/SGST/IGST arithmetic.</p>
+            </div>
+            <div class="py-6 md:px-8 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#CCFF00]">02 · Business Knowledge</span>
+              <h3 class="font-headline font-medium text-[20px] text-[#FFFFFF]">Scoped vector retrieval</h3>
+              <p class="text-body-sm text-[#D4D4D4] leading-relaxed">ChromaDB collections indexed by section and page so every retrieved clause keeps its exact citation.</p>
+            </div>
+            <div class="py-6 md:pl-8 flex flex-col gap-3">
+              <span class="text-[11px] uppercase tracking-[0.14em] text-[#CCFF00]">03 · Unified AI Reasoning</span>
+              <h3 class="font-headline font-medium text-[20px] text-[#FFFFFF]">Human-confirmed actions</h3>
+              <p class="text-body-sm text-[#D4D4D4] leading-relaxed">Gemini queries both engines together and pauses for explicit confirmation before approving any invoice.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part B: 4-Column Editorial Governance Table -->
+        <div class="flex flex-col gap-8">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">07 / Governance &amp; Control</span>
+              <h2 class="font-display font-normal text-[clamp(1.75rem,3vw,2.5rem)] leading-[1.1] tracking-[-0.02em] text-[#FFFFFF]">
+                Built for operational accountability.
+              </h2>
+            </div>
+            <span class="text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3]">Workspace-level safeguards</span>
+          </div>
+
+          <div class="border-t border-[#FFFFFF]/20 divide-y divide-[#FFFFFF]/15">
+            <!-- Header Row (Desktop) -->
+            <div class="hidden lg:grid lg:grid-cols-12 gap-6 py-3 text-[11px] font-medium uppercase tracking-[0.14em] text-[#CCFF00]">
+              <div class="col-span-3">Safeguard</div>
+              <div class="col-span-5">Operational Guarantee</div>
+              <div class="col-span-3">System Enforcement</div>
+              <div class="col-span-1 text-right">Scope</div>
+            </div>
+
+            <div class="gov-row grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 py-6 items-start hover:bg-[#141414] px-2 -mx-2">
+              <div class="lg:col-span-3 font-headline font-medium text-title-md text-[#FFFFFF]">Workspace isolation</div>
+              <div class="lg:col-span-5 text-body-sm text-[#D4D4D4] leading-relaxed">Every workspace maintains its own isolated invoice ledger and scoped document collections, so records never cross workspace boundaries.</div>
+              <div class="lg:col-span-3 text-body-sm text-[#A3A3A3]">Scoped SQLite &amp; ChromaDB collections</div>
+              <div class="lg:col-span-1 flex lg:justify-end"><span class="gov-arrow text-[#FFFFFF] text-[16px]" aria-hidden="true">↗</span></div>
+            </div>
+
+            <div class="gov-row grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 py-6 items-start hover:bg-[#141414] px-2 -mx-2">
+              <div class="lg:col-span-3 font-headline font-medium text-title-md text-[#FFFFFF]">Role-based access</div>
+              <div class="lg:col-span-5 text-body-sm text-[#D4D4D4] leading-relaxed">Member, Manager, and Admin roles govern who can upload documents, approve invoices, export ledgers, and manage team access.</div>
+              <div class="lg:col-span-3 text-body-sm text-[#A3A3A3]">Enforced per API route</div>
+              <div class="lg:col-span-1 flex lg:justify-end"><span class="gov-arrow text-[#FFFFFF] text-[16px]" aria-hidden="true">↗</span></div>
+            </div>
+
+            <div class="gov-row grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 py-6 items-start hover:bg-[#141414] px-2 -mx-2">
+              <div class="lg:col-span-3 font-headline font-medium text-title-md text-[#FFFFFF]">Secure authentication</div>
+              <div class="lg:col-span-5 text-body-sm text-[#D4D4D4] leading-relaxed">Protected workspace sessions with scrypt credential hashing and rate-limited sign-in endpoints.</div>
+              <div class="lg:col-span-3 text-body-sm text-[#A3A3A3]">Session token &amp; scrypt</div>
+              <div class="lg:col-span-1 flex lg:justify-end"><span class="gov-arrow text-[#FFFFFF] text-[16px]" aria-hidden="true">↗</span></div>
+            </div>
+
+            <div class="gov-row grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-6 py-6 items-start hover:bg-[#141414] px-2 -mx-2">
+              <div class="lg:col-span-3 font-headline font-medium text-title-md text-[#FFFFFF]">Human confirmation</div>
+              <div class="lg:col-span-5 text-body-sm text-[#D4D4D4] leading-relaxed">Approving or rejecting invoices via the AI assistant always pauses for explicit user confirmation before writing to the ledger.</div>
+              <div class="lg:col-span-3 text-body-sm text-[#A3A3A3]">No silent state mutations</div>
+              <div class="lg:col-span-1 flex lg:justify-end"><span class="gov-arrow text-[#FFFFFF] text-[16px]" aria-hidden="true">↗</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 08: CLOSING STATEMENT (Pure White #FFFFFF) -->
+    <section id="scene-finale" data-chapter="08 · Together" class="bg-[#FFFFFF] text-[#0A0A0A] py-28 lg:py-36">
+      <div id="finale-content" data-scroll-transform class="max-w-5xl mx-auto px-6 lg:px-8 flex flex-col items-start gap-8 will-change-transform">
+        <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#525252]">08 / Ready When You Are</span>
+        <h2 class="font-display font-normal text-[clamp(2.5rem,5.5vw,4.75rem)] leading-[1.03] tracking-[-0.03em] text-[#0A0A0A]">
+          Your invoices, your documents, and your intelligence. <span class="font-editorial italic text-[#525252]">One connected workspace.</span>
+        </h2>
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a href="../auth/Authentication.html" class="inline-flex items-center gap-3 bg-[#0A0A0A] text-[#FFFFFF] px-7 py-4 text-[12px] font-medium uppercase tracking-[0.14em] hover:bg-[#1C1C1B] transition-colors">
+            <span>Enter NEXUS AI</span>
+            <span class="material-symbols-outlined text-[16px] text-[#CCFF00]" aria-hidden="true">arrow_forward</span>
+          </a>
+          <a href="#hero-scene" class="inline-flex items-center gap-2 border border-[#0A0A0A] text-[#0A0A0A] px-7 py-4 text-[12px] font-medium uppercase tracking-[0.14em] hover:bg-[#F5F5F5] transition-colors">
+            <span>Back to top</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. OVERSIZED CHARCOAL FOOTER (#141414 / #0A0A0A, Lime Labels, Circular CTA, Enormous Wordmark) -->
+  <footer class="bg-[#141414] text-[#FFFFFF] border-t border-[#FFFFFF]/15 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 pt-20 pb-10 flex flex-col gap-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">Navigation</span>
+          <nav aria-label="Footer Navigation" class="flex flex-col gap-2 text-body-sm text-[#D4D4D4]">
+            <a href="#hero-scene" class="hover:text-[#CCFF00] transition-colors">Overview</a>
+            <a href="#scene-inversion" class="hover:text-[#CCFF00] transition-colors">Synthesis</a>
+            <a href="#invoices" class="hover:text-[#CCFF00] transition-colors">Invoices</a>
+            <a href="#knowledge" class="hover:text-[#CCFF00] transition-colors">Knowledge</a>
+            <a href="#assistant" class="hover:text-[#CCFF00] transition-colors">Assistant</a>
+            <a href="#security" class="hover:text-[#CCFF00] transition-colors">Governance</a>
+          </nav>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">Contact</span>
+          <div class="flex flex-col gap-2 text-body-sm text-[#D4D4D4]">
+            <a href="mailto:hello@nexusai.work" class="hover:text-[#CCFF00] transition-colors">hello@nexusai.work</a>
+            <span>Mumbai · Bengaluru</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col gap-3">
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">Access</span>
+          <div class="flex flex-col gap-2 text-body-sm text-[#D4D4D4]">
+            <a href="../auth/Authentication.html" class="hover:text-[#CCFF00] transition-colors">Sign In</a>
+            <a href="../auth/Authentication.html" class="hover:text-[#CCFF00] transition-colors">Create Workspace</a>
+            <a href="#security" class="hover:text-[#CCFF00] transition-colors">Privacy &amp; Terms</a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 flex flex-col sm:items-end gap-3">
+          <span class="text-[11px] font-medium uppercase tracking-[0.16em] text-[#CCFF00]">Start Workspace</span>
+          <a href="../auth/Authentication.html" aria-label="Start NEXUS AI workspace" class="circle-cta w-24 h-24 rounded-full bg-[#CCFF00] text-[#0A0A0A] inline-flex flex-col items-center justify-center text-[11px] font-semibold uppercase tracking-[0.12em]">
+            <span>Launch</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Enormous Stretching Wordmark -->
+      <div class="border-t border-[#FFFFFF]/15 pt-8 flex flex-col gap-4">
+        <div class="font-display font-medium text-[clamp(3.75rem,17.5vw,15rem)] leading-[0.86] tracking-[-0.04em] text-[#FFFFFF] select-none" aria-hidden="true">
+          NEXUS AI
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 text-[11px] uppercase tracking-[0.14em] text-[#A3A3A3] pt-2">
+          <span>© 2026 NEXUS AI</span>
+          <span>Unified Invoice &amp; Knowledge Workspace</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Navigation Drawer -->
+  <dialog id="mobile-nav" class="m-0 ml-auto h-full max-h-none w-full max-w-xs bg-[#FFFFFF] border-l border-[#0A0A0A] text-[#0A0A0A] p-8 backdrop:bg-[#0A0A0A]/40">
+    <div class="flex items-center justify-between mb-8 pb-4 border-b border-[#E5E5E5]">
+      <span class="font-headline font-medium text-[14px] uppercase tracking-[0.12em]">NEXUS AI</span>
+      <button id="mobile-menu-close" type="button" aria-label="Close navigation menu" class="w-9 h-9 border border-[#E5E5E5] hover:border-[#0A0A0A] inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <nav aria-label="Mobile Navigation" class="flex flex-col gap-4 text-[20px] font-display">
+      <a href="#scene-inversion" class="mobile-nav-link py-1 hover:underline">Story</a>
+      <a href="#invoices" class="mobile-nav-link py-1 hover:underline">Invoices</a>
+      <a href="#knowledge" class="mobile-nav-link py-1 hover:underline">Knowledge</a>
+      <a href="#assistant" class="mobile-nav-link py-1 hover:underline">Assistant</a>
+      <a href="#security" class="mobile-nav-link py-1 hover:underline">Governance</a>
+      <a href="../auth/Authentication.html" class="mt-4 bg-[#0A0A0A] text-[#FFFFFF] px-5 py-3 text-center text-[12px] uppercase tracking-[0.14em]">Get Started</a>
+    </nav>
+  </dialog>
+
+  <script>
+    (function () {
+      var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+
+      // Mobile Drawer
+      var mobileNav = document.getElementById('mobile-nav');
+      var openNav = document.getElementById('mobile-menu-open');
+      var closeNav = document.getElementById('mobile-menu-close');
+      if (mobileNav && openNav) openNav.addEventListener('click', function () { mobileNav.showModal(); });
+      if (mobileNav && closeNav) closeNav.addEventListener('click', function () { mobileNav.close(); });
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', function () { if (mobileNav) mobileNav.close(); });
+      });
+
+      // Smart Headroom Header
+      var siteHeader = document.getElementById('site-header');
+      var lastScrollY = window.scrollY || 0;
+      function updateHeadroom() {
+        if (!siteHeader) return;
+        var y = window.scrollY || 0;
+        if (y > 96 && y > lastScrollY + 4) {
+          siteHeader.classList.add('header-hidden');
+        } else if (y < lastScrollY - 4 || y <= 96) {
+          siteHeader.classList.remove('header-hidden');
+        }
+        lastScrollY = y;
+      }
+
+      // 1. Hero 3-Mode Switcher
+      var heroPanels = {
+        invoices: document.getElementById('hero-panel-invoices'),
+        knowledge: document.getElementById('hero-panel-knowledge'),
+        assistant: document.getElementById('hero-panel-assistant')
+      };
+      document.querySelectorAll('.hero-mode-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-hero-mode');
+          document.querySelectorAll('.hero-mode-btn').forEach(function (b) {
+            var active = b.getAttribute('data-hero-mode') === mode;
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+            b.className = active
+              ? 'hero-mode-btn bg-[#0A0A0A] text-[#FFFFFF] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors'
+              : 'hero-mode-btn bg-[#FFFFFF] border border-[#D4D4D4] text-[#525252] hover:border-[#0A0A0A] px-3.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.12em] transition-colors';
+          });
+          Object.keys(heroPanels).forEach(function (k) {
+            if (heroPanels[k]) {
+              if (k === mode) heroPanels[k].removeAttribute('hidden');
+              else heroPanels[k].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // 2. Signature Inversion Scene: Drag & Dismiss Cards
+      var cardOffsets = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
+      var cardDismissed = [false, false, false];
+      var sigCards = [
+        document.getElementById('sig-card-0'),
+        document.getElementById('sig-card-1'),
+        document.getElementById('sig-card-2')
+      ];
+
+      sigCards.forEach(function (card, idx) {
+        if (!card) return;
+        var dragging = false;
+        var startX = 0, startY = 0, baseX = 0, baseY = 0;
+
+        card.addEventListener('pointerdown', function (e) {
+          if (e.target && e.target.closest('[data-dismiss-card]')) return;
+          dragging = true;
+          card.classList.add('is-dragging');
+          card.setPointerCapture(e.pointerId);
+          startX = e.clientX;
+          startY = e.clientY;
+          baseX = cardOffsets[idx].x;
+          baseY = cardOffsets[idx].y;
+        });
+
+        card.addEventListener('pointermove', function (e) {
+          if (!dragging) return;
+          cardOffsets[idx].x = baseX + (e.clientX - startX);
+          cardOffsets[idx].y = baseY + (e.clientY - startY);
+          updateInversionScene();
+        });
+
+        function stopDrag(e) {
+          if (!dragging) return;
+          dragging = false;
+          card.classList.remove('is-dragging');
+          try { card.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        card.addEventListener('pointerup', stopDrag);
+        card.addEventListener('pointercancel', stopDrag);
+      });
+
+      document.querySelectorAll('[data-dismiss-card]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var idx = Number(btn.getAttribute('data-dismiss-card'));
+          cardDismissed[idx] = true;
+          if (sigCards[idx]) sigCards[idx].setAttribute('hidden', '');
+        });
+      });
+
+      var restoreBtn = document.getElementById('inv-restore-btn');
+      if (restoreBtn) {
+        restoreBtn.addEventListener('click', function () {
+          cardOffsets = [{ x: 0, y: 0 }, { x: 0, y: 0 }, { x: 0, y: 0 }];
+          cardDismissed = [false, false, false];
+          sigCards.forEach(function (c) { if (c) c.removeAttribute('hidden'); });
+          updateInversionScene();
+        });
+      }
+
+      var invScene = document.getElementById('scene-inversion');
+      var invAssemblyStatus = document.getElementById('inv-assembly-status');
+      var baseRotations = [-4, 3, -2];
+
+      function updateInversionScene() {
+        if (!invScene) return;
+        var vh = window.innerHeight || 900;
+        var r = invScene.getBoundingClientRect();
+        // Progress 0 -> 1 across the pinned scroll span
+        var p = clamp01((vh * 0.65 - r.top) / Math.max(1, r.height - vh * 0.3));
+
+        // Smooth background inversion: white (0..0.15) -> deep black (0.15..0.82) -> white (0.82..1)
+        var darkFactor = 0;
+        if (p < 0.18) darkFactor = clamp01(p / 0.18);
+        else if (p <= 0.82) darkFactor = 1;
+        else darkFactor = 1 - clamp01((p - 0.82) / 0.18);
+
+        var bgVal = Math.round(lerp(255, 10, darkFactor));
+        var fgVal = Math.round(lerp(10, 255, darkFactor));
+        invScene.style.backgroundColor = 'rgb(' + bgVal + ',' + bgVal + ',' + bgVal + ')';
+        invScene.style.color = 'rgb(' + fgVal + ',' + fgVal + ',' + fgVal + ')';
+
+        // Cards enter from below, tilt over pinned statement, then assemble cleanly at 0.55..0.8
+        var assemble = clamp01((p - 0.45) / 0.32);
+        var enter = clamp01(p / 0.28);
+        sigCards.forEach(function (card, idx) {
+          if (!card || cardDismissed[idx]) return;
+          if (prefersReduced) {
+            card.style.transform = 'translate(' + cardOffsets[idx].x + 'px,' + cardOffsets[idx].y + 'px)';
+            return;
+          }
+          var rot = lerp(baseRotations[idx], 0, assemble);
+          var enterY = lerp(56 * (idx + 1), 0, enter);
+          var tx = cardOffsets[idx].x;
+          var ty = cardOffsets[idx].y + enterY;
+          card.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) rotate(' + rot.toFixed(2) + 'deg)';
+        });
+
+        if (invAssemblyStatus) {
+          invAssemblyStatus.textContent = assemble > 0.7 ? 'Unified composition' : (darkFactor > 0.5 ? 'Cards active · Drag or dismiss' : 'Scroll to enter');
+        }
+      }
+
+      // 3. Chapter 03: 6-Stage Invoice Controller
+      var pinBadge = document.getElementById('inv-pin-badge');
+      var pinVendor = document.getElementById('inv-pin-vendor');
+      var pinLines = document.getElementById('inv-pin-lines');
+      var pinTax = document.getElementById('inv-pin-tax');
+      var pinValid = document.getElementById('inv-pin-valid');
+      var pinValidSub = document.getElementById('inv-pin-valid-sub');
+      var pinStatus = document.getElementById('inv-pin-status');
+      var currentInvStage = -1;
+
+      function setInvoiceStage(stageIdx) {
+        if (stageIdx === currentInvStage) return;
+        currentInvStage = stageIdx;
+        document.querySelectorAll('.inv-stage-btn').forEach(function (b) {
+          var idx = Number(b.getAttribute('data-inv-stage'));
+          var active = idx === stageIdx;
+          b.className = active
+            ? 'inv-stage-btn story-stage text-left border border-[#0A0A0A] bg-[#FAFAFA] p-4'
+            : 'inv-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] p-4 hover:border-[#0A0A0A]';
+          var label = b.querySelector('span');
+          if (label) label.className = active ? 'text-[11px] uppercase tracking-[0.12em] text-[#4338CA] font-medium block mb-0.5' : 'text-[11px] uppercase tracking-[0.12em] text-[#525252] block mb-0.5';
+        });
+
+        if (pinVendor) pinVendor.className = stageIdx === 1 ? 'bg-[#FFFFFF] border border-[#0A0A0A] p-4 transition-all' : 'bg-[#FAFAFA] border border-[#E5E5E5] p-4 transition-all';
+        if (pinLines) pinLines.className = stageIdx === 2 ? 'bg-[#FFFFFF] border border-[#0A0A0A] p-4 flex flex-col gap-2.5 transition-all' : 'bg-[#FAFAFA] border border-[#E5E5E5] p-4 flex flex-col gap-2.5 transition-all';
+        if (pinTax) pinTax.className = stageIdx === 3 ? 'grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#FFFFFF] border border-[#0A0A0A] p-4 transition-all' : 'grid grid-cols-2 sm:grid-cols-4 gap-4 bg-[#FAFAFA] border border-[#E5E5E5] p-4 transition-all';
+        if (pinValid) pinValid.className = stageIdx >= 4 ? 'bg-[#FFFFFF] border border-[#15803D] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all' : 'bg-[#FAFAFA] border border-[#E5E5E5] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+
+        if (!pinBadge || !pinValidSub || !pinStatus) return;
+        if (stageIdx === 0) {
+          pinBadge.textContent = 'Document arrived';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#D4D4D4] px-3 py-1 text-label-sm text-[#525252]';
+          pinValidSub.textContent = 'Reading Vanguard Precision.pdf...';
+          pinStatus.textContent = 'Queued';
+          pinStatus.className = 'text-label-sm font-medium text-[#525252] shrink-0';
+        } else if (stageIdx === 1) {
+          pinBadge.textContent = 'Vendor Extracted';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#0A0A0A] px-3 py-1 text-label-sm text-[#0A0A0A]';
+          pinValidSub.textContent = 'Supplier Vanguard Precision Ltd & #INV-0421 captured.';
+          pinStatus.textContent = 'Header parsed';
+          pinStatus.className = 'text-label-sm font-medium text-[#0A0A0A] shrink-0';
+        } else if (stageIdx === 2) {
+          pinBadge.textContent = 'GSTIN & HSN Parsed';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#15803D]/40 px-3 py-1 text-label-sm text-[#15803D]';
+          pinValidSub.textContent = 'GSTIN 29AABCV3910M1Z4 & 2 line items (HSN 8466, SAC 9987) extracted.';
+          pinStatus.textContent = 'Lines matched';
+          pinStatus.className = 'text-label-sm font-medium text-[#15803D] shrink-0';
+        } else if (stageIdx === 3) {
+          pinBadge.textContent = 'Tax Calculated';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#4338CA]/40 px-3 py-1 text-label-sm text-[#4338CA]';
+          pinValidSub.textContent = '₹84,000 + ₹7,560 CGST + ₹7,560 SGST = ₹99,120.';
+          pinStatus.textContent = 'Amounts computed';
+          pinStatus.className = 'text-label-sm font-medium text-[#4338CA] shrink-0';
+        } else if (stageIdx === 4) {
+          pinBadge.textContent = 'Validation Passed';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#15803D]/40 px-3 py-1 text-label-sm text-[#15803D]';
+          pinValidSub.textContent = 'GSTIN checksum, intra-state split, and arithmetic verified.';
+          pinStatus.textContent = '3/3 Checks Passed';
+          pinStatus.className = 'text-label-sm font-medium text-[#15803D] shrink-0';
+        } else if (stageIdx === 5) {
+          pinBadge.textContent = 'Review Ready';
+          pinBadge.className = 'inline-flex items-center gap-1.5 rounded-full bg-[#FFFFFF] border border-[#15803D]/40 px-3 py-1 text-label-sm text-[#15803D]';
+          pinValidSub.textContent = 'Validation complete. Routed to Manager approval queue.';
+          pinStatus.textContent = 'Ready for Manager';
+          pinStatus.className = 'text-label-sm font-medium text-[#15803D] shrink-0';
+        }
+      }
+      document.querySelectorAll('.inv-stage-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setInvoiceStage(Number(btn.getAttribute('data-inv-stage'))); });
+      });
+
+      // 4. Chapter 04: Knowledge Graph
+      var kgManualOverride = false;
+      var kgData = {
+        'vendor-policy': { col: 'Vendor Contracts', cite: '§2.4 · Page 4', title: 'Vendor_Policy_v3.pdf', passage: '"Monthly stationery and office supply expenses up to ₹15,000 are pre-approved when billed by a GST-registered vendor."', related: 'Approval Limits, Procurement Guidelines', ai: 'Cited in November stationery spend query', edges: ['edge-vp-al', 'edge-vp-pg'] },
+        'gst-sop': { col: 'Tax & Compliance', cite: '§1.2 · Page 2', title: 'GST_Compliance_SOP.pdf', passage: '"Intra-state invoices must split tax evenly into CGST and SGST; inter-state invoices require IGST with matching state codes."', related: 'Procurement Guidelines, Internal Finance Handbook', ai: 'Cited in INV-0417 & INV-0421 validation', edges: ['edge-gst-pg', 'edge-gst-ifh'] },
+        'procurement': { col: 'Operations', cite: '§3.1 · Page 7', title: 'Procurement_Guidelines.pdf', passage: '"All recurring suppliers above ₹50,000 quarterly spend must have a verified GSTIN and signed SLA on file."', related: 'Vendor Policy, GST Compliance SOP, Internal Finance Handbook', ai: 'Cited in "Summarise our procurement policy"', edges: ['edge-vp-pg', 'edge-gst-pg', 'edge-pg-ifh'] },
+        'approval-limits': { col: 'Governance', cite: 'Row 4 · Sheet 1', title: 'Approval_Limits_Matrix.xlsx', passage: '"Members may submit up to ₹25,000; Managers approve up to ₹2,50,000; Admins approve all workspace payables."', related: 'Vendor Policy, Internal Finance Handbook', ai: 'Cited in "Which invoices need approval?"', edges: ['edge-vp-al', 'edge-al-ifh'] },
+        'finance-handbook': { col: 'Finance Playbooks', cite: '§5.0 · Page 19', title: 'Internal_Finance_Handbook.pdf', passage: '"Month-end GSTR-2B reconciliation exports must include only Manager- or Admin-approved invoices."', related: 'Approval Limits, Procurement Guidelines, GST Compliance SOP', ai: 'Cited in Q3 GSTR-2B export workflow', edges: ['edge-al-ifh', 'edge-pg-ifh', 'edge-gst-ifh'] }
+      };
+      var allEdges = ['edge-vp-al', 'edge-vp-pg', 'edge-gst-pg', 'edge-al-ifh', 'edge-pg-ifh', 'edge-gst-ifh'];
+
+      function selectKgNode(key) {
+        document.querySelectorAll('.kg-node').forEach(function (n) {
+          var active = n.getAttribute('data-doc-node') === key;
+          n.className = active
+            ? 'kg-node absolute bg-[#CCFF00] text-[#0A0A0A] font-medium px-3.5 py-2 text-label-sm transition-all'
+            : 'kg-node absolute bg-[#1C1C1B] border border-[#FFFFFF]/30 text-[#FFFFFF] px-3.5 py-2 text-label-sm hover:border-[#CCFF00] transition-all';
+        });
+        document.querySelectorAll('.kg-node-mobile').forEach(function (n) {
+          var active = n.getAttribute('data-doc-node') === key;
+          n.className = active
+            ? 'kg-node-mobile text-left bg-[#CCFF00] text-[#0A0A0A] font-medium px-4 py-2.5 text-label-sm'
+            : 'kg-node-mobile text-left bg-[#1C1C1B] border border-[#FFFFFF]/20 text-[#FFFFFF] px-4 py-2.5 text-label-sm';
+        });
+        var d = kgData[key];
+        if (d) {
+          allEdges.forEach(function (eid) {
+            var el = document.getElementById(eid);
+            if (el) {
+              var hi = d.edges.indexOf(eid) !== -1;
+              el.setAttribute('stroke', hi ? '#CCFF00' : '#525252');
+              el.setAttribute('stroke-width', hi ? '2' : '1.5');
+            }
+          });
+          document.getElementById('kg-collection').textContent = d.col;
+          document.getElementById('kg-citation').textContent = d.cite;
+          document.getElementById('kg-title').textContent = d.title;
+          document.getElementById('kg-passage').textContent = d.passage;
+          document.getElementById('kg-related').textContent = d.related;
+          document.getElementById('kg-ai-link').textContent = d.ai;
+        }
+      }
+      document.querySelectorAll('[data-doc-node]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          kgManualOverride = true;
+          selectKgNode(el.getAttribute('data-doc-node'));
+        });
+      });
+
+      var kgStagePill = document.getElementById('kg-stage-pill');
+      var kgSearchBar = document.getElementById('kg-search-bar');
+      var currentKgStage = -1;
+      var kgStageLabels = ['01 · Ingestion', '02 · Collections', '03 · Connections', '04 · Passages', '05 · Semantic Search', '06 · Citations'];
+
+      function setKnowledgeStage(stageIdx) {
+        if (stageIdx === currentKgStage) return;
+        currentKgStage = stageIdx;
+        document.querySelectorAll('.kg-stage-btn').forEach(function (b) {
+          var idx = Number(b.getAttribute('data-kg-stage'));
+          var active = idx === stageIdx;
+          b.className = active
+            ? 'kg-stage-btn story-stage text-left border border-[#CCFF00] bg-[#141414] p-4'
+            : 'kg-stage-btn story-stage text-left border border-[#FFFFFF]/15 bg-[#141414] p-4 hover:border-[#FFFFFF]/40';
+          var label = b.querySelector('span');
+          if (label) label.className = active ? 'text-[11px] uppercase tracking-[0.12em] text-[#CCFF00] block mb-0.5' : 'text-[11px] uppercase tracking-[0.12em] text-[#A3A3A3] block mb-0.5';
+        });
+        if (kgStagePill) kgStagePill.textContent = kgStageLabels[stageIdx] || '';
+        if (kgSearchBar) {
+          kgSearchBar.className = stageIdx === 4
+            ? 'bg-[#1C1C1B] border border-[#CCFF00] px-4 py-2.5 text-body-sm text-[#FFFFFF] flex items-center justify-between gap-2 transition-all'
+            : 'bg-[#1C1C1B] border border-[#FFFFFF]/20 px-4 py-2.5 text-body-sm text-[#FFFFFF] flex items-center justify-between gap-2 transition-all';
+        }
+        if (!kgManualOverride) {
+          if (stageIdx <= 1) selectKgNode('vendor-policy');
+          else if (stageIdx === 2) selectKgNode('procurement');
+          else if (stageIdx === 3) selectKgNode('gst-sop');
+          else if (stageIdx === 4) selectKgNode('approval-limits');
+          else selectKgNode('vendor-policy');
+        }
+      }
+      document.querySelectorAll('.kg-stage-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () { setKnowledgeStage(Number(btn.getAttribute('data-kg-stage'))); });
+      });
+
+      // 5. Chapter 05: AI Assistant Storytelling + Suggested Questions
+      var aiManualOverride = false;
+      var aiData = {
+        stationery: { q: 'How much did we spend on stationery in November?', ans: 'You spent ₹12,450 across 4 invoices in November 2026.', sub: 'PaperCraft Office Supplies accounted for ₹8,465 across two invoices. Total spend remains within the ₹15,000 monthly stationery cap.', cites: [['INV-0402 · PaperCraft Office Supplies', '₹5,120'], ['INV-0409 · PaperCraft Office Supplies', '₹3,345'], ['INV-0412 · Archival Print & Bind', '₹2,485'], ['INV-0415 · Metro Stationers', '₹1,500']], docCite: 'Document citation: Vendor_Policy_v3.pdf (§2.4 Office Supplies Cap)', confirm: false },
+        vanguard: { q: 'Find invoices from Vanguard Precision.', ans: 'Found 2 invoices from Vanguard Precision Ltd (GSTIN 29AABCV3910M1Z4) totalling ₹1,63,420.', sub: 'INV-0421 (₹99,120) is pending Manager review; INV-0388 (₹64,300) was approved on Nov 18.', cites: [['INV-0421 · Vanguard Precision Ltd (Pending)', '₹99,120'], ['INV-0388 · Vanguard Precision Ltd (Approved)', '₹64,300']], docCite: 'Document citation: Vendor_Policy_v3.pdf (Verified Supplier Registry)', confirm: false },
+        procurement: { q: 'Summarise our procurement policy.', ans: 'Recurring suppliers above ₹50,000 per quarter require a verified GSTIN and signed SLA before payment.', sub: 'Stationery and office supplies up to ₹15,000/month are pre-approved; invoices above ₹25,000 require Manager approval.', cites: [['Procurement_Guidelines.pdf · §3.1', 'Vendor SLA rule'], ['Approval_Limits_Matrix.xlsx · Row 4', '₹25,000 threshold']], docCite: 'Document citation: Procurement_Guidelines.pdf & Approval_Limits_Matrix.xlsx', confirm: false },
+        pending: { q: 'Which invoices need approval?', ans: '7 invoices are currently awaiting Manager or Admin approval, totalling ₹3,42,800.', sub: 'The largest pending items are INV-0417 (Apex Logistics, ₹1,14,200) and INV-0421 (Vanguard Precision, ₹99,120).', cites: [['INV-0417 · Apex Logistics Pvt Ltd', '₹1,14,200'], ['INV-0421 · Vanguard Precision Ltd', '₹99,120'], ['INV-0014 · Apex Logistics Pvt Ltd', '₹48,200']], docCite: 'Document citation: Approval_Limits_Matrix.xlsx (Manager Queue)', confirm: false },
+        approve14: { q: 'Approve invoice #14 from Apex Logistics if it complies with policy.', ans: 'Invoice #14 (Apex Logistics Pvt Ltd, ₹48,200) passed GSTIN verification and is within your Manager approval limit.', sub: 'Because approving an invoice changes financial ledger state, NEXUS requires your explicit confirmation below.', cites: [['INV-0014 · Apex Logistics Pvt Ltd', '₹48,200']], docCite: 'Document citation: Approval_Limits_Matrix.xlsx (Consequential Action Gate)', confirm: true }
+      };
+
+      var citeToggle = document.getElementById('ai-cite-toggle');
+      var citePanel = document.getElementById('ai-cite-panel');
+      var citeLabel = document.getElementById('ai-cite-label');
+      if (citeToggle && citePanel) {
+        citeToggle.addEventListener('click', function () {
+          var isHidden = citePanel.hasAttribute('hidden');
+          if (isHidden) {
+            citePanel.removeAttribute('hidden');
+            citeToggle.setAttribute('aria-expanded', 'true');
+            citeLabel.textContent = citeLabel.textContent.replace('Show', 'Hide');
+          } else {
+            citePanel.setAttribute('hidden', '');
+            citeToggle.setAttribute('aria-expanded', 'false');
+            citeLabel.textContent = citeLabel.textContent.replace('Hide', 'Show');
+          }
+        });
+      }
+
+      var confirmCard = document.getElementById('ai-confirm-card');
+      var confirmActions = document.getElementById('ai-confirm-actions');
+      var confirmStatus = document.getElementById('ai-confirm-status');
+      document.getElementById('ai-sim-confirm').addEventListener('click', function () {
+        confirmActions.setAttribute('hidden', '');
+        confirmStatus.removeAttribute('hidden');
+        confirmStatus.className = 'text-body-sm font-medium text-[#15803D]';
+        confirmStatus.textContent = 'Demo confirmed: Invoice #14 marked approved (simulated).';
+      });
+      document.getElementById('ai-sim-dismiss').addEventListener('click', function () {
+        confirmActions.setAttribute('hidden', '');
+        confirmStatus.removeAttribute('hidden');
+        confirmStatus.className = 'text-body-sm font-medium text-[#525252]';
+        confirmStatus.textContent = 'Dismissed: Invoice #14 remains pending.';
+      });
+
+      var aiStageBadge = document.getElementById('ai-stage-badge');
+      var aiStageLabels = ['01 · Question', '02 · Developing', '03 · Invoice Records', '04 · Citations', '05 · Complete Answer', '06 · Action Proposed', '07 · Confirmation Gate'];
+      var currentAiStage = -1;
+
+      function setAssistantStage(stageIdx) {
+        if (stageIdx === currentAiStage) return;
+        currentAiStage = stageIdx;
+        document.querySelectorAll('.ai-stage-btn').forEach(function (b) {
+          var idx = Number(b.getAttribute('data-ai-stage'));
+          var active = idx === stageIdx;
+          b.className = active
+            ? 'ai-stage-btn story-stage text-left border border-[#0A0A0A] bg-[#FAFAFA] px-4 py-2.5'
+            : 'ai-stage-btn story-stage text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2.5 hover:border-[#0A0A0A]';
+          var span = b.querySelector('span');
+          if (span) span.className = active ? 'text-[11px] uppercase tracking-[0.1em] text-[#4338CA] font-medium' : 'text-[11px] uppercase tracking-[0.1em] text-[#525252]';
+        });
+        if (aiStageBadge) aiStageBadge.textContent = aiStageLabels[stageIdx] || '';
+        if (aiManualOverride) return;
+
+        var invRow = document.getElementById('ai-cite-inv-row');
+        var docRow = document.getElementById('ai-cite-doc-row');
+        if (invRow) invRow.className = stageIdx >= 2 ? 'py-2 flex justify-between font-medium text-[#0A0A0A]' : 'py-2 flex justify-between text-[#525252]';
+        if (docRow) docRow.className = stageIdx >= 3 ? 'pt-2 text-[#4338CA] font-medium' : 'pt-2 text-[#525252]';
+        if (confirmCard) {
+          if (stageIdx >= 5) {
+            confirmCard.removeAttribute('hidden');
+            confirmCard.className = stageIdx === 6
+              ? 'bg-[#FFFFFF] border border-[#0A0A0A] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300'
+              : 'bg-[#FAFAFA] border border-[#D4D4D4] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-all duration-300';
+          } else {
+            confirmCard.setAttribute('hidden', '');
+          }
+        }
+      }
+      document.querySelectorAll('.ai-stage-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          aiManualOverride = false;
+          setAssistantStage(Number(btn.getAttribute('data-ai-stage')));
+        });
+      });
+
+      document.querySelectorAll('.ai-q-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          aiManualOverride = true;
+          var key = btn.getAttribute('data-ai-q');
+          document.querySelectorAll('.ai-q-btn').forEach(function (b) {
+            var active = b.getAttribute('data-ai-q') === key;
+            if (b.getAttribute('data-ai-q') === 'approve14') {
+              b.className = active ? 'ai-q-btn text-left bg-[#0A0A0A] text-[#FFFFFF] px-4 py-2 text-label-sm transition-colors' : 'ai-q-btn text-left border border-[#B45309]/40 bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#B45309] hover:border-[#B45309] transition-colors';
+            } else {
+              b.className = active ? 'ai-q-btn text-left bg-[#0A0A0A] text-[#FFFFFF] px-4 py-2 text-label-sm transition-colors' : 'ai-q-btn text-left border border-[#E5E5E5] bg-[#FFFFFF] px-4 py-2 text-label-sm text-[#525252] hover:border-[#0A0A0A] hover:text-[#0A0A0A] transition-colors';
+            }
+          });
+          var d = aiData[key];
+          if (d) {
+            document.getElementById('ai-user-bubble').textContent = d.q;
+            document.getElementById('ai-answer-text').textContent = d.ans;
+            document.getElementById('ai-answer-sub').textContent = d.sub;
+            citePanel.innerHTML = d.cites.map(function (c) {
+              return '<div class="py-2 flex justify-between"><span>' + c[0] + '</span><span class="tabular-nums font-medium">' + c[1] + '</span></div>';
+            }).join('') + '<div class="pt-2 text-[#4338CA]">' + d.docCite + '</div>';
+            citeLabel.textContent = (citePanel.hasAttribute('hidden') ? 'Show' : 'Hide') + ' source citations (' + (d.cites.length + 1) + ')';
+            if (d.confirm) {
+              confirmCard.removeAttribute('hidden');
+              confirmActions.removeAttribute('hidden');
+              confirmStatus.setAttribute('hidden', '');
+            } else {
+              confirmCard.setAttribute('hidden', '');
+            }
+          }
+        });
+      });
+
+      // Global Scroll-Progress Engine
+      var progressBar = document.getElementById('scroll-progress-bar');
+      var heroScene = document.getElementById('hero-scene');
+      var heroHeadline = document.getElementById('hero-headline');
+      var heroSubcopy = document.getElementById('hero-subcopy');
+      var heroFrame = document.getElementById('hero-frame');
+      var invSection = document.getElementById('invoices');
+      var kgSection = document.getElementById('knowledge');
+      var edgeIds = ['edge-vp-al', 'edge-vp-pg', 'edge-gst-pg', 'edge-al-ifh', 'edge-pg-ifh', 'edge-gst-ifh'];
+      var aiSection = document.getElementById('assistant');
+
+      function onScrollFrame() {
+        updateHeadroom();
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var globalP = docH > 0 ? clamp01(window.scrollY / docH) : 0;
+        if (progressBar) progressBar.style.transform = 'scaleX(' + globalP.toFixed(4) + ')';
+
+        var vh = window.innerHeight || 900;
+
+        // Hero Scroll Choreography
+        if (!prefersReduced && heroScene && heroHeadline && heroSubcopy && heroFrame) {
+          var hr = heroScene.getBoundingClientRect();
+          var hp = clamp01(-hr.top / Math.max(1, hr.height * 0.55));
+          heroHeadline.style.opacity = String((1 - hp * 0.7).toFixed(3));
+          heroHeadline.style.transform = 'translateY(' + (-hp * 40).toFixed(1) + 'px) scale(' + (1 - hp * 0.04).toFixed(3) + ')';
+          heroHeadline.style.filter = hp > 0.04 ? 'blur(' + (hp * 4.5).toFixed(2) + 'px)' : 'none';
+          heroSubcopy.style.opacity = String((1 - hp * 0.6).toFixed(3));
+          heroSubcopy.style.transform = 'translateY(' + (-hp * 24).toFixed(1) + 'px)';
+          var frameScale = 0.96 + Math.sin(hp * Math.PI) * 0.05;
+          heroFrame.style.transform = 'translateY(' + (-hp * 20).toFixed(1) + 'px) scale(' + frameScale.toFixed(4) + ')';
+        }
+
+        // Signature Dark Inversion Scene
+        updateInversionScene();
+
+        // Chapter 03: Invoices
+        if (invSection) {
+          var ir = invSection.getBoundingClientRect();
+          var ip = clamp01((vh * 0.4 - ir.top) / Math.max(1, ir.height * 0.6));
+          setInvoiceStage(Math.min(5, Math.floor(ip * 6)));
+        }
+
+        // Chapter 04: Knowledge + SVG edges
+        if (kgSection) {
+          var kr = kgSection.getBoundingClientRect();
+          var kp = clamp01((vh * 0.45 - kr.top) / Math.max(1, kr.height * 0.62));
+          setKnowledgeStage(Math.min(5, Math.floor(kp * 6)));
+          if (!prefersReduced) {
+            var edgeDraw = clamp01((kp - 0.1) / 0.45);
+            edgeIds.forEach(function (eid) {
+              var el = document.getElementById(eid);
+              if (el) {
+                var len = Number(el.getAttribute('stroke-dasharray') || 200);
+                el.setAttribute('stroke-dashoffset', String(Math.round((1 - edgeDraw) * len)));
+              }
+            });
+          }
+        }
+
+        // Chapter 05: Assistant
+        if (aiSection) {
+          var ar = aiSection.getBoundingClientRect();
+          var ap = clamp01((vh * 0.4 - ar.top) / Math.max(1, ar.height * 0.62));
+          setAssistantStage(Math.min(6, Math.floor(ap * 7)));
+        }
+      }
+
+      var ticking = false;
+      function scheduleScrollFrame() {
+        if (!ticking) {
+          window.requestAnimationFrame(function () {
+            onScrollFrame();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', scheduleScrollFrame, { passive: true });
+      document.addEventListener('scroll', scheduleScrollFrame, { passive: true, capture: true });
+      window.addEventListener('resize', scheduleScrollFrame, { passive: true });
+      onScrollFrame();
+
+      // Active Nav Underline (no rounded pills)
+      var navLinks = document.querySelectorAll('.nav-link');
+      if ('IntersectionObserver' in window) {
+        var chapterObs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting && e.target.id) {
+              navLinks.forEach(function (l) {
+                var active = l.getAttribute('data-nav-link') === e.target.id;
+                l.className = active
+                  ? 'nav-link px-4 py-1 text-[#0A0A0A] underline underline-offset-4 decoration-2 transition-colors'
+                  : 'nav-link px-4 py-1 text-[#525252] hover:text-[#0A0A0A] transition-colors';
+              });
+            }
+          });
+        }, { rootMargin: '-30% 0px -55% 0px' });
+        document.querySelectorAll('[data-chapter]').forEach(function (s) { chapterObs.observe(s); });
+      }
+    })();
+  </script>
+</body>
+</html>

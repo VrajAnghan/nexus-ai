@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Executive Overview</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="Overview.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="cmd-trigger" type="button" aria-label="Search workspace" class="inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">search</span>
+          <span class="hidden sm:inline">Search</span>
+        </button>
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-12">
+    <!-- Editorial Hero -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-light-outline">
+      <div class="max-w-2xl">
+        <p class="font-editorial italic text-body-md text-light-text-secondary mb-2">Default Workspace · Monday, December 21</p>
+        <h1 class="font-display text-display-xl text-light-on-surface text-balance">
+          Good morning, Aarav. Everything is up to date.
+        </h1>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="../invoices/Invoices.html" class="inline-flex items-center gap-2 rounded bg-light-surface-elevated border border-light-outline-strong px-5 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span>Upload invoice</span>
+        </a>
+        <a href="../assistant/UnifiedAssistant.html" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>Ask NEXUS</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Minimal, High-Hierarchy Business Snapshot (4 open metrics) -->
+    <section aria-label="Business Summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-light-outline">
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Total invoice volume</span>
+        <span class="font-display text-display-lg text-light-on-surface tabular-nums">₹48,92,410</span>
+        <span class="text-body-sm text-light-emerald">+14.2% from last month</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Verified invoices</span>
+        <span class="font-display text-display-lg text-light-on-surface tabular-nums">284 <span class="text-headline-md text-light-text-muted font-normal">/ 291</span></span>
+        <span class="text-body-sm text-light-text-secondary">97.6% passed GST checks</span>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Pending approvals</span>
+        <span class="font-display text-display-lg text-light-amber tabular-nums">7</span>
+        <a href="../invoices/Invoices.html" class="text-body-sm text-light-on-surface underline underline-offset-4 hover:text-light-amber">Review pending queue →</a>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <span class="text-body-sm text-light-text-secondary">Knowledge documents</span>
+        <span class="font-display text-display-lg text-light-on-surface tabular-nums">38</span>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="text-body-sm text-light-text-secondary hover:text-light-on-surface">3 active collections →</a>
+      </div>
+    </section>
+
+    <!-- Main Editorial Two-Column Composition -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Left 7 Cols: Recent Invoices + Financial Overview -->
+      <div class="lg:col-span-7 flex flex-col gap-10">
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Recent invoices</h2>
+            <a href="../invoices/Invoices.html" class="text-label-lg text-light-text-secondary hover:text-light-on-surface">View all →</a>
+          </div>
+          <div class="rounded-md bg-light-surface-elevated border border-light-outline overflow-x-auto">
+            <table class="w-full border-collapse text-left">
+              <thead>
+                <tr class="border-b border-light-outline bg-light-surface">
+                  <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Vendor</th>
+                  <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Invoice</th>
+                  <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium text-right">Total</th>
+                  <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Status</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline">
+                <tr class="hover:bg-light-bg transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Kestrel Cloud Infra</td>
+                  <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">#INV-0419</td>
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹4,18,500</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-amber">
+                      <span class="h-1.5 w-1.5 rounded-full bg-light-amber"></span>Pending review
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-bg transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Vanguard Precision</td>
+                  <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">#INV-0014</td>
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹1,92,000</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-amber">
+                      <span class="h-1.5 w-1.5 rounded-full bg-light-amber"></span>Pending review
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-bg transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Solstice Logistics LLP</td>
+                  <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">#INV-0417</td>
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹86,400</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-emerald">
+                      <span class="h-1.5 w-1.5 rounded-full bg-light-emerald"></span>Verified
+                    </span>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-bg transition-colors duration-state-change">
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Meridian Advisory</td>
+                  <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">#INV-0416</td>
+                  <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹2,45,000</td>
+                  <td class="px-5 py-4">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-crimson">
+                      <span class="h-1.5 w-1.5 rounded-full bg-light-crimson"></span>Needs attention
+                    </span>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Financial Overview (Calm Monthly Trend) -->
+        <div class="rounded-md bg-light-surface-elevated border border-light-outline p-6">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface">Monthly spend</h2>
+              <p class="text-body-sm text-light-text-secondary">Jul – Dec 2026 · Inclusive of GST</p>
+            </div>
+            <a href="../analytics/Analytics.html" class="text-label-lg text-light-text-secondary hover:text-light-on-surface">Full analytics →</a>
+          </div>
+          <div class="grid grid-cols-6 items-end gap-4 h-36 pt-4">
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-bg-subtle rounded-t h-[52%]"></div>
+              <span class="text-label-sm text-light-text-muted">Jul</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-bg-subtle rounded-t h-[64%]"></div>
+              <span class="text-label-sm text-light-text-muted">Aug</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-bg-subtle rounded-t h-[58%]"></div>
+              <span class="text-label-sm text-light-text-muted">Sep</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-bg-subtle rounded-t h-[74%]"></div>
+              <span class="text-label-sm text-light-text-muted">Oct</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-bg-subtle rounded-t h-[82%]"></div>
+              <span class="text-label-sm text-light-text-muted">Nov</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full bg-light-primary rounded-t h-[96%]"></div>
+              <span class="text-label-sm text-light-on-surface font-semibold">Dec</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right 5 Cols: Quick AI Assistant + Recent Activity -->
+      <div class="lg:col-span-5 flex flex-col gap-10">
+        <!-- Quick AI Assistant Card -->
+        <div class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col gap-5">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md text-light-on-surface">AI Assistant</h2>
+            <span class="inline-flex items-center gap-1.5 text-label-sm text-light-iris">
+              <span class="h-2 w-2 rounded-full bg-light-iris"></span>Gemini connected
+            </span>
+          </div>
+          <p class="font-editorial text-body-md text-light-text-secondary">
+            Ask anything across your invoices and company documents.
+          </p>
+          <div class="flex flex-col gap-2">
+            <a href="../assistant/UnifiedAssistant.html" class="p-3 rounded bg-light-bg hover:bg-light-bg-subtle text-body-sm text-light-on-surface transition-colors duration-state-change">
+              “How much did we spend on stationery in November?”
+            </a>
+            <a href="../assistant/UnifiedAssistant.html" class="p-3 rounded bg-light-bg hover:bg-light-bg-subtle text-body-sm text-light-on-surface transition-colors duration-state-change">
+              “Which invoices are pending approval?”
+            </a>
+            <a href="../assistant/UnifiedAssistant.html" class="p-3 rounded bg-light-bg hover:bg-light-bg-subtle text-body-sm text-light-on-surface transition-colors duration-state-change">
+              “Summarise the procurement policy”
+            </a>
+          </div>
+          <form action="../assistant/UnifiedAssistant.html" class="flex gap-2 pt-2">
+            <input type="text" placeholder="Ask NEXUS a question..." class="flex-1 rounded bg-light-surface border border-light-outline-strong px-3.5 py-2.5 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+            <button type="submit" class="rounded bg-light-primary text-light-on-primary px-4 py-2.5 text-label-lg hover:opacity-90">Ask</button>
+          </form>
+        </div>
+
+        <!-- Recent Activity -->
+        <div>
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Recent activity</h2>
+            <a href="../administration/Administration.html" class="text-label-lg text-light-text-secondary hover:text-light-on-surface">Audit log →</a>
+          </div>
+          <div class="divide-y divide-light-outline border-y border-light-outline">
+            <div class="py-3.5 flex items-start justify-between gap-4">
+              <p class="text-body-sm text-light-on-surface">Batch upload: 4 GST invoices extracted and validated</p>
+              <span class="text-body-sm text-light-text-muted shrink-0">12m ago</span>
+            </div>
+            <div class="py-3.5 flex items-start justify-between gap-4">
+              <p class="text-body-sm text-light-on-surface"><span class="font-medium">Vendor_Policy_v3.pdf</span> indexed into Vendor Contracts</p>
+              <span class="text-body-sm text-light-text-muted shrink-0">1h ago</span>
+            </div>
+            <div class="py-3.5 flex items-start justify-between gap-4">
+              <p class="text-body-sm text-light-on-surface">Invoice #INV-0417 approved by Aarav Mehta</p>
+              <span class="text-body-sm text-light-text-muted shrink-0">3h ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Secondary Navigation Drawer (Four Stripes Menu = pattern) -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="../assistant/UnifiedAssistant.html" class="block py-1 hover:text-light-signal">AI Assistant</a></li>
+          <li><a href="../analytics/Analytics.html" class="block py-1 hover:text-light-signal">Analytics</a></li>
+          <li><a href="../exports/Exports.html" class="block py-1 hover:text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Team &amp; Members</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline mt-2">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+    })();
+  </script>
+</body>
+</html>

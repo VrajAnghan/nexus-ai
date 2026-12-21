@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Exports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Analytics</a>
+        <a href="Exports.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-12">
+
+    <!-- Page Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-light-outline">
+      <div class="max-w-2xl">
+        <p class="font-editorial italic text-body-md text-light-text-secondary mb-1">Audit-Ready Ledgers &amp; Tax Filings</p>
+        <h1 class="font-display text-display-lg text-light-on-surface">Export Centre</h1>
+      </div>
+      <div class="flex items-center gap-3">
+        <label for="export-format" class="text-label-sm text-light-text-secondary">Format</label>
+        <select id="export-format" class="rounded border border-light-outline bg-light-surface-elevated px-3.5 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+          <option value="xlsx">Excel Workbook (.xlsx)</option>
+          <option value="csv">CSV Ledger (.csv)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- 6 Export Templates Grid -->
+    <section aria-label="Export options" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface mb-3 block" aria-hidden="true">receipt_long</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">All invoices</h2>
+          <p class="text-body-sm text-light-text-secondary">Complete workspace ledger with line items, supplier GSTINs, and approval metadata (291 records).</p>
+        </div>
+        <button type="button" data-report="All Invoices" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-primary text-light-on-primary px-4 py-2.5 text-label-lg hover:opacity-90 transition-opacity">
+          <span>Generate export</span>
+        </button>
+      </article>
+
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface mb-3 block" aria-hidden="true">filter_alt</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Filtered invoices</h2>
+          <p class="text-body-sm text-light-text-secondary">Export a custom slice by date range, vendor, or review status without altering workspace views.</p>
+        </div>
+        <button type="button" data-report="Filtered Invoices (Dec 2026)" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-surface border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+          <span>Generate export</span>
+        </button>
+      </article>
+
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-emerald mb-3 block" aria-hidden="true">verified</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Approved invoices</h2>
+          <p class="text-body-sm text-light-text-secondary">Audit-ready payables cleared by workspace managers and ready for ERP import (284 records).</p>
+        </div>
+        <button type="button" data-report="Approved Invoices" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-surface border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+          <span>Generate export</span>
+        </button>
+      </article>
+
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface mb-3 block" aria-hidden="true">storefront</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Vendor reports</h2>
+          <p class="text-body-sm text-light-text-secondary">Aggregated spend, invoice count, payment terms, and GSTIN compliance score per vendor.</p>
+        </div>
+        <button type="button" data-report="Vendor Spend Report" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-surface border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+          <span>Generate export</span>
+        </button>
+      </article>
+
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-on-surface mb-3 block" aria-hidden="true">calendar_month</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">Monthly reports</h2>
+          <p class="text-body-sm text-light-text-secondary">Month-over-month spending breakdown across categories, cost centres, and approval turnaround.</p>
+        </div>
+        <button type="button" data-report="Monthly Summary (FY 26-27)" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-surface border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+          <span>Generate export</span>
+        </button>
+      </article>
+
+      <article class="rounded-md bg-light-surface-elevated border border-light-outline p-6 flex flex-col justify-between gap-6">
+        <div>
+          <span class="material-symbols-outlined text-[22px] text-light-amber mb-3 block" aria-hidden="true">account_balance</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface mb-2">GST reports</h2>
+          <p class="text-body-sm text-light-text-secondary">GSTR-2B reconciliation sheet detailing CGST, SGST, IGST, and HSN/SAC tax summaries.</p>
+        </div>
+        <button type="button" data-report="GST Reconciliation (GSTR-2B)" class="generate-export-btn inline-flex items-center justify-center gap-2 rounded bg-light-surface border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle transition-colors">
+          <span>Generate export</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Status Banner for Newly Generated Exports -->
+    <div id="export-toast" hidden class="rounded-md bg-light-emerald/10 border border-light-emerald/30 px-5 py-4 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-body-sm text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px] text-light-emerald" aria-hidden="true">check_circle</span>
+        <span id="export-toast-text">Export generated and added to Recent Exports.</span>
+      </div>
+      <button id="toast-download-btn" type="button" class="text-label-lg text-light-emerald hover:underline">Ready</button>
+    </div>
+
+    <!-- Recent Exports Table -->
+    <section>
+      <h2 class="font-headline text-headline-md text-light-on-surface mb-4">Recent exports</h2>
+      <div class="rounded-md bg-light-surface-elevated border border-light-outline overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-light-outline bg-light-surface">
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Report</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Format</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Generated by</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Date</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="exports-tbody" class="divide-y divide-light-outline">
+            <tr>
+              <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">GST Reconciliation (GSTR-2B)</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">XLSX · 184 KB</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Aarav Mehta</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Dec 20, 2026</td>
+              <td class="px-5 py-4 text-right"><span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Ready</span></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Approved Invoices (Nov 2026)</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">XLSX · 96 KB</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Priya Nair</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Dec 12, 2026</td>
+              <td class="px-5 py-4 text-right"><span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Ready</span></td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4 text-body-md font-medium text-light-on-surface">Vendor Spend Report</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">CSV · 42 KB</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Aarav Mehta</td>
+              <td class="px-5 py-4 text-body-sm text-light-text-secondary">Dec 05, 2026</td>
+              <td class="px-5 py-4 text-right"><span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Ready</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-over Secondary Navigation Drawer -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="../overview/Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="../assistant/UnifiedAssistant.html" class="block py-1 hover:text-light-signal">AI Assistant</a></li>
+          <li><a href="../analytics/Analytics.html" class="block py-1 hover:text-light-signal">Analytics</a></li>
+          <li><a href="Exports.html" class="block py-1 text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Team &amp; Members</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="../administration/Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline mt-2">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+
+      var formatSelect = document.getElementById('export-format');
+      var toast = document.getElementById('export-toast');
+      var toastText = document.getElementById('export-toast-text');
+      var tbody = document.getElementById('exports-tbody');
+
+      document.querySelectorAll('.generate-export-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var reportName = btn.getAttribute('data-report');
+          var fmt = formatSelect ? formatSelect.value.toUpperCase() : 'XLSX';
+          if (toast && toastText) {
+            toastText.textContent = reportName + ' (' + fmt + ') generated and ready.';
+            toast.removeAttribute('hidden');
+          }
+          if (tbody) {
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td class="px-5 py-4 text-body-md font-medium text-light-on-surface">' + reportName + '</td><td class="px-5 py-4 text-body-sm text-light-text-secondary">' + fmt + ' · 128 KB</td><td class="px-5 py-4 text-body-sm text-light-text-secondary">Aarav Mehta</td><td class="px-5 py-4 text-body-sm text-light-text-secondary">Just now</td><td class="px-5 py-4 text-right"><span class="inline-flex items-center gap-1 rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Ready</span></td>';
+            tbody.insertBefore(tr, tbody.firstChild);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

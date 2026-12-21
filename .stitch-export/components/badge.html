@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badge — NEXUS AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12 pb-6 border-b border-light-outline">
+    <p class="font-label text-label-sm text-light-text-muted mb-2">NEXUS AI Component Kit</p>
+    <h1 class="font-headline text-headline-lg text-light-on-surface mb-2">Status Pills</h1>
+    <p class="text-body-md text-light-text-secondary">
+      Calm, sentence-case pill badges for GST validation, approval, and document indexing states.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-light-on-surface mb-6">Semantic States</h2>
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- COMPONENT: badge-success -->
+      <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline-strong px-3 py-1 text-light-emerald">
+        <span class="h-2 w-2 rounded-full bg-light-emerald" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Verified</span>
+      </span>
+
+      <!-- COMPONENT: badge-warning -->
+      <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline-strong px-3 py-1 text-light-amber">
+        <span class="h-2 w-2 rounded-full bg-light-amber" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Pending review</span>
+      </span>
+
+      <!-- COMPONENT: badge-error -->
+      <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline-strong px-3 py-1 text-light-crimson">
+        <span class="h-2 w-2 rounded-full bg-light-crimson" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Needs attention</span>
+      </span>
+
+      <!-- COMPONENT: badge-status -->
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-2 rounded-full bg-light-surface-elevated border border-light-outline-strong px-3 py-1 text-light-iris">
+        <span class="h-2 w-2 rounded-full bg-light-iris" aria-hidden="true"></span>
+        <span data-design-text-token="label-sm" class="text-label-sm">Cited source</span>
+      </span>
+    </div>
+  </section>
+
+</body>
+</html>

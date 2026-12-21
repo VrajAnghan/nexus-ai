@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Knowledge Workspace</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Invoices</a>
+        <a href="KnowledgeWorkspace.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../administration/Administration.html" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-10">
+    <!-- Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <h1 class="font-display text-display-lg text-light-on-surface">Knowledge Workspace</h1>
+        <p class="font-editorial text-body-md text-light-text-secondary mt-1">
+          38 indexed documents across 3 ChromaDB collections · PDF, DOCX, TXT, CSV &amp; XLSX.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="toggle-map" type="button" class="inline-flex items-center gap-2 rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">hub</span>
+          <span>Toggle Knowledge Map</span>
+        </button>
+        <button type="button" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Upload document</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Optional Spatial Knowledge Map (Inspired by The BrAIn) -->
+    <section id="knowledge-map" class="rounded-md bg-light-primary text-light-on-primary p-8 relative overflow-hidden">
+      <div class="flex items-center justify-between mb-6">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-primary">Spatial Knowledge Map</h2>
+          <p class="text-body-sm text-light-outline-strong">Explore semantic relationships between collections and indexed documents. Optional for everyday workflows.</p>
+        </div>
+        <span class="rounded-full border border-light-text-secondary/50 px-3 py-1 text-label-sm text-light-outline">14,820 vectors</span>
+      </div>
+
+      <!-- Interactive SVG Constellation -->
+      <div class="relative w-full h-64 rounded bg-light-on-surface/40 border border-light-text-secondary/30 flex items-center justify-center">
+        <svg viewBox="0 0 800 240" class="w-full h-full" aria-label="Knowledge graph visualization">
+          <line x1="200" y1="120" x2="400" y2="70" stroke="#6F6E69" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="200" y1="120" x2="400" y2="170" stroke="#6F6E69" stroke-width="1.5" stroke-dasharray="4 4"/>
+          <line x1="400" y1="70" x2="620" y2="60" stroke="#CECBC2" stroke-width="1.5"/>
+          <line x1="400" y1="70" x2="620" y2="130" stroke="#CECBC2" stroke-width="1.5"/>
+          <line x1="400" y1="170" x2="620" y2="190" stroke="#CECBC2" stroke-width="1.5"/>
+
+          <circle cx="200" cy="120" r="10" fill="#B45309"/>
+          <text x="200" y="150" text-anchor="middle" fill="#FAF9F6" font-size="13" font-family="Plus Jakarta Sans">Default Workspace</text>
+
+          <circle cx="400" cy="70" r="8" fill="#FAF9F6"/>
+          <text x="400" y="50" text-anchor="middle" fill="#FAF9F6" font-size="12" font-family="Plus Jakarta Sans">Vendor Contracts (16)</text>
+
+          <circle cx="400" cy="170" r="8" fill="#FAF9F6"/>
+          <text x="400" y="198" text-anchor="middle" fill="#FAF9F6" font-size="12" font-family="Plus Jakarta Sans">GST Compliance 2026 (14)</text>
+
+          <circle cx="620" cy="60" r="6" fill="#15803D"/>
+          <text x="640" y="64" fill="#E5E3DC" font-size="12" font-family="Plus Jakarta Sans">Vendor_Policy_v3.pdf</text>
+
+          <circle cx="620" cy="130" r="6" fill="#15803D"/>
+          <text x="640" y="134" fill="#E5E3DC" font-size="12" font-family="Plus Jakarta Sans">Kestrel_MSA_2026.docx</text>
+
+          <circle cx="620" cy="190" r="6" fill="#15803D"/>
+          <text x="640" y="194" fill="#E5E3DC" font-size="12" font-family="Plus Jakarta Sans">GST_Circular_2026.pdf</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Search & Collections Filter -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-on-surface text-light-on-primary text-label-sm">All collections (38)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary">Vendor Contracts (16)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary">GST Compliance (14)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary">Finance SOPs (8)</button>
+      </div>
+      <input type="search" placeholder="Semantic search across chunks..." class="w-full sm:w-72 rounded bg-light-surface-elevated border border-light-outline-strong px-3.5 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+    </section>
+
+    <!-- Document Library -->
+    <section class="rounded-md bg-light-surface-elevated border border-light-outline overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-light-outline bg-light-surface">
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Document</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Collection</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Chunks</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Status</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline">
+          <tr class="hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Vendor_Policy_v3.pdf</div>
+              <div class="text-body-sm text-light-text-muted">PDF · 2.4 MB · Updated 2 days ago</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary">Vendor Contracts</td>
+            <td class="px-5 py-4 text-body-sm text-light-on-surface tabular-nums">148 chunks</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-emerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-emerald"></span>Indexed
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right">
+              <button data-open-chunks type="button" class="text-label-sm text-light-on-surface underline underline-offset-4 hover:text-light-iris">Inspect chunks</button>
+            </td>
+          </tr>
+          <tr class="hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">GST_Circular_2026.pdf</div>
+              <div class="text-body-sm text-light-text-muted">PDF · 1.1 MB · Updated 5 days ago</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary">GST Compliance</td>
+            <td class="px-5 py-4 text-body-sm text-light-on-surface tabular-nums">92 chunks</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-emerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-emerald"></span>Indexed
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right">
+              <button data-open-chunks type="button" class="text-label-sm text-light-on-surface underline underline-offset-4 hover:text-light-iris">Inspect chunks</button>
+            </td>
+          </tr>
+          <tr class="hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Q4_Stationery_Ledger.xlsx</div>
+              <div class="text-body-sm text-light-text-muted">XLSX · 420 KB · Uploaded 10m ago</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary">Finance SOPs</td>
+            <td class="px-5 py-4 text-body-sm text-light-text-muted tabular-nums">Processing...</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-amber">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-amber"></span>Embedding
+              </span>
+            </td>
+            <td class="px-5 py-4 text-right">
+              <span class="text-label-sm text-light-text-muted">Wait</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Document Chunks Drawer -->
+  <dialog id="chunks-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-lg bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-4 border-b border-light-outline mb-6">
+      <div>
+        <h2 class="font-headline text-headline-md">Vendor_Policy_v3.pdf</h2>
+        <p class="text-body-sm text-light-text-secondary">148 semantic chunks · ChromaDB</p>
+      </div>
+      <button id="chunks-close" type="button" aria-label="Close" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-4">
+      <div class="p-4 rounded bg-light-bg border border-light-outline">
+        <div class="text-label-sm text-light-iris mb-1">Chunk #42 · Page 12</div>
+        <p class="font-editorial text-body-sm text-light-on-surface">
+          All cloud infrastructure vendors billing under HSN 998314 must carry an active 15-character GSTIN and apply 18% IGST on interstate SaaS contracts.
+        </p>
+      </div>
+      <div class="p-4 rounded bg-light-bg border border-light-outline">
+        <div class="text-label-sm text-light-iris mb-1">Chunk #43 · Page 12</div>
+        <p class="font-editorial text-body-sm text-light-on-surface">
+          Invoices exceeding ₹1,00,000 require explicit Manager or Admin sign-off prior to ledger settlement.
+        </p>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var mapBtn = document.getElementById('toggle-map');
+      var mapEl = document.getElementById('knowledge-map');
+      if (mapBtn && mapEl) {
+        mapBtn.addEventListener('click', function () {
+          if (mapEl.hasAttribute('hidden')) mapEl.removeAttribute('hidden');
+          else mapEl.setAttribute('hidden', '');
+        });
+      }
+      var drawer = document.getElementById('chunks-drawer');
+      var closeBtn = document.getElementById('chunks-close');
+      document.querySelectorAll('[data-open-chunks]').forEach(function (btn) {
+        btn.addEventListener('click', function () { drawer.showModal(); });
+      });
+      if (closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Administration</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Compact Editorial Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary hover:border-light-outline-strong">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Overview</a>
+        <a href="../invoices/Invoices.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle transition-colors duration-state-change">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="menu-open" type="button" class="inline-flex items-center gap-2 rounded-full bg-light-primary text-light-on-primary px-3.5 py-1.5 text-label-lg">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-10">
+
+    <!-- Page Header & Tab Bar -->
+    <section class="flex flex-col gap-6 pb-8 border-b border-light-outline">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <p class="font-editorial italic text-body-md text-light-text-secondary mb-1">Workspace Governance &amp; RBAC</p>
+          <h1 class="font-display text-display-lg text-light-on-surface">Administration</h1>
+        </div>
+        <button id="invite-open" type="button" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90 transition-opacity self-start">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+          <span>Invite member</span>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Administration sections">
+        <button type="button" role="tab" aria-selected="true" data-tab="team" class="admin-tab rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 text-label-sm">Team &amp; Members</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="logs" class="admin-tab rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">Activity Logs</button>
+        <button type="button" role="tab" aria-selected="false" data-tab="settings" class="admin-tab rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong">Workspace Settings</button>
+      </div>
+    </section>
+
+    <!-- Tab 1: Team & Members -->
+    <section id="panel-team" role="tabpanel" class="flex flex-col gap-6">
+      <div class="rounded-md bg-light-surface-elevated border border-light-outline overflow-x-auto">
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b border-light-outline bg-light-surface">
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Member</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Role</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium">Status</th>
+              <th scope="col" class="px-5 py-3 text-label-sm text-light-text-secondary font-medium text-right">Last active</th>
+            </tr>
+          </thead>
+          <tbody id="team-tbody" class="divide-y divide-light-outline">
+            <tr>
+              <td class="px-5 py-4">
+                <span class="block text-body-md font-medium text-light-on-surface">Aarav Mehta</span>
+                <span class="block text-body-sm text-light-text-secondary">aarav@nexus-finance.in</span>
+              </td>
+              <td class="px-5 py-4">
+                <select aria-label="Role for Aarav Mehta" class="rounded border border-light-outline bg-light-bg px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="Admin" selected>Admin</option>
+                  <option value="Manager">Manager</option>
+                  <option value="Member">Member</option>
+                </select>
+              </td>
+              <td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Active</span></td>
+              <td class="px-5 py-4 text-right text-body-sm text-light-text-secondary">Online now</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4">
+                <span class="block text-body-md font-medium text-light-on-surface">Priya Nair</span>
+                <span class="block text-body-sm text-light-text-secondary">priya@nexus-finance.in</span>
+              </td>
+              <td class="px-5 py-4">
+                <select aria-label="Role for Priya Nair" class="rounded border border-light-outline bg-light-bg px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="Admin">Admin</option>
+                  <option value="Manager" selected>Manager</option>
+                  <option value="Member">Member</option>
+                </select>
+              </td>
+              <td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Active</span></td>
+              <td class="px-5 py-4 text-right text-body-sm text-light-text-secondary">1h ago</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4">
+                <span class="block text-body-md font-medium text-light-on-surface">Rohan Kulkarni</span>
+                <span class="block text-body-sm text-light-text-secondary">rohan@nexus-finance.in</span>
+              </td>
+              <td class="px-5 py-4">
+                <select aria-label="Role for Rohan Kulkarni" class="rounded border border-light-outline bg-light-bg px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="Admin">Admin</option>
+                  <option value="Manager">Manager</option>
+                  <option value="Member" selected>Member</option>
+                </select>
+              </td>
+              <td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-light-surface border border-light-emerald/30 text-light-emerald px-2.5 py-0.5 text-label-sm">Active</span></td>
+              <td class="px-5 py-4 text-right text-body-sm text-light-text-secondary">Yesterday</td>
+            </tr>
+            <tr>
+              <td class="px-5 py-4">
+                <span class="block text-body-md font-medium text-light-on-surface">Meera Deshmukh</span>
+                <span class="block text-body-sm text-light-text-secondary">meera@nexus-finance.in</span>
+              </td>
+              <td class="px-5 py-4">
+                <select aria-label="Role for Meera Deshmukh" class="rounded border border-light-outline bg-light-bg px-3 py-1.5 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+                  <option value="Admin">Admin</option>
+                  <option value="Manager">Manager</option>
+                  <option value="Member" selected>Member</option>
+                </select>
+              </td>
+              <td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-light-surface border border-light-amber/30 text-light-amber px-2.5 py-0.5 text-label-sm">Invited</span></td>
+              <td class="px-5 py-4 text-right text-body-sm text-light-text-secondary">Pending</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Tab 2: Activity Logs -->
+    <section id="panel-logs" role="tabpanel" hidden class="flex flex-col gap-6">
+      <div class="rounded-md bg-light-surface-elevated border border-light-outline divide-y divide-light-outline">
+        <div class="px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-body-md text-light-on-surface"><span class="font-medium">Aarav Mehta</span> approved invoice <span class="font-medium">#INV-0417</span> (₹1,14,200)</p>
+            <p class="text-body-sm text-light-text-secondary">Via AI Assistant confirmation card</p>
+          </div>
+          <span class="text-body-sm text-light-text-muted shrink-0">Today, 08:42</span>
+        </div>
+        <div class="px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-body-md text-light-on-surface"><span class="font-medium">Priya Nair</span> indexed <span class="font-medium">Vendor_Policy_v3.pdf</span> into Vendor Contracts</p>
+            <p class="text-body-sm text-light-text-secondary">24 semantic chunks embedded</p>
+          </div>
+          <span class="text-body-sm text-light-text-muted shrink-0">Today, 07:15</span>
+        </div>
+        <div class="px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-body-md text-light-on-surface"><span class="font-medium">Aarav Mehta</span> exported <span class="font-medium">GST Reconciliation (GSTR-2B)</span></p>
+            <p class="text-body-sm text-light-text-secondary">XLSX format · 184 KB</p>
+          </div>
+          <span class="text-body-sm text-light-text-muted shrink-0">Dec 20, 18:10</span>
+        </div>
+        <div class="px-6 py-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="text-body-md text-light-on-surface"><span class="font-medium">Rohan Kulkarni</span> uploaded 4 GST invoices</p>
+            <p class="text-body-sm text-light-text-secondary">Batch OCR &amp; GSTIN validation passed</p>
+          </div>
+          <span class="text-body-sm text-light-text-muted shrink-0">Dec 19, 14:30</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3: Workspace Settings -->
+    <section id="panel-settings" role="tabpanel" hidden class="max-w-2xl flex flex-col gap-8">
+      <div class="rounded-md bg-light-surface-elevated border border-light-outline p-8 flex flex-col gap-6">
+        <h2 class="font-headline text-headline-md text-light-on-surface">General configuration</h2>
+        <div>
+          <label for="ws-name" class="block text-label-lg text-light-on-surface mb-2">Workspace name</label>
+          <input id="ws-name" type="text" value="Default Workspace" class="w-full rounded border border-light-outline bg-light-bg px-4 py-2.5 text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="ws-gstin" class="block text-label-lg text-light-on-surface mb-2">Company GSTIN</label>
+            <input id="ws-gstin" type="text" value="27AABCN4821M1Z2" class="w-full rounded border border-light-outline bg-light-bg px-4 py-2.5 text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-0">
+          </div>
+          <div>
+            <label for="ws-currency" class="block text-label-lg text-light-on-surface mb-2">Primary currency</label>
+            <input id="ws-currency" type="text" value="INR (₹)" readonly class="w-full rounded border border-light-outline bg-light-bg-subtle px-4 py-2.5 text-body-md text-light-text-secondary">
+          </div>
+        </div>
+        <div class="pt-2">
+          <button id="save-settings-btn" type="button" class="rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90 transition-opacity">Save changes</button>
+          <span id="settings-saved" hidden class="ml-3 text-body-sm text-light-emerald font-medium">Saved</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Invite Member Modal -->
+  <dialog id="invite-modal" class="m-auto w-full max-w-md rounded-md bg-light-surface-elevated border border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/25">
+    <div class="flex items-center justify-between pb-4 border-b border-light-outline mb-6">
+      <h2 class="font-headline text-headline-md">Invite team member</h2>
+      <button id="invite-close" type="button" aria-label="Close modal" class="w-8 h-8 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <form id="invite-form" class="flex flex-col gap-5">
+      <div>
+        <label for="invite-email" class="block text-label-lg text-light-on-surface mb-2">Work email</label>
+        <input id="invite-email" type="email" required placeholder="colleague@nexus-finance.in" class="w-full rounded border border-light-outline bg-light-bg px-4 py-2.5 text-body-md focus:border-light-primary focus:ring-0">
+      </div>
+      <div>
+        <label for="invite-role" class="block text-label-lg text-light-on-surface mb-2">Workspace role</label>
+        <select id="invite-role" class="w-full rounded border border-light-outline bg-light-bg px-4 py-2.5 text-body-md focus:border-light-primary focus:ring-0">
+          <option value="Member">Member (Upload &amp; Query)</option>
+          <option value="Manager">Manager (Approve &amp; Export)</option>
+          <option value="Admin">Admin (Full Governance)</option>
+        </select>
+      </div>
+      <div class="flex justify-end gap-3 pt-2">
+        <button id="invite-cancel" type="button" class="rounded border border-light-outline-strong px-4 py-2 text-label-lg hover:bg-light-bg-subtle">Cancel</button>
+        <button type="submit" class="rounded bg-light-primary text-light-on-primary px-5 py-2 text-label-lg hover:opacity-90">Send invite</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Slide-over Secondary Navigation Drawer -->
+  <dialog id="menu-drawer" class="m-0 ml-auto h-full max-h-none w-full max-w-sm bg-light-surface-elevated border-l border-light-outline text-light-on-surface p-8 backdrop:bg-light-on-surface/20">
+    <div class="flex items-center justify-between pb-6 border-b border-light-outline mb-8">
+      <span class="font-headline text-headline-md">Workspace Menu</span>
+      <button id="menu-close" type="button" aria-label="Close menu" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex flex-col gap-8">
+      <div>
+        <p class="text-label-sm text-light-text-muted mb-3">Primary</p>
+        <ul class="flex flex-col gap-2 text-headline-md font-headline">
+          <li><a href="../overview/Overview.html" class="block py-1 hover:text-light-signal">Overview</a></li>
+          <li><a href="../invoices/Invoices.html" class="block py-1 hover:text-light-signal">Invoices</a></li>
+          <li><a href="../knowledge/KnowledgeWorkspace.html" class="block py-1 hover:text-light-signal">Knowledge</a></li>
+          <li><a href="../assistant/UnifiedAssistant.html" class="block py-1 hover:text-light-signal">AI Assistant</a></li>
+          <li><a href="../analytics/Analytics.html" class="block py-1 hover:text-light-signal">Analytics</a></li>
+          <li><a href="../exports/Exports.html" class="block py-1 hover:text-light-signal">Exports</a></li>
+        </ul>
+      </div>
+      <div class="pt-6 border-t border-light-outline">
+        <p class="text-label-sm text-light-text-muted mb-3">Administration</p>
+        <ul class="flex flex-col gap-2 text-body-md">
+          <li><a href="Administration.html" class="block py-1 text-light-signal">Team &amp; Members</a></li>
+          <li><a href="Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Activity Logs</a></li>
+          <li><a href="Administration.html" class="block py-1 text-light-text-secondary hover:text-light-on-surface">Workspace Settings</a></li>
+          <li><a href="../auth/Authentication.html" class="block py-1 text-light-crimson hover:underline mt-2">Switch workspace / Sign out</a></li>
+        </ul>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var drawer = document.getElementById('menu-drawer');
+      var openBtn = document.getElementById('menu-open');
+      var closeBtn = document.getElementById('menu-close');
+      if (drawer && openBtn) openBtn.addEventListener('click', function () { drawer.showModal(); });
+      if (drawer && closeBtn) closeBtn.addEventListener('click', function () { drawer.close(); });
+
+      // Tabs
+      var tabs = document.querySelectorAll('.admin-tab');
+      var panels = {
+        team: document.getElementById('panel-team'),
+        logs: document.getElementById('panel-logs'),
+        settings: document.getElementById('panel-settings')
+      };
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-tab');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.className = 'admin-tab rounded-full bg-light-surface-elevated border border-light-outline px-4 py-1.5 text-label-sm text-light-text-secondary hover:border-light-outline-strong';
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.className = 'admin-tab rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 text-label-sm';
+          Object.keys(panels).forEach(function (k) {
+            if (panels[k]) {
+              if (k === target) panels[k].removeAttribute('hidden');
+              else panels[k].setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+
+      // Invite modal
+      var inviteModal = document.getElementById('invite-modal');
+      var inviteOpen = document.getElementById('invite-open');
+      var inviteClose = document.getElementById('invite-close');
+      var inviteCancel = document.getElementById('invite-cancel');
+      var inviteForm = document.getElementById('invite-form');
+      var teamTbody = document.getElementById('team-tbody');
+
+      if (inviteModal && inviteOpen) inviteOpen.addEventListener('click', function () { inviteModal.showModal(); });
+      if (inviteModal && inviteClose) inviteClose.addEventListener('click', function () { inviteModal.close(); });
+      if (inviteModal && inviteCancel) inviteCancel.addEventListener('click', function () { inviteModal.close(); });
+
+      if (inviteForm && teamTbody && inviteModal) {
+        inviteForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var email = document.getElementById('invite-email').value.trim();
+          var role = document.getElementById('invite-role').value;
+          if (!email) return;
+          var tr = document.createElement('tr');
+          tr.innerHTML = '<td class="px-5 py-4"><span class="block text-body-md font-medium text-light-on-surface">' + email.split('@')[0] + '</span><span class="block text-body-sm text-light-text-secondary">' + email + '</span></td><td class="px-5 py-4 text-body-sm text-light-on-surface">' + role + '</td><td class="px-5 py-4"><span class="inline-flex items-center rounded-full bg-light-amber/10 text-light-amber px-2.5 py-0.5 text-label-sm">Invited</span></td><td class="px-5 py-4 text-right text-body-sm text-light-text-secondary">Just now</td>';
+          teamTbody.appendChild(tr);
+          inviteForm.reset();
+          inviteModal.close();
+        });
+      }
+
+      // Settings save
+      var saveBtn = document.getElementById('save-settings-btn');
+      var savedMsg = document.getElementById('settings-saved');
+      if (saveBtn && savedMsg) {
+        saveBtn.addEventListener('click', function () {
+          savedMsg.removeAttribute('hidden');
+          setTimeout(function () { savedMsg.setAttribute('hidden', ''); }, 2500);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

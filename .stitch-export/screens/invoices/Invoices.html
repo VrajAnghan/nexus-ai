@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS AI — Invoices</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-bg text-light-on-surface font-body antialiased min-h-screen">
+
+  <!-- Shared Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-bg/95 backdrop-blur-md border-b border-light-outline">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6">
+        <a href="../overview/Overview.html" class="flex items-center gap-2.5 shrink-0">
+          <span class="w-2.5 h-2.5 rounded-full bg-light-primary inline-block"></span>
+          <span class="font-headline text-title-md text-light-on-surface">NEXUS AI</span>
+        </a>
+        <a href="../auth/Authentication.html" class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-light-surface-elevated border border-light-outline px-3 py-1 text-label-sm text-light-text-secondary">
+          <span>Default Workspace</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">unfold_more</span>
+        </a>
+      </div>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a href="../overview/Overview.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Overview</a>
+        <a href="Invoices.html" aria-current="page" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-lg">Invoices</a>
+        <a href="../knowledge/KnowledgeWorkspace.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Knowledge</a>
+        <a href="../assistant/UnifiedAssistant.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">AI Assistant</a>
+        <a href="../analytics/Analytics.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Analytics</a>
+        <a href="../exports/Exports.html" class="px-3.5 py-1.5 rounded-full text-label-lg text-light-text-secondary hover:text-light-on-surface hover:bg-light-bg-subtle">Exports</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="../administration/Administration.html" class="inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Menu</span>
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-6 lg:px-8 py-12 flex flex-col gap-8">
+    <!-- Page Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <h1 class="font-display text-display-lg text-light-on-surface">Invoices</h1>
+        <p class="font-editorial text-body-md text-light-text-secondary mt-1">
+          AI-extracted GST invoices with deterministic tax validation and approval workflows.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="open-upload" type="button" class="inline-flex items-center gap-2 rounded bg-light-primary text-light-on-primary px-5 py-2.5 text-label-lg hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+          <span>Upload invoices</span>
+        </button>
+        <a href="../exports/Exports.html" class="inline-flex items-center gap-2 rounded bg-light-surface-elevated border border-light-outline-strong px-4 py-2.5 text-label-lg text-light-on-surface hover:bg-light-bg-subtle">
+          <span>Export Excel</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Search, Filter Pills & Bulk Actions -->
+    <section class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-on-surface text-light-on-primary text-label-sm">All (291)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary hover:border-light-outline-strong">Pending review (7)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary hover:border-light-outline-strong">Verified (284)</button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-elevated border border-light-outline text-label-sm text-light-text-secondary hover:border-light-outline-strong">Needs attention (3)</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <input type="search" placeholder="Search vendor, GSTIN, or #..." class="w-full sm:w-64 rounded bg-light-surface-elevated border border-light-outline-strong px-3.5 py-2 text-body-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+      </div>
+    </section>
+
+    <!-- Bulk Action Bar (shown when rows checked) -->
+    <div id="bulk-bar" hidden class="rounded-md bg-light-primary text-light-on-primary px-5 py-3 flex items-center justify-between">
+      <span class="text-label-lg"><span id="bulk-count">1</span> invoice selected</span>
+      <div class="flex items-center gap-3">
+        <button type="button" class="rounded bg-light-surface-elevated text-light-on-surface px-3.5 py-1.5 text-label-sm">Approve selected</button>
+        <button type="button" class="rounded bg-light-crimson text-light-on-crimson px-3.5 py-1.5 text-label-sm">Reject</button>
+      </div>
+    </div>
+
+    <!-- Invoice Table -->
+    <section class="rounded-md bg-light-surface-elevated border border-light-outline overflow-x-auto">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr class="border-b border-light-outline bg-light-surface">
+            <th scope="col" class="w-10 px-5 py-3.5"><input type="checkbox" aria-label="Select all" class="rounded border-light-outline-strong text-light-primary focus:ring-0"></th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Invoice #</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Vendor &amp; GSTIN</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Date</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium text-right">Total</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">GST Validation</th>
+            <th scope="col" class="px-5 py-3.5 text-label-sm text-light-text-secondary font-medium">Approval</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-light-outline">
+          <tr data-open-detail class="cursor-pointer hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4" onclick="event.stopPropagation()"><input type="checkbox" class="row-check rounded border-light-outline-strong text-light-primary focus:ring-0"></td>
+            <td class="px-5 py-4 text-body-sm font-semibold text-light-on-surface tabular-nums">#INV-0014</td>
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Vanguard Precision</div>
+              <div class="text-body-sm text-light-text-muted tabular-nums">27AAACV9014L1Z2</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">18 Dec 2026</td>
+            <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹1,92,000</td>
+            <td class="px-5 py-4 text-body-sm text-light-emerald">Passed (18% IGST)</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-amber">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-amber"></span>Pending review
+              </span>
+            </td>
+          </tr>
+
+          <tr data-open-detail class="cursor-pointer hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4" onclick="event.stopPropagation()"><input type="checkbox" class="row-check rounded border-light-outline-strong text-light-primary focus:ring-0"></td>
+            <td class="px-5 py-4 text-body-sm font-semibold text-light-on-surface tabular-nums">#INV-0419</td>
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Kestrel Cloud Infra</div>
+              <div class="text-body-sm text-light-text-muted tabular-nums">29AABCK4812R1Z5</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">16 Dec 2026</td>
+            <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹4,18,500</td>
+            <td class="px-5 py-4 text-body-sm text-light-emerald">Passed (18% IGST)</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-amber">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-amber"></span>Pending review
+              </span>
+            </td>
+          </tr>
+
+          <tr data-open-detail class="cursor-pointer hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4" onclick="event.stopPropagation()"><input type="checkbox" class="row-check rounded border-light-outline-strong text-light-primary focus:ring-0"></td>
+            <td class="px-5 py-4 text-body-sm font-semibold text-light-on-surface tabular-nums">#INV-0417</td>
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Solstice Logistics LLP</div>
+              <div class="text-body-sm text-light-text-muted tabular-nums">07AABFS1129M1Z8</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">14 Dec 2026</td>
+            <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹86,400</td>
+            <td class="px-5 py-4 text-body-sm text-light-emerald">Passed (9%+9% CGST/SGST)</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-emerald">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-emerald"></span>Approved
+              </span>
+            </td>
+          </tr>
+
+          <tr data-open-detail class="cursor-pointer hover:bg-light-bg transition-colors duration-state-change">
+            <td class="px-5 py-4" onclick="event.stopPropagation()"><input type="checkbox" class="row-check rounded border-light-outline-strong text-light-primary focus:ring-0"></td>
+            <td class="px-5 py-4 text-body-sm font-semibold text-light-on-surface tabular-nums">#INV-0416</td>
+            <td class="px-5 py-4">
+              <div class="text-body-md font-medium text-light-on-surface">Meridian Advisory</div>
+              <div class="text-body-sm text-light-text-muted tabular-nums">24AADCM7741P1Z1</div>
+            </td>
+            <td class="px-5 py-4 text-body-sm text-light-text-secondary tabular-nums">11 Dec 2026</td>
+            <td class="px-5 py-4 text-body-md font-medium text-light-on-surface text-right tabular-nums">₹2,45,000</td>
+            <td class="px-5 py-4 text-body-sm text-light-crimson">HSN code mismatch</td>
+            <td class="px-5 py-4">
+              <span class="inline-flex items-center gap-1.5 rounded-full bg-light-surface border border-light-outline-strong px-2.5 py-0.5 text-label-sm text-light-crimson">
+                <span class="h-1.5 w-1.5 rounded-full bg-light-crimson"></span>Needs attention
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="px-5 py-3.5 border-t border-light-outline bg-light-surface flex items-center justify-between text-body-sm text-light-text-secondary">
+        <span>Showing 1–4 of 291 invoices (click any row to inspect)</span>
+        <div class="flex gap-2">
+          <button type="button" class="px-3 py-1 rounded border border-light-outline-strong bg-light-surface-elevated">Previous</button>
+          <button type="button" class="px-3 py-1 rounded border border-light-outline-strong bg-light-surface-elevated">Next</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Invoice Detail & Original Document Preview Modal -->
+  <dialog id="detail-modal" class="rounded-md bg-light-surface-elevated border border-light-outline-strong text-light-on-surface w-full max-w-4xl p-0 backdrop:bg-light-on-surface/30">
+    <div class="px-6 py-4 border-b border-light-outline flex items-center justify-between">
+      <div>
+        <h2 class="font-headline text-headline-md">Invoice #INV-0014 · Vanguard Precision</h2>
+        <p class="text-body-sm text-light-text-secondary">Extracted via Gemini Multimodal · Deterministic GST check passed</p>
+      </div>
+      <button id="detail-close" type="button" aria-label="Close" class="w-9 h-9 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline">
+      <!-- Simulated Original Document Preview -->
+      <div class="p-6 bg-light-bg">
+        <div class="rounded bg-light-surface-elevated border border-light-outline p-6 flex flex-col gap-4 shadow-sm">
+          <div class="flex justify-between items-start border-b border-light-outline pb-4">
+            <div>
+              <div class="font-headline font-semibold text-title-md">VANGUARD PRECISION</div>
+              <div class="text-body-sm text-light-text-muted">GSTIN: 27AAACV9014L1Z2</div>
+            </div>
+            <div class="text-right">
+              <div class="text-label-sm font-semibold">TAX INVOICE</div>
+              <div class="text-body-sm text-light-text-secondary tabular-nums">#INV-0014</div>
+            </div>
+          </div>
+          <div class="flex justify-between text-body-sm py-2">
+            <span>Precision Machining &amp; Calibration (HSN 8466)</span>
+            <span class="tabular-nums">₹1,62,712</span>
+          </div>
+          <div class="flex justify-between text-body-sm text-light-text-secondary">
+            <span>IGST (18%)</span>
+            <span class="tabular-nums">₹29,288</span>
+          </div>
+          <div class="flex justify-between font-semibold text-body-md pt-3 border-t border-light-outline">
+            <span>Grand Total</span>
+            <span class="tabular-nums">₹1,92,000</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Extracted Metadata & Actions -->
+      <div class="p-6 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-4">
+          <h3 class="font-headline text-title-md">Extracted &amp; Validated Fields</h3>
+          <dl class="grid grid-cols-2 gap-4 text-body-sm">
+            <div><dt class="text-light-text-muted">Invoice Date</dt><dd class="font-medium mt-0.5 tabular-nums">18 Dec 2026</dd></div>
+            <div><dt class="text-light-text-muted">HSN / SAC</dt><dd class="font-medium mt-0.5 tabular-nums">8466 (Verified)</dd></div>
+            <div><dt class="text-light-text-muted">Taxable Value</dt><dd class="font-medium mt-0.5 tabular-nums">₹1,62,712</dd></div>
+            <div><dt class="text-light-text-muted">Total GST</dt><dd class="font-medium mt-0.5 tabular-nums">₹29,288</dd></div>
+          </dl>
+          <div id="detail-status-msg" hidden class="p-3 rounded bg-light-bg text-body-sm text-light-emerald font-medium">
+            Invoice #INV-0014 has been approved and recorded in the ledger.
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-3 pt-4 border-t border-light-outline">
+          <button type="button" class="rounded bg-light-crimson text-light-on-crimson px-4 py-2 text-label-lg hover:opacity-90">Reject</button>
+          <button id="detail-approve" type="button" class="rounded bg-light-primary text-light-on-primary px-5 py-2 text-label-lg hover:opacity-90">Approve invoice</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Upload / Batch Upload Modal -->
+  <dialog id="upload-modal" class="rounded-md bg-light-surface-elevated border border-light-outline-strong text-light-on-surface w-full max-w-lg p-6 backdrop:bg-light-on-surface/30">
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="font-headline text-headline-md">Upload invoices</h2>
+      <button id="upload-close" type="button" aria-label="Close" class="w-8 h-8 rounded-full hover:bg-light-bg-subtle inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <p class="text-body-sm text-light-text-secondary mb-5">Drop PDF, PNG, or JPG files for single or batch Gemini extraction and GST validation.</p>
+    <div class="border-2 border-dashed border-light-outline-strong rounded-md bg-light-bg p-10 text-center flex flex-col items-center gap-3 mb-5">
+      <span class="material-symbols-outlined text-[32px] text-light-text-secondary" aria-hidden="true">cloud_upload</span>
+      <span class="text-body-md font-medium">Drop invoice files here, or browse</span>
+      <span class="text-body-sm text-light-text-muted">Supports batch uploads up to 25 files</span>
+    </div>
+    <div class="flex justify-end gap-3">
+      <button id="upload-cancel" type="button" class="rounded px-4 py-2 text-label-lg text-light-text-secondary hover:bg-light-bg-subtle">Cancel</button>
+      <button id="upload-start" type="button" class="rounded bg-light-primary text-light-on-primary px-5 py-2 text-label-lg">Start extraction</button>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      var detailModal = document.getElementById('detail-modal');
+      var detailClose = document.getElementById('detail-close');
+      var detailApprove = document.getElementById('detail-approve');
+      var detailMsg = document.getElementById('detail-status-msg');
+      document.querySelectorAll('[data-open-detail]').forEach(function (row) {
+        row.addEventListener('click', function () { detailModal.showModal(); });
+      });
+      if (detailClose) detailClose.addEventListener('click', function () { detailModal.close(); });
+      if (detailApprove) detailApprove.addEventListener('click', function () { detailMsg.removeAttribute('hidden'); });
+
+      var uploadModal = document.getElementById('upload-modal');
+      var openUpload = document.getElementById('open-upload');
+      var uploadClose = document.getElementById('upload-close');
+      var uploadCancel = document.getElementById('upload-cancel');
+      var uploadStart = document.getElementById('upload-start');
+      if (openUpload) openUpload.addEventListener('click', function () { uploadModal.showModal(); });
+      if (uploadClose) uploadClose.addEventListener('click', function () { uploadModal.close(); });
+      if (uploadCancel) uploadCancel.addEventListener('click', function () { uploadModal.close(); });
+      if (uploadStart) uploadStart.addEventListener('click', function () { uploadModal.close(); });
+
+      var checks = document.querySelectorAll('.row-check');
+      var bulkBar = document.getElementById('bulk-bar');
+      var bulkCount = document.getElementById('bulk-count');
+      checks.forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var count = document.querySelectorAll('.row-check:checked').length;
+          if (count > 0) {
+            bulkCount.textContent = count;
+            bulkBar.removeAttribute('hidden');
+          } else {
+            bulkBar.setAttribute('hidden', '');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

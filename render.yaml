@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: nexus-ai-backend
+    runtime: docker
+    rootDir: backend
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/v1/health
+    disk:
+      name: nexus-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_PATH
+        value: /data/nexus.db
+      - key: BACKUP_DIR
+        value: /data/backups
+      - key: INVOICE_UPLOAD_DIR
+        value: /data/uploads/invoices
+      - key: KNOWLEDGE_UPLOAD_DIR
+        value: /data/uploads/knowledge
+      - key: CHROMA_DB_DIR
+        value: /data/chroma_db
+      - key: CORS_ORIGINS
+        value: https://frontend-puce-omega-1qcz4y31v8.vercel.app

@@ -166,7 +166,11 @@ export const api = {
           if (xhr.status >= 200 && xhr.status < 300) resolve(data);
           else reject(new ApiError(data.detail || data.error || 'Upload failed', xhr.status));
         } catch {
-          reject(new ApiError('Invalid upload response', xhr.status));
+          const msg =
+            xhr.status >= 502
+              ? `Server returned ${xhr.status} (backend may be waking up or timed out). Please retry.`
+              : `Invalid upload response (HTTP ${xhr.status})`;
+          reject(new ApiError(msg, xhr.status));
         }
       };
       xhr.onerror = () => reject(new ApiError('Network error during upload', 0));

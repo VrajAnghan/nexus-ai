@@ -1,5 +1,7 @@
 """Invoice Intelligence v1 API endpoints."""
 
+import hashlib
+import logging
 from pathlib import Path
 import sqlite3
 from typing import List, Optional
@@ -54,6 +56,7 @@ from app.services.invoice.normalizer import (
 from app.services.invoice.validator import validate_invoice
 
 router = APIRouter(prefix="/invoices", tags=["Invoice Intelligence"])
+logger = logging.getLogger("nexus.invoice.api")
 
 
 def _store_file(settings: Settings, filename: str, content: bytes) -> str:
@@ -272,8 +275,9 @@ async def upload_batch(
             )
         except (FileValidationError, GeminiServiceError, InvoiceExtractionError) as exc:
             results.append(BatchFileResult(filename=fname, success=False, error=exc.message))
-        except Exception:
-            results.append(BatchFileResult(filename=fname, success=False, error="Unexpected error processing file."))
+        except Exception as exc:
+            logger.exception("Unexpected error processing invoice '%s'", fname)
+            results.append(BatchFileResult(filename=fname, success=False, error=f"Processing error ({type(exc).__name__}): {exc}"))
 
     succeeded = sum(1 for r in results if r.success)
     return BatchUploadResponse(

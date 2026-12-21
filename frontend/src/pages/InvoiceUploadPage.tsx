@@ -40,9 +40,17 @@ export function InvoiceUploadPage({
     try {
       const res = await api.uploadInvoicesBatch(files, setProgress);
       setResults(res.results);
-      setFiles([]);
-      onToast('success', `Processed ${res.succeeded}/${res.total_files} invoice(s) — ${res.approved} approved, ${res.needs_review} need review.`);
-      onUploaded();
+      if (res.succeeded > 0) {
+        setFiles([]);
+        onToast(
+          res.failed > 0 ? 'info' : 'success',
+          `Processed ${res.succeeded}/${res.total_files} invoice(s) — ${res.approved} approved, ${res.needs_review} need review.`,
+        );
+        onUploaded();
+      } else {
+        const firstErr = res.results.find((r) => r.error)?.error;
+        onToast('error', firstErr || 'No invoices were saved. Check extraction results below.');
+      }
     } catch (e) {
       onToast('error', e instanceof ApiError ? e.message : 'Batch upload failed');
     } finally {

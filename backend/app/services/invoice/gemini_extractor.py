@@ -154,13 +154,17 @@ class InvoiceGeminiExtractor:
                 logger.warning("Gemini invoice APIError (attempt %d/%d, code=%s)", attempt, max_attempts, code)
                 if code in (401, 403) or "api key" in msg:
                     raise GeminiServiceError("Invalid or unauthorized Gemini API key.", status_code=401) from exc
+                if (code == 404 or "not_found" in msg or "no longer available" in msg) and model != "gemini-3.5-flash-lite":
+                    logger.warning("Model '%s' unavailable (404); falling back to gemini-3.5-flash-lite.", model)
+                    model = "gemini-3.5-flash-lite"
+                    continue
                 is_transient = code in (429, 500, 502, 503, 504) or "quota" in msg or "rate" in msg
                 if is_transient and attempt < max_attempts:
                     time.sleep(1.5 * attempt)
                     continue
                 if code == 429 or "quota" in msg or "rate" in msg:
                     raise GeminiServiceError("Gemini API rate limit or quota exceeded.", status_code=429) from exc
-                raise GeminiServiceError("Gemini API returned an error during extraction.", status_code=502) from exc
+                raise GeminiServiceError(f"Gemini API error ({code or 'unknown'}): {exc}", status_code=502) from exc
             except Exception as exc:
                 logger.warning("Unexpected Gemini error (attempt %d/%d): %s", attempt, max_attempts, exc)
                 if attempt < max_attempts:

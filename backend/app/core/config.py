@@ -30,8 +30,8 @@ class Settings(BaseSettings):
 
     # Google Gemini API
     GEMINI_API_KEY: str = Field(default="")
-    GEMINI_MODEL: str = Field(default="gemini-2.5-flash")
-    GEMINI_INVOICE_MODEL: str = Field(default="gemini-2.5-flash")
+    GEMINI_MODEL: str = Field(default="gemini-3.5-flash-lite")
+    GEMINI_INVOICE_MODEL: str = Field(default="gemini-3.5-flash-lite")
     GEMINI_EMBEDDING_MODEL: str = Field(default="gemini-embedding-001")
     GEMINI_TIMEOUT_SECONDS: int = Field(default=60, ge=5, le=300)
 

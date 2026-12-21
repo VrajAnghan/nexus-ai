@@ -27,3 +27,6 @@ chroma_db/
 # OS / Editor
 .DS_Store
 Thumbs.db
+
+# Vercel
+.vercel/

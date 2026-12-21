@@ -223,7 +223,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    Promise.all([api.authStatus(), api.me().catch(() => null)])
+    Promise.all([api.authStatus().catch(() => null), api.me().catch(() => null)])
       .then(([st, me]) => {
         setAuthStatus(st);
         setUser(me);

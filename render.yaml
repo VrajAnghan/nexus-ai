@@ -31,3 +31,11 @@ services:
         value: /data/chroma_db
       - key: CORS_ORIGINS
         value: https://frontend-puce-omega-1qcz4y31v8.vercel.app
+      - key: SUPABASE_URL
+        value: https://xdxhiigtnrdayrrfhotx.supabase.co
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_FILES_BUCKET
+        value: nexus-files
+      - key: SUPABASE_STATE_BUCKET
+        value: nexus-state

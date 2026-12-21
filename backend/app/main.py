@@ -36,6 +36,11 @@ from app.api.v1 import (
 from app.core.config import get_settings
 from app.core.events import register_event_handler
 from app.core.logging import configure_logging
+from app.core.supabase_storage import (
+    restore_state_from_supabase,
+    schedule_state_sync,
+    sync_state_to_supabase,
+)
 from app.services.notification.service import handle_notification_event
 from app.services.workflow_automation.service import handle_workflow_event
 from app.core.rate_limit import client_ip, rate_limiter
@@ -52,6 +57,7 @@ def _bootstrap_database_and_vectors() -> None:
     register_event_handler(handle_notification_event)
     settings = get_settings()
     settings.ensure_directories()
+    restore_state_from_supabase(settings)
     applied = run_migrations(
         db_path=settings.db_full_path,
         backup_dir=settings.backup_dir_path,
@@ -82,6 +88,7 @@ async def lifespan(app: FastAPI):
     configure_logging()
     _bootstrap_database_and_vectors()
     yield
+    sync_state_to_supabase(get_settings())
 
 
 def create_app(skip_bootstrap: bool = False) -> FastAPI:
@@ -119,6 +126,8 @@ def create_app(skip_bootstrap: bool = False) -> FastAPI:
                 return JSONResponse(status_code=exc.status_code, content={"success": False, "error": exc.detail, "detail": exc.detail})
 
         response = await call_next(request)
+        if request.method in ("POST", "PUT", "PATCH", "DELETE") and response.status_code < 400:
+            schedule_state_sync(settings)
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
         # Allow same-origin framing for PDF previews served via object/iframe

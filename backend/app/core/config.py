@@ -87,6 +87,12 @@ class Settings(BaseSettings):
         default="http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
     )
 
+    # Supabase Storage & State Persistence (optional)
+    SUPABASE_URL: str = Field(default="")
+    SUPABASE_SERVICE_ROLE_KEY: str = Field(default="")
+    SUPABASE_FILES_BUCKET: str = Field(default="nexus-files")
+    SUPABASE_STATE_BUCKET: str = Field(default="nexus-state")
+
     def _resolve(self, raw: str | Path) -> Path:
         p = Path(raw)
         return p.resolve() if p.is_absolute() else (BACKEND_DIR / p).resolve()
@@ -133,6 +139,9 @@ class Settings(BaseSettings):
     def is_api_key_configured(self) -> bool:
         key = (self.GEMINI_API_KEY or "").strip()
         return bool(key) and key not in ("your_api_key_here", "your_gemini_api_key_here")
+
+    def is_supabase_configured(self) -> bool:
+        return bool((self.SUPABASE_URL or "").strip() and (self.SUPABASE_SERVICE_ROLE_KEY or "").strip())
 
 
 @lru_cache()

@@ -13,6 +13,7 @@ from fastapi.responses import FileResponse, StreamingResponse
 from app.api.deps import get_embedding_service, get_rag_pipeline, get_vector_store
 from app.core.config import Settings, get_settings
 from app.core.security import AuthContext, get_current_auth, require_role
+from app.core.supabase_storage import ensure_local_file, upload_object
 from app.database.connection import get_db
 from app.database.repositories.audit import log_audit_event
 from app.database.repositories.conversations import (
@@ -162,6 +163,13 @@ async def upload_knowledge_documents(
             settings.knowledge_upload_dir_path.mkdir(parents=True, exist_ok=True)
             dest = settings.knowledge_upload_dir_path / f"{doc_id}_{filename}"
             dest.write_bytes(content)
+            upload_object(
+                settings.SUPABASE_FILES_BUCKET,
+                f"knowledge/{dest.name}",
+                content,
+                content_type=DOC_MIME_MAP.get(ext, "application/octet-stream"),
+                settings=settings,
+            )
 
             create_document(
                 conn,
@@ -291,8 +299,8 @@ def preview_document_file(
     if not storage:
         raise HTTPException(status_code=404, detail="Original file not stored for this document.")
     target = Path(storage).resolve()
-    if not target.exists() or not target.is_file():
-        raise HTTPException(status_code=404, detail="Document file not found on disk.")
+    if not ensure_local_file(target, f"knowledge/{target.name}"):
+        raise HTTPException(status_code=404, detail="Document file not found.")
     return FileResponse(str(target), media_type=DOC_MIME_MAP.get(target.suffix.lower(), "application/octet-stream"))
 
 

@@ -596,30 +596,20 @@ export default function App() {
             </div>
           </div>
 
-          {/* Contextual Sub-Tab Bar */}
+          {/* Contextual Sub-Tab Bar (same draggable sliding pill UI) */}
           {(() => {
             const activeSub = SUB_NAV.find((s) => s.matchRoutes.includes(route));
             if (!activeSub) return null;
             return (
-              <div className="border-t border-[var(--border)] bg-[var(--surface)]/70">
-                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
-                  {activeSub.items.map((sub) => {
-                    const isSubActive = route === sub.id;
-                    return (
-                      <button
-                        key={sub.id}
-                        type="button"
-                        onClick={() => navigate(sub.id)}
-                        className={`py-2.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
-                          isSubActive
-                            ? 'border-[var(--accent)] text-[var(--text)]'
-                            : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
-                        }`}
-                      >
-                        {sub.label}
-                      </button>
-                    );
-                  })}
+              <div className="border-t border-[var(--border)] bg-[var(--surface)]/70 py-2">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 flex items-center justify-center sm:justify-start overflow-x-auto">
+                  <DraggableNavBar
+                    items={activeSub.items}
+                    activeRoute={route}
+                    onSelect={navigate}
+                    size="sm"
+                    className="inline-flex"
+                  />
                 </div>
               </div>
             );

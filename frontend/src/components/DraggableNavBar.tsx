@@ -5,22 +5,28 @@ import type { NavRoute } from '../types';
 export interface PrimaryNavItem {
   id: NavRoute;
   label: string;
-  matchRoutes: NavRoute[];
+  matchRoutes?: NavRoute[];
 }
 
 export function DraggableNavBar({
   items,
   activeRoute,
   onSelect,
+  size = 'md',
+  className = 'hidden lg:flex',
 }: {
   items: PrimaryNavItem[];
   activeRoute: NavRoute;
   onSelect: (id: NavRoute) => void;
+  size?: 'md' | 'sm';
+  className?: string;
 }) {
   const navRef = useRef<HTMLElement | null>(null);
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
-  const activeIndex = items.findIndex((item) => item.matchRoutes.includes(activeRoute));
+  const activeIndex = items.findIndex((item) =>
+    item.matchRoutes ? item.matchRoutes.includes(activeRoute) : item.id === activeRoute,
+  );
 
   const [pillRect, setPillRect] = useState<{ x: number; width: number }>({ x: 4, width: 0 });
   const [dragging, setDragging] = useState(false);
@@ -157,11 +163,13 @@ export function DraggableNavBar({
       : pillRect.width;
   const targetX = dragging ? dragX : pillRect.x;
 
+  const isCompact = size === 'sm';
+
   return (
     <nav
       ref={navRef}
-      aria-label="Primary navigation"
-      className="relative hidden lg:flex items-center gap-1 bg-[var(--bg-subtle)] p-1 rounded-full border border-[var(--border)] select-none"
+      aria-label={isCompact ? 'Section navigation' : 'Primary navigation'}
+      className={`relative items-center gap-1 bg-[var(--bg-subtle)] p-1 rounded-full border border-[var(--border)] select-none ${className}`}
     >
       {targetWidth > 0 && (
         <motion.div
@@ -192,7 +200,9 @@ export function DraggableNavBar({
             onClick={() => {
               if (!dragState.current.hasMoved) onSelect(item.id);
             }}
-            className={`relative z-10 px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-colors duration-150 ${
+            className={`relative z-10 rounded-full font-medium whitespace-nowrap transition-colors duration-150 ${
+              isCompact ? 'px-3 py-1 text-xs' : 'px-3.5 py-1.5 text-[13px]'
+            } ${
               idx === activeIndex ? 'cursor-grab active:cursor-grabbing' : 'cursor-pointer'
             } ${
               isHighlighted

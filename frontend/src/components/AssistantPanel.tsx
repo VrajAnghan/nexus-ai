@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { api } from '../lib/api';
 import { formatMoney } from '../lib/format';
+import { NexusLogo } from './NexusLogo';
 import type {
   ChatScope,
   CollectionRecord,
@@ -315,8 +316,8 @@ export function AssistantPanel({
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center max-w-lg mx-auto py-8">
-            <div className="h-11 w-11 rounded-xl border border-[#4338CA]/25 bg-[#4338CA]/10 flex items-center justify-center mb-4">
-              <Sparkles className="h-5 w-5 text-[#4338CA]" />
+            <div className="h-12 w-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-sm flex items-center justify-center mb-4">
+              <NexusLogo className="h-6 w-6 text-[var(--text)]" />
             </div>
             <h3 className="font-display text-2xl font-semibold tracking-tight">
               {scope === 'knowledge' ? 'Ask your Knowledge Base' : scope === 'invoice' ? 'Invoice Intelligence AI' : 'Unified NEXUS Assistant'}

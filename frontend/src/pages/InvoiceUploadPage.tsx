@@ -203,6 +203,14 @@ export function InvoiceUploadPage({
 
       {files.length > 0 && (
         <div className="space-y-4">
+          {files.length > 10 && (
+            <div className="flex items-start gap-2.5 rounded-lg border border-[var(--amber)]/30 bg-[var(--amber-soft)] px-4 py-3 text-xs text-[var(--amber)]">
+              <AlertTriangle className="h-4 w-4 shrink-0 mt-0.5" />
+              <span>
+                You have queued <strong>{files.length} files</strong>. To stay within AI extraction rate limits, files are processed in batches of 5 with brief cooldown pauses (~15s between batches). Please keep this tab open until all batches finish.
+              </span>
+            </div>
+          )}
           <div className="flex items-center justify-between">
             <span className="font-mono-num text-xs uppercase tracking-wider text-[var(--text-muted)]">
               Staged Queue ({files.length})

@@ -224,6 +224,20 @@ export const ecoApi = {
     return req<MeetingRecord>('/api/v1/meetings/upload', { method: 'POST', body: f });
   },
   analyzeMeeting: (id: number) => req<MeetingRecord>(`/api/v1/meetings/${id}/analyze`, { method: 'POST' }),
+  meetingStatus: (id: number) =>
+    req<{ id: number; status: MeetingRecord['status']; error_message: string | null; duration_seconds: number | null }>(
+      `/api/v1/meetings/${id}/status`,
+    ),
+  retryMeeting: (id: number) =>
+    req<{ id: number; status: MeetingRecord['status']; error_message: string | null }>(
+      `/api/v1/meetings/${id}/retry`,
+      { method: 'POST' },
+    ),
+  askMeetings: (question: string, top_k = 5) =>
+    req<{
+      answer: string;
+      sources: Array<{ meeting_id: number; meeting_title?: string | null; timestamp: number; relevant_text: string }>;
+    }>('/api/v1/meetings/ask', { method: 'POST', body: JSON.stringify({ question, top_k }) }),
   createTasksFromMeeting: (id: number) => req<{ created_tasks: TaskRecord[] }>(`/api/v1/meetings/${id}/create-tasks`, { method: 'POST' }),
   publishMeetingToKb: (id: number) => req<{ success: boolean; document_id: string }>(`/api/v1/meetings/${id}/publish-knowledge`, { method: 'POST' }),
   deleteMeeting: (id: number) => req(`/api/v1/meetings/${id}`, { method: 'DELETE' }),

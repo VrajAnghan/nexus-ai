@@ -14,6 +14,12 @@ from app.core.config import Settings
 from app.core.events import emit_event
 from app.core.gemini_helper import generate_json, transcribe_audio_bytes
 from app.core.security import AuthContext, utc_now_iso
+from app.database.connection import get_connection
+from app.services.meeting_intelligence.client import (
+    MeetingMicroserviceError,
+    is_meeting_service_configured,
+    submit_and_process_audio,
+)
 from app.database.repositories.audit import log_audit_event
 from app.database.repositories.knowledge import (
     create_collection,
@@ -465,6 +471,7 @@ def upload_meeting_file(
     transcription_note = ""
     mime_type = AUDIO_MIME_MAP.get(ext) or TEXT_MIME_MAP.get(ext) or "application/octet-stream"
 
+    initial_status = "uploaded"
     if ext in TEXT_EXTENSIONS:
         raw_text = _decode_text_bytes(content).strip()
         if ext in (".vtt", ".srt"):
@@ -474,6 +481,9 @@ def upload_meeting_file(
             segments, detected = _extract_speaker_segments(transcript_text)
             part_list = _normalize_participants(part_list + detected)
         transcription_note = f"Extracted transcript directly from '{safe_name}'."
+    elif is_meeting_service_configured(settings):
+        initial_status = "transcribing"
+        transcription_note = "Audio uploaded. Processing in background via Whisper microservice."
     else:
         if not settings.is_api_key_configured():
             error_message = (
@@ -502,7 +512,7 @@ def upload_meeting_file(
             workspace_id, title, meeting_date, participants_json, recording_path,
             recording_mime, transcript_text, segments_json, status, error_message,
             created_by, created_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'uploaded', ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             auth.workspace_id,
@@ -513,6 +523,7 @@ def upload_meeting_file(
             mime_type,
             transcript_text,
             json.dumps(segments, ensure_ascii=False),
+            initial_status,
             error_message,
             auth.user_id,
             now,
@@ -1120,3 +1131,123 @@ def delete_meeting(
         summary=f"Deleted meeting '{row['title']}'.",
     )
     return {"success": True, "meeting_id": meeting_id}
+
+
+def process_audio_via_microservice(
+    meeting_id: int,
+    workspace_id: int,
+    settings: Settings,
+) -> None:
+    """Background worker: send uploaded audio to the Whisper microservice and persist results."""
+    conn = get_connection()
+    try:
+        row = conn.execute(
+            "SELECT id, title, recording_path FROM meetings WHERE id = ? AND workspace_id = ? LIMIT 1",
+            (meeting_id, workspace_id),
+        ).fetchone()
+        if row is None or not row["recording_path"]:
+            return
+
+        audio_path = Path(row["recording_path"])
+        if not audio_path.exists():
+            raise MeetingMicroserviceError("Uploaded audio file is missing on disk.")
+
+        result = submit_and_process_audio(settings, audio_path=audio_path, title=row["title"])
+
+        raw_segments = result.get("segments", [])
+        formatted_lines: List[str] = []
+        stored_segments: List[Dict[str, Any]] = []
+        for seg in raw_segments:
+            start_s = float(seg.get("start", 0.0))
+            end_s = float(seg.get("end", start_s))
+            text_s = str(seg.get("text", "")).strip()
+            if not text_s:
+                continue
+            mins, secs = divmod(int(start_s), 60)
+            formatted_lines.append(f"[{mins:02d}:{secs:02d}] {text_s}")
+            stored_segments.append({"start": start_s, "end": end_s, "text": text_s, "timestamp": f"{mins:02d}:{secs:02d}"})
+
+        summary_list = result.get("summary") or []
+        summary_md = "\n".join(f"- {s}" for s in summary_list) if isinstance(summary_list, list) else str(summary_list)
+
+        decisions = result.get("decisions") or []
+        raw_actions = result.get("action_items") or []
+        mapped_actions = [
+            {
+                "title": str(a.get("task") or "").strip(),
+                "owner": a.get("person"),
+                "due_date": a.get("deadline"),
+                "priority": _detect_priority(str(a.get("task") or "")),
+                "converted_task_id": None,
+            }
+            for a in raw_actions
+            if str(a.get("task") or "").strip()
+        ]
+
+        now = utc_now_iso()
+        conn.execute(
+            """
+            UPDATE meetings
+            SET duration_seconds = COALESCE(?, duration_seconds),
+                transcript_text = ?,
+                segments_json = ?,
+                summary = ?,
+                decisions_json = ?,
+                action_items_json = ?,
+                status = 'processed',
+                error_message = NULL,
+                updated_at = ?
+            WHERE id = ? AND workspace_id = ?
+            """,
+            (
+                result.get("duration_seconds"),
+                "\n".join(formatted_lines),
+                json.dumps(stored_segments, ensure_ascii=False),
+                summary_md,
+                json.dumps(decisions, ensure_ascii=False),
+                json.dumps(mapped_actions, ensure_ascii=False),
+                now,
+                meeting_id,
+                workspace_id,
+            ),
+        )
+        conn.commit()
+    except Exception as exc:
+        logger.exception("Microservice processing failed for meeting %d: %s", meeting_id, exc)
+        conn.execute(
+            "UPDATE meetings SET status = 'failed', error_message = ?, updated_at = ? WHERE id = ? AND workspace_id = ?",
+            (str(exc)[:1000], utc_now_iso(), meeting_id, workspace_id),
+        )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def get_meeting_status_info(conn: sqlite3.Connection, workspace_id: int, meeting_id: int) -> Dict[str, Any]:
+    row = conn.execute(
+        "SELECT id, status, error_message, duration_seconds FROM meetings WHERE id = ? AND workspace_id = ? LIMIT 1",
+        (meeting_id, workspace_id),
+    ).fetchone()
+    if row is None:
+        raise MeetingServiceError("Meeting not found.", status_code=404)
+    return dict(row)
+
+
+def prepare_audio_retry(conn: sqlite3.Connection, workspace_id: int, meeting_id: int) -> Dict[str, Any]:
+    row = conn.execute(
+        "SELECT id, status, recording_path FROM meetings WHERE id = ? AND workspace_id = ? LIMIT 1",
+        (meeting_id, workspace_id),
+    ).fetchone()
+    if row is None:
+        raise MeetingServiceError("Meeting not found.", status_code=404)
+    if not row["recording_path"]:
+        raise MeetingServiceError("No audio recording attached to retry.", status_code=400)
+    if row["status"] == "transcribing":
+        raise MeetingServiceError("Meeting is already transcribing.", status_code=409)
+
+    conn.execute(
+        "UPDATE meetings SET status = 'transcribing', error_message = NULL, updated_at = ? WHERE id = ? AND workspace_id = ?",
+        (utc_now_iso(), meeting_id, workspace_id),
+    )
+    conn.commit()
+    return {"id": meeting_id, "status": "transcribing", "error_message": None}

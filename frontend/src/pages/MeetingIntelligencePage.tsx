@@ -162,6 +162,23 @@ export function MeetingIntelligencePage({
     [meetings, selectedId],
   );
 
+  // Poll status automatically while selected meeting is transcribing
+  useEffect(() => {
+    if (!selected || selected.status !== 'transcribing') return;
+    const timer = window.setInterval(async () => {
+      try {
+        const st = await ecoApi.meetingStatus(selected.id);
+        if (st.status !== 'transcribing') {
+          window.clearInterval(timer);
+          await load(true);
+        }
+      } catch {
+        // ignore transient polling error
+      }
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [selected?.id, selected?.status]);
+
   const parsedLines = useMemo(
     () => (selected ? parseTranscriptLines(selected.transcript_text) : []),
     [selected],
@@ -173,7 +190,22 @@ export function MeetingIntelligencePage({
     if (!q) return;
     setAsking(true);
     try {
-      // Search across local loaded meetings + universal search fallback
+      try {
+        const ragRes = await ecoApi.askMeetings(q, 5);
+        setAskAnswer({
+          answer: ragRes.answer,
+          sources: ragRes.sources.map((s) => ({
+            meetingId: s.meeting_id,
+            title: s.meeting_title || `Meeting #${s.meeting_id}`,
+            timestamp: formatDuration(s.timestamp),
+            snippet: s.relevant_text,
+          })),
+        });
+        return;
+      } catch {
+        // Fall back to local transcript keyword search if microservice is not configured/offline
+      }
+
       const terms = q.toLowerCase().split(/\s+/).filter((t) => t.length > 2);
       const hits: Array<{ meetingId: number; title: string; timestamp: string; snippet: string; score: number }> = [];
 
@@ -521,8 +553,25 @@ export function MeetingIntelligencePage({
                       <AlertCircle className="h-4 w-4 shrink-0" />
                       {selected.error_message || 'Processing failed.'}
                     </span>
-                    <Button variant="secondary" size="sm" onClick={() => handleAnalyze(selected)} disabled={analyzing}>
-                      <RefreshCw className="h-3.5 w-3.5" /> Retry Analysis
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      onClick={async () => {
+                        if (selected.has_recording) {
+                          try {
+                            await ecoApi.retryMeeting(selected.id);
+                            onToast('info', 'Retrying audio transcription in background...');
+                            await load(true);
+                            return;
+                          } catch {
+                            // fallback to analyzeMeeting if microservice isn't configured
+                          }
+                        }
+                        await handleAnalyze(selected);
+                      }}
+                      disabled={analyzing}
+                    >
+                      <RefreshCw className="h-3.5 w-3.5" /> Retry
                     </Button>
                   </div>
                 )}

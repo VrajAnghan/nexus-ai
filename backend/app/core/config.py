@@ -93,6 +93,10 @@ class Settings(BaseSettings):
     SUPABASE_FILES_BUCKET: str = Field(default="nexus-files")
     SUPABASE_STATE_BUCKET: str = Field(default="nexus-state")
 
+    # Meeting Notes Microservice (faster-whisper + RAG)
+    MEETING_SERVICE_URL: str = Field(default="")
+    MEETING_SERVICE_KEY: str = Field(default="")
+
     def _resolve(self, raw: str | Path) -> Path:
         p = Path(raw)
         return p.resolve() if p.is_absolute() else (BACKEND_DIR / p).resolve()

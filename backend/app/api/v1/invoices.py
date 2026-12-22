@@ -1,5 +1,6 @@
 """Invoice Intelligence v1 API endpoints."""
 
+import asyncio
 import hashlib
 import logging
 from pathlib import Path
@@ -84,8 +85,6 @@ async def process_single_invoice_upload(
     extractor: InvoiceGeminiExtractor,
     auth: AuthContext,
 ) -> UploadProcessResponse:
-    import hashlib
-
     filename = file.filename or "unnamed"
     try:
         content = await file.read()
@@ -263,7 +262,7 @@ async def upload_batch(
         raise HTTPException(status_code=400, detail="No files provided.")
     extractor = InvoiceGeminiExtractor(settings=settings)
     results: List[BatchFileResult] = []
-    for f in files:
+    for idx, f in enumerate(files):
         fname = f.filename or "unnamed"
         try:
             out = await process_single_invoice_upload(
@@ -287,6 +286,8 @@ async def upload_batch(
         except Exception as exc:
             logger.exception("Unexpected error processing invoice '%s'", fname)
             results.append(BatchFileResult(filename=fname, success=False, error=f"Processing error ({type(exc).__name__}): {exc}"))
+        if len(files) > 5 and idx < len(files) - 1:
+            await asyncio.sleep(0.5)
 
     succeeded = sum(1 for r in results if r.success)
     return BatchUploadResponse(

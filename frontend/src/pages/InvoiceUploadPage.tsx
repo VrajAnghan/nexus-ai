@@ -19,6 +19,7 @@ export function InvoiceUploadPage({
   const [dragging, setDragging] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [progress, setProgress] = useState(0);
+  const [batchStatus, setBatchStatus] = useState('');
   const [results, setResults] = useState<BatchUploadResultItem[]>([]);
 
   const addFiles = (incoming: FileList | null) => {
@@ -34,27 +35,63 @@ export function InvoiceUploadPage({
 
   const runUpload = async () => {
     if (files.length === 0) return;
+    const CHUNK_SIZE = 5;
+    const chunks: File[][] = [];
+    for (let i = 0; i < files.length; i += CHUNK_SIZE) {
+      chunks.push(files.slice(i, i + CHUNK_SIZE));
+    }
+
     setUploading(true);
     setProgress(0);
     setResults([]);
+
+    let totalSucceeded = 0;
+    let totalFailed = 0;
+    let totalApproved = 0;
+    let totalNeedsReview = 0;
+    const allResults: BatchUploadResultItem[] = [];
+
     try {
-      const res = await api.uploadInvoicesBatch(files, setProgress);
-      setResults(res.results);
-      if (res.succeeded > 0) {
+      for (let idx = 0; idx < chunks.length; idx++) {
+        const chunk = chunks[idx];
+        setBatchStatus(
+          chunks.length > 1 ? `Batch ${idx + 1}/${chunks.length}` : '',
+        );
+
+        const res = await api.uploadInvoicesBatch(chunk, (chunkPct) => {
+          const overall = Math.round(((idx + chunkPct / 100) / chunks.length) * 100);
+          setProgress(overall);
+        });
+
+        allResults.push(...res.results);
+        setResults([...allResults]);
+        totalSucceeded += res.succeeded;
+        totalFailed += res.failed;
+        totalApproved += res.approved;
+        totalNeedsReview += res.needs_review;
+
+        // Brief pause between batches to respect Gemini API rate limits
+        if (idx < chunks.length - 1) {
+          await new Promise((r) => setTimeout(r, 1500));
+        }
+      }
+
+      if (totalSucceeded > 0) {
         setFiles([]);
         onToast(
-          res.failed > 0 ? 'info' : 'success',
-          `Processed ${res.succeeded}/${res.total_files} invoice(s) — ${res.approved} approved, ${res.needs_review} need review.`,
+          totalFailed > 0 ? 'info' : 'success',
+          `Processed ${totalSucceeded}/${files.length} invoice(s) — ${totalApproved} approved, ${totalNeedsReview} need review.`,
         );
         onUploaded();
       } else {
-        const firstErr = res.results.find((r) => r.error)?.error;
+        const firstErr = allResults.find((r) => r.error)?.error;
         onToast('error', firstErr || 'No invoices were saved. Check extraction results below.');
       }
     } catch (e) {
       onToast('error', e instanceof ApiError ? e.message : 'Batch upload failed');
     } finally {
       setUploading(false);
+      setBatchStatus('');
     }
   };
 
@@ -104,7 +141,9 @@ export function InvoiceUploadPage({
             </span>
             <Button variant="signal" onClick={runUpload} disabled={uploading}>
               {uploading ? <Loader2 className="h-4 w-4 animate-spin" /> : <FileUp className="h-4 w-4" />}
-              {uploading ? `Extracting (${progress}%)…` : `Extract & Validate ${files.length} File(s)`}
+              {uploading
+                ? `${batchStatus ? `${batchStatus} · ` : ''}Extracting (${progress}%)…`
+                : `Extract & Validate ${files.length} File(s)`}
             </Button>
           </div>
           {uploading && (

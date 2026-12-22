@@ -50,34 +50,102 @@ export function InvoiceUploadPage({
     let totalApproved = 0;
     let totalNeedsReview = 0;
     const allResults: BatchUploadResultItem[] = [];
+    const failedFiles: File[] = [];
+
+    const waitWithCountdown = async (seconds: number, label: string) => {
+      for (let s = seconds; s > 0; s--) {
+        setBatchStatus(`${label} (${s}s)`);
+        await new Promise((r) => setTimeout(r, 1000));
+      }
+    };
 
     try {
       for (let idx = 0; idx < chunks.length; idx++) {
-        const chunk = chunks[idx];
-        setBatchStatus(
-          chunks.length > 1 ? `Batch ${idx + 1}/${chunks.length}` : '',
-        );
+        let pendingChunk = chunks[idx];
+        let attempt = 0;
+        const maxChunkRetries = 2;
 
-        const res = await api.uploadInvoicesBatch(chunk, (chunkPct) => {
-          const overall = Math.round(((idx + chunkPct / 100) / chunks.length) * 100);
-          setProgress(overall);
-        });
+        while (pendingChunk.length > 0 && attempt <= maxChunkRetries) {
+          attempt++;
+          setBatchStatus(
+            chunks.length > 1
+              ? `Batch ${idx + 1}/${chunks.length}${attempt > 1 ? ` (retry ${attempt - 1})` : ''}`
+              : '',
+          );
 
-        allResults.push(...res.results);
-        setResults([...allResults]);
-        totalSucceeded += res.succeeded;
-        totalFailed += res.failed;
-        totalApproved += res.approved;
-        totalNeedsReview += res.needs_review;
+          try {
+            const res = await api.uploadInvoicesBatch(pendingChunk, (chunkPct) => {
+              const overall = Math.round(((idx + chunkPct / 100) / chunks.length) * 100);
+              setProgress(overall);
+            });
 
-        // Brief pause between batches to respect Gemini API rate limits
+            const rateLimitedNames = new Set<string>();
+            for (const item of res.results) {
+              const errLower = (item.error || '').toLowerCase();
+              const isRateLimit =
+                !item.success &&
+                (errLower.includes('rate limit') ||
+                  errLower.includes('quota') ||
+                  errLower.includes('429'));
+              if (isRateLimit && attempt <= maxChunkRetries) {
+                rateLimitedNames.add(item.filename);
+              } else {
+                allResults.push(item);
+                if (item.success) {
+                  totalSucceeded++;
+                  if (item.status === 'Approved') totalApproved++;
+                  else totalNeedsReview++;
+                } else {
+                  totalFailed++;
+                  const orig = pendingChunk.find((f) => f.name === item.filename);
+                  if (orig) failedFiles.push(orig);
+                }
+              }
+            }
+
+            setResults([...allResults]);
+
+            if (rateLimitedNames.size > 0) {
+              pendingChunk = pendingChunk.filter((f) => rateLimitedNames.has(f.name));
+              await waitWithCountdown(25, 'Gemini quota cooldown');
+            } else {
+              pendingChunk = [];
+            }
+          } catch (err) {
+            const msg = err instanceof ApiError ? err.message.toLowerCase() : '';
+            const isRetryableHttp =
+              err instanceof ApiError && [429, 502, 503, 504].includes(err.status);
+            if ((isRetryableHttp || msg.includes('rate') || msg.includes('quota')) && attempt <= maxChunkRetries) {
+              await waitWithCountdown(25, 'Rate-limit cooldown');
+            } else {
+              for (const f of pendingChunk) {
+                allResults.push({
+                  filename: f.name,
+                  success: false,
+                  saved: false,
+                  is_duplicate: false,
+                  validation_errors: [],
+                  warnings: [],
+                  error: err instanceof ApiError ? err.message : 'Batch upload failed',
+                });
+                failedFiles.push(f);
+                totalFailed++;
+              }
+              setResults([...allResults]);
+              pendingChunk = [];
+            }
+          }
+        }
+
+        // Stay under Gemini's 10 RPM free-tier limit when uploading > 10 files
         if (idx < chunks.length - 1) {
-          await new Promise((r) => setTimeout(r, 1500));
+          const pauseSeconds = chunks.length > 2 ? 15 : 2;
+          await waitWithCountdown(pauseSeconds, 'Pacing next batch');
         }
       }
 
       if (totalSucceeded > 0) {
-        setFiles([]);
+        setFiles(failedFiles);
         onToast(
           totalFailed > 0 ? 'info' : 'success',
           `Processed ${totalSucceeded}/${files.length} invoice(s) — ${totalApproved} approved, ${totalNeedsReview} need review.`,

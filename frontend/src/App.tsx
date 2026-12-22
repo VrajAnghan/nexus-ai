@@ -5,8 +5,10 @@ import {
   Bell,
   BookOpen,
   Building2,
+  Check,
   CheckSquare,
   ChevronDown,
+  ChevronsUpDown,
   FileBarChart2,
   FileSpreadsheet,
   FileText,
@@ -36,6 +38,8 @@ import {
 } from 'lucide-react';
 import { CitationDrawer } from './components/CitationDrawer';
 import { CommandPalette, type CommandItem } from './components/CommandPalette';
+import { DraggableNavBar, type PrimaryNavItem } from './components/DraggableNavBar';
+import { NexusLogo } from './components/NexusLogo';
 import { DocumentIntelligenceModal } from './components/DocumentIntelligenceModal';
 import { InvoiceDetailModal } from './components/InvoiceDetailModal';
 import { Drawer, Modal, ToastStack, type ToastItem } from './components/ui/Primitives';
@@ -63,6 +67,7 @@ const KnowledgeDashboardPage = lazy(() => import('./pages/KnowledgeDashboardPage
 const MeetingIntelligencePage = lazy(() => import('./pages/MeetingIntelligencePage').then((m) => ({ default: m.MeetingIntelligencePage })));
 const NotificationsPage = lazy(() => import('./pages/NotificationsPage').then((m) => ({ default: m.NotificationsPage })));
 const OverviewPage = lazy(() => import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })));
+const UnifiedAssistantPage = lazy(() => import('./pages/UnifiedAssistantPage').then((m) => ({ default: m.UnifiedAssistantPage })));
 const ReportsPage = lazy(() => import('./pages/ReportsPage').then((m) => ({ default: m.ReportsPage })));
 const RiskMonitoringPage = lazy(() => import('./pages/RiskMonitoringPage').then((m) => ({ default: m.RiskMonitoringPage })));
 const UniversalSearchPage = lazy(() => import('./pages/UniversalSearchPage').then((m) => ({ default: m.UniversalSearchPage })));
@@ -84,21 +89,57 @@ interface NavGroup {
   items: Array<{ id: NavRoute; label: string; icon: React.ComponentType<{ className?: string }> }>;
 }
 
-const PRIMARY_NAV: Array<{ id: NavRoute; label: string; matchRoutes: NavRoute[] }> = [
+const PRIMARY_NAV: PrimaryNavItem[] = [
   { id: 'overview', label: 'Overview', matchRoutes: ['overview'] },
   {
     id: 'invoices',
     label: 'Invoices',
-    matchRoutes: ['invoices', 'invoice-upload', 'invoice-review', 'invoice-dashboard', 'invoice-analytics', 'vendors', 'risks'],
+    matchRoutes: ['invoices', 'invoice-upload', 'invoice-review', 'invoice-dashboard', 'invoice-analytics', 'finance', 'vendors', 'risks', 'invoice-exports'],
+  },
+  { id: 'meetings', label: 'Meetings', matchRoutes: ['meetings'] },
+  {
+    id: 'assistant',
+    label: 'AI Assistant',
+    matchRoutes: ['assistant', 'documents', 'knowledge-dashboard', 'collections', 'ask-knowledge', 'chat-history'],
   },
   {
-    id: 'documents',
-    label: 'Knowledge',
-    matchRoutes: ['documents', 'knowledge-dashboard', 'collections', 'ask-knowledge', 'meetings', 'chat-history'],
+    id: 'workflows',
+    label: 'Operations',
+    matchRoutes: ['workflows', 'emails', 'reports', 'notifications'],
   },
-  { id: 'assistant', label: 'AI Assistant', matchRoutes: ['assistant'] },
-  { id: 'finance', label: 'Analytics', matchRoutes: ['finance', 'reports'] },
-  { id: 'invoice-exports', label: 'Exports', matchRoutes: ['invoice-exports'] },
+];
+
+const SUB_NAV: Array<{
+  matchRoutes: NavRoute[];
+  items: Array<{ id: NavRoute; label: string }>;
+}> = [
+  {
+    matchRoutes: ['invoices', 'invoice-upload', 'invoice-review', 'invoice-dashboard', 'invoice-analytics', 'finance', 'vendors', 'risks', 'invoice-exports'],
+    items: [
+      { id: 'invoices', label: 'All Invoices' },
+      { id: 'invoice-upload', label: 'Upload' },
+      { id: 'finance', label: 'Analytics' },
+      { id: 'vendors', label: 'Vendors' },
+      { id: 'risks', label: 'Risk' },
+      { id: 'invoice-exports', label: 'Exports' },
+    ],
+  },
+  {
+    matchRoutes: ['assistant', 'documents', 'knowledge-dashboard', 'collections', 'ask-knowledge', 'chat-history'],
+    items: [
+      { id: 'assistant', label: 'Chat' },
+      { id: 'documents', label: 'Documents' },
+      { id: 'collections', label: 'Collections' },
+    ],
+  },
+  {
+    matchRoutes: ['workflows', 'emails', 'reports'],
+    items: [
+      { id: 'workflows', label: 'Tasks & Workflows' },
+      { id: 'emails', label: 'Emails' },
+      { id: 'reports', label: 'Reports' },
+    ],
+  },
 ];
 
 const NAV_GROUPS: NavGroup[] = [
@@ -108,7 +149,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'home', label: 'Workspace Home', icon: Home },
       { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-      { id: 'assistant', label: 'Executive Assistant', icon: Sparkles },
+      { id: 'assistant', label: 'AI Assistant & Docs', icon: Sparkles },
       { id: 'search', label: 'Universal Search', icon: Search },
     ],
   },
@@ -118,7 +159,6 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { id: 'invoices', label: 'Invoice Intelligence', icon: Receipt },
       { id: 'invoice-upload', label: 'Upload Invoices', icon: Upload },
-      { id: 'invoice-review', label: 'Review & Approval', icon: CheckSquare },
       { id: 'finance', label: 'Financial Analytics', icon: TrendingUp },
       { id: 'vendors', label: 'Vendors', icon: Building2 },
       { id: 'risks', label: 'Risk Monitoring', icon: ShieldAlert },
@@ -127,14 +167,11 @@ const NAV_GROUPS: NavGroup[] = [
   },
   {
     id: 'knowledge',
-    label: 'Knowledge Intelligence',
+    label: 'Documents & Meetings',
     items: [
-      { id: 'ask-knowledge', label: 'Knowledge Assistant', icon: MessageSquare },
-      { id: 'knowledge-dashboard', label: 'Knowledge Hub', icon: BookOpen },
       { id: 'documents', label: 'Documents', icon: FileText },
       { id: 'collections', label: 'Collections', icon: FolderKanban },
       { id: 'meetings', label: 'Meeting Intelligence', icon: Mic },
-      { id: 'chat-history', label: 'Chat History', icon: History },
     ],
   },
   {
@@ -174,7 +211,7 @@ export default function App() {
   const [route, setRoute] = useState<NavRoute>('home');
   const [unauthView, setUnauthView] = useState<'landing' | 'auth'>('landing');
   const [authInitialMode, setAuthInitialMode] = useState<'login' | 'register'>('login');
-  const [menuDrawerOpen, setMenuDrawerOpen] = useState(false);
+  const [avatarMenuOpen, setAvatarMenuOpen] = useState(false);
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     workspace: true,
     finance: true,
@@ -259,7 +296,7 @@ export default function App() {
 
   const navigate = (r: NavRoute) => {
     setRoute(r);
-    setMenuDrawerOpen(false);
+    setAvatarMenuOpen(false);
     if (r === 'assistant') setActiveConvScope('unified');
     if (r === 'ask-knowledge') setActiveConvScope('knowledge');
     const group = NAV_GROUPS.find((g) => g.items.some((i) => i.id === r));
@@ -307,7 +344,7 @@ export default function App() {
     await api.logout();
     setUser(null);
     setActiveConvId(null);
-    setMenuDrawerOpen(false);
+    setAvatarMenuOpen(false);
     api.authStatus().then(setAuthStatus).catch(() => {});
   };
 
@@ -366,15 +403,15 @@ export default function App() {
   return (
     <div className="flex flex-col h-screen w-full overflow-hidden bg-[var(--bg)] text-[var(--text)]">
       {/* Compact Editorial Top Navigation (Stitch DESIGN.md) */}
-      <header className="sticky top-0 z-30 h-16 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md shrink-0">
-        <div className="max-w-[1360px] mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+      <header className="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--bg)]/90 backdrop-blur-md shrink-0">
+        <div className="max-w-[1360px] mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
           {/* Left: Brand + Workspace Pill */}
           <div className="flex items-center gap-3 min-w-0">
             <button
               onClick={() => navigate('home')}
-              className="flex items-center gap-2.5 cursor-pointer shrink-0 group"
+              className="flex items-center gap-2 cursor-pointer shrink-0 group"
             >
-              <span className="h-2.5 w-2.5 rounded-full bg-[var(--accent)] transition-transform group-hover:scale-110" />
+              <NexusLogo className="h-6 w-6 text-[var(--text)] transition-transform group-hover:scale-105" />
               <span className="font-display font-semibold tracking-tight text-base">NEXUS AI</span>
             </button>
 
@@ -401,75 +438,192 @@ export default function App() {
             </div>
           </div>
 
-          {/* Center: 6 Primary Pill Destinations */}
-          <nav className="hidden lg:flex items-center gap-1 bg-[var(--bg-subtle)] p-1 rounded-full border border-[var(--border)]">
-            {PRIMARY_NAV.map((item) => {
-              const active = item.matchRoutes.includes(route);
-              return (
+          {/* Center: Draggable Sliding Pill Navigation */}
+          <DraggableNavBar items={PRIMARY_NAV} activeRoute={route} onSelect={navigate} />
+
+            {/* Right: Search, Notifications, User Avatar Menu */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                onClick={() => setCmdOpen(true)}
+                className="hidden md:inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              >
+                <Search className="h-3.5 w-3.5" />
+                <span>Search</span>
+                <span className="font-mono-num text-[10px] text-[var(--text-muted)] pl-1">⌘K</span>
+              </button>
+
+              <button
+                onClick={() => navigate('notifications')}
+                aria-label="Notifications"
+                className="relative p-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
+              >
+                <Bell className="h-3.5 w-3.5" />
+                {unreadCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] px-1 rounded-full bg-[var(--signal)] text-white font-mono-num text-[9px] font-semibold flex items-center justify-center">
+                    {unreadCount > 9 ? '9+' : unreadCount}
+                  </span>
+                )}
+              </button>
+
+              {/* VA User Avatar Dropdown */}
+              <div className="relative">
                 <button
-                  key={item.id}
-                  onClick={() => navigate(item.id)}
-                  className={`px-3.5 py-1.5 rounded-full text-[13px] font-medium transition-all duration-150 cursor-pointer ${
-                    active
-                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
-                  }`}
+                  type="button"
+                  onClick={() => setAvatarMenuOpen((v) => !v)}
+                  aria-expanded={avatarMenuOpen}
+                  aria-label="User menu"
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] pl-1 pr-2.5 py-1 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
                 >
-                  {item.label}
+                  <span className="w-6 h-6 rounded-full bg-[var(--accent)] text-[var(--accent-ink)] text-[10px] font-semibold flex items-center justify-center">
+                    {user.full_name
+                      .split(' ')
+                      .map((s) => s[0])
+                      .filter(Boolean)
+                      .slice(0, 2)
+                      .join('')
+                      .toUpperCase() || 'U'}
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5 text-[var(--text-muted)]" />
                 </button>
-              );
-            })}
-          </nav>
 
-          {/* Right: Search, Notifications, Executive AI, Theme, Workspace Menu */}
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              onClick={() => setCmdOpen(true)}
-              className="hidden md:inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5" />
-              <span>Search</span>
-              <span className="font-mono-num text-[10px] text-[var(--text-muted)] pl-1">⌘K</span>
-            </button>
+                {avatarMenuOpen && (
+                  <>
+                    <div
+                      className="fixed inset-0 z-30"
+                      onClick={() => setAvatarMenuOpen(false)}
+                    />
+                    <div className="absolute right-0 top-full mt-2 w-64 z-40 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] shadow-lg p-2 space-y-1">
+                      <div className="px-3 py-2 border-b border-[var(--border)]">
+                        <div className="text-xs font-semibold text-[var(--text)] truncate">
+                          {user.full_name} · <span className="capitalize text-[var(--text-muted)] font-normal">{user.role}</span>
+                        </div>
+                        <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                          {user.workspace_name}
+                        </div>
+                      </div>
 
-            <button
-              onClick={() => navigate('notifications')}
-              aria-label="Notifications"
-              className="relative p-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
-            >
-              <Bell className="h-3.5 w-3.5" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-0.5 -right-0.5 h-4 min-w-[16px] px-1 rounded-full bg-[var(--signal)] text-white font-mono-num text-[9px] font-semibold flex items-center justify-center">
-                  {unreadCount > 9 ? '9+' : unreadCount}
-                </span>
-              )}
-            </button>
+                      {/* Workspace Switcher */}
+                      {user.workspaces.length > 0 && (
+                        <div className="py-1 border-b border-[var(--border)]">
+                          <div className="px-3 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                            Switch Workspace
+                          </div>
+                          {user.workspaces.map((w) => {
+                            const isCurrent = w.id === user.workspace_id;
+                            return (
+                              <button
+                                key={w.id}
+                                type="button"
+                                onClick={() => {
+                                  setAvatarMenuOpen(false);
+                                  if (!isCurrent) switchWs(w.id);
+                                }}
+                                className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
+                              >
+                                <span className="truncate">{w.name}</span>
+                                {isCurrent && <Check className="h-3.5 w-3.5 text-[var(--text)] shrink-0" />}
+                              </button>
+                            );
+                          })}
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setAvatarMenuOpen(false);
+                              handleCreateWorkspace();
+                            }}
+                            className="w-full flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
+                          >
+                            <Plus className="h-3.5 w-3.5" /> New Workspace
+                          </button>
+                        </div>
+                      )}
 
-            <button
-              onClick={() => setDrawerAssistant(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[var(--signal)]" />
-              <span>Executive AI</span>
-            </button>
+                      <div className="py-1">
+                        {[
+                          { id: 'members' as NavRoute, label: 'Team Management', icon: Users },
+                          { id: 'integrations' as NavRoute, label: 'Integrations', icon: Plug },
+                          { id: 'activity' as NavRoute, label: 'Audit Logs', icon: Activity },
+                          { id: 'settings' as NavRoute, label: 'Settings', icon: Settings },
+                        ].map((item) => {
+                          const Icon = item.icon;
+                          return (
+                            <button
+                              key={item.id}
+                              type="button"
+                              onClick={() => {
+                                setAvatarMenuOpen(false);
+                                navigate(item.id);
+                              }}
+                              className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
+                            >
+                              <Icon className="h-3.5 w-3.5 text-[var(--text-muted)]" />
+                              <span>{item.label}</span>
+                            </button>
+                          );
+                        })}
 
-            <button
-              onClick={() => setDark((d) => !d)}
-              aria-label="Toggle theme"
-              className="p-2 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
-            >
-              {dark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
-            </button>
+                        {/* Dark/Light Mode Toggle below Settings */}
+                        <button
+                          type="button"
+                          onClick={() => setDark((d) => !d)}
+                          className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-2.5">
+                            {dark ? <Sun className="h-3.5 w-3.5 text-[var(--text-muted)]" /> : <Moon className="h-3.5 w-3.5 text-[var(--text-muted)]" />}
+                            <span>{dark ? 'Light Mode' : 'Dark Mode'}</span>
+                          </span>
+                          <span className="text-[10px] text-[var(--text-muted)]">{dark ? 'On' : 'Off'}</span>
+                        </button>
+                      </div>
 
-            <button
-              onClick={() => setMenuDrawerOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
-            >
-              <Menu className="h-3.5 w-3.5" />
-              <span>Menu</span>
-            </button>
+                      <div className="pt-1 border-t border-[var(--border)]">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAvatarMenuOpen(false);
+                            handleLogout();
+                          }}
+                          className="w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-xs text-[var(--rose)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                        >
+                          <LogOut className="h-3.5 w-3.5" />
+                          <span>Sign out</span>
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
           </div>
-        </div>
+
+          {/* Contextual Sub-Tab Bar */}
+          {(() => {
+            const activeSub = SUB_NAV.find((s) => s.matchRoutes.includes(route));
+            if (!activeSub) return null;
+            return (
+              <div className="border-t border-[var(--border)] bg-[var(--surface)]/70">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-6 flex items-center gap-6 overflow-x-auto">
+                  {activeSub.items.map((sub) => {
+                    const isSubActive = route === sub.id;
+                    return (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => navigate(sub.id)}
+                        className={`py-2.5 text-xs font-medium border-b-2 whitespace-nowrap transition-colors cursor-pointer ${
+                          isSubActive
+                            ? 'border-[var(--accent)] text-[var(--text)]'
+                            : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text)]'
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
       </header>
 
       {/* Main Content */}
@@ -510,16 +664,22 @@ export default function App() {
                 onNavigate={navigate}
                 onSelectInvoice={setSelectedInvoiceId}
                 onOpenAssistant={() => navigate('assistant')}
+                onResumeChat={(convId) => {
+                  setActiveConvId(convId);
+                  navigate('assistant');
+                }}
               />
             )}
             {route === 'assistant' && (
-              <AssistantPanel
+              <UnifiedAssistantPage
                 conversationId={activeConvId}
                 initialScope={activeConvScope}
                 collections={collections}
                 onConversationChange={(id) => setActiveConvId(id)}
                 onSelectCitation={setSelectedCitation}
                 onSelectInvoice={setSelectedInvoiceId}
+                onNavigate={navigate}
+                onDocumentsUploaded={() => setRefreshKey((k) => k + 1)}
                 onToast={toast}
               />
             )}
@@ -595,28 +755,20 @@ export default function App() {
               />
             )}
             {route === 'collections' && <CollectionsPage userRole={user.role} onToast={toast} />}
-            {route === 'ask-knowledge' && (
-              <AssistantPanel
+            {(route === 'ask-knowledge' || route === 'chat-history') && (
+              <UnifiedAssistantPage
                 conversationId={activeConvId}
-                initialScope="knowledge"
+                initialScope={route === 'ask-knowledge' ? 'knowledge' : activeConvScope}
                 collections={collections}
                 onConversationChange={(id) => setActiveConvId(id)}
                 onSelectCitation={setSelectedCitation}
                 onSelectInvoice={setSelectedInvoiceId}
+                onNavigate={navigate}
+                onDocumentsUploaded={() => setRefreshKey((k) => k + 1)}
                 onToast={toast}
               />
             )}
             {route === 'meetings' && <MeetingIntelligencePage userRole={user.role} onToast={toast} />}
-            {route === 'chat-history' && (
-              <ChatHistoryPage
-                onResumeConversation={(id, sc) => {
-                  setActiveConvId(id);
-                  setActiveConvScope(sc);
-                  navigate(sc === 'knowledge' ? 'ask-knowledge' : 'assistant');
-                }}
-                onToast={toast}
-              />
-            )}
             {route === 'workflows' && <WorkflowsPage userRole={user.role} onToast={toast} />}
             {route === 'emails' && (
               <EmailIntelligencePage
@@ -643,104 +795,6 @@ export default function App() {
           </motion.div>
         </AnimatePresence>
       </main>
-
-      {/* Slide-Over Workspace Menu Drawer (All 5 Modules & 22+ Routes) */}
-      <Drawer
-        open={menuDrawerOpen}
-        onClose={() => setMenuDrawerOpen(false)}
-        title="Workspace Menu"
-        subtitle={`${user.workspace_name} · ${user.full_name} (${user.role})`}
-        widthClass="max-w-sm"
-      >
-        <div className="flex flex-col h-[calc(100vh-88px)] justify-between">
-          <div className="overflow-y-auto space-y-4 pr-1">
-            {/* Quick Mobile Workspace Switcher */}
-            <div className="sm:hidden pb-3 border-b border-[var(--border)] flex items-center gap-2">
-              <select
-                value={user.workspace_id}
-                onChange={(e) => switchWs(Number(e.target.value))}
-                className="flex-1 rounded-md bg-[var(--bg)] border border-[var(--border)] px-3 py-1.5 text-xs font-medium"
-              >
-                {user.workspaces.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.name}
-                  </option>
-                ))}
-              </select>
-              <button
-                onClick={handleCreateWorkspace}
-                className="p-1.5 rounded-md border border-[var(--border)] text-[var(--text-muted)]"
-                title="Create workspace"
-              >
-                <Plus className="h-3.5 w-3.5" />
-              </button>
-            </div>
-
-            {NAV_GROUPS.map((group) => {
-              const visibleItems = group.items.filter((i) => !hiddenModules.includes(i.id));
-              if (visibleItems.length === 0) return null;
-              const isExpanded = expandedGroups[group.id] !== false;
-              return (
-                <div key={group.id}>
-                  <button
-                    onClick={() => setExpandedGroups((prev) => ({ ...prev, [group.id]: !isExpanded }))}
-                    className="w-full flex items-center justify-between px-2 py-1.5 text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer"
-                  >
-                    <span>{group.label}</span>
-                    <ChevronDown className={`h-3.5 w-3.5 transition-transform ${isExpanded ? '' : '-rotate-90'}`} />
-                  </button>
-                  {isExpanded && (
-                    <div className="mt-1 space-y-0.5">
-                      {visibleItems.map((item) => {
-                        const Icon = item.icon;
-                        const active = route === item.id;
-                        return (
-                          <button
-                            key={item.id}
-                            onClick={() => navigate(item.id)}
-                            className={`w-full flex items-center gap-2.5 px-3 py-2 rounded-md text-[13px] transition-colors cursor-pointer ${
-                              active
-                                ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-medium'
-                                : 'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--bg-subtle)]'
-                            }`}
-                          >
-                            <Icon className="h-4 w-4 shrink-0" />
-                            <span className="truncate">{item.label}</span>
-                            {item.id === 'notifications' && unreadCount > 0 && (
-                              <span className="ml-auto rounded-full bg-[var(--signal)] text-white font-mono-num text-[10px] px-1.5 py-0.5 font-semibold">
-                                {unreadCount > 99 ? '99+' : unreadCount}
-                              </span>
-                            )}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Drawer Footer */}
-          <div className="pt-4 mt-4 border-t border-[var(--border)] flex items-center justify-between gap-2">
-            <button
-              onClick={() => {
-                setMenuDrawerOpen(false);
-                setShowCustomize(true);
-              }}
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] cursor-pointer"
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" /> Customize menu
-            </button>
-            <button
-              onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 text-xs text-[var(--rose)] hover:opacity-80 cursor-pointer"
-            >
-              <LogOut className="h-3.5 w-3.5" /> Sign out
-            </button>
-          </div>
-        </div>
-      </Drawer>
 
       {/* Persistent Global Executive AI Drawer */}
       <Drawer

@@ -177,6 +177,21 @@ def _extract_date_from_line(text: str) -> Optional[str]:
             return datetime(y, mo, d).strftime("%Y-%m-%d")
         except ValueError:
             pass
+    # Natural-language deadlines (e.g. "by Wednesday 6:00 p.m.", "by Friday", "tomorrow", "by 22 December")
+    nl_match = re.search(
+        r"\b(?:by|before|on|until|due(?:\s+by|\s+on)?)\s+"
+        r"((?:today|tomorrow|eod|end\s+of\s+day|next\s+\w+|"
+        r"(?:mon|tues|wednes|thurs|fri|satur|sun)day|"
+        r"\d{1,2}\s+(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*)"
+        r"(?:\s+(?:at\s+)?\d{1,2}(?::\d{2})?\s*(?:a\.?m\.?|p\.?m\.?|am|pm)?)?)",
+        text,
+        re.IGNORECASE,
+    )
+    if nl_match:
+        return nl_match.group(1).strip().rstrip(".,;")
+    standalone = re.search(r"\b(today|tomorrow|eod)\b", text, re.IGNORECASE)
+    if standalone:
+        return standalone.group(1)
     return None
 
 
@@ -553,7 +568,7 @@ def analyze_meeting(
     prompt = (
         "Analyze this meeting transcript and return ONLY valid JSON with keys:\n"
         '{"summary": string, "participants": [string], "decisions": [string], '
-        '"action_items": [{"title": string, "owner": string|null, "due_date": "YYYY-MM-DD"|null, '
+        '"action_items": [{"title": string, "owner": string|null, "due_date": string|null, '
         '"priority": "low"|"medium"|"high"|"critical"}], '
         '"segments": [{"speaker": string, "text": string, "timestamp": string|null}]}.\n'
         "Ground every decision, owner, date, and action item strictly in the transcript. Do NOT invent items.\n\n"
@@ -595,7 +610,7 @@ def analyze_meeting(
                 prio = str(raw_item.get("priority") or "medium").strip().lower()
                 if prio not in VALID_PRIORITIES:
                     prio = "medium"
-                due = str(raw_item.get("due_date") or "").strip() or None
+                due = str(raw_item.get("due_date") or "").strip() or _extract_date_from_line(title)
                 if due and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", due):
                     due = _extract_date_from_line(due)
                 parsed_actions.append(

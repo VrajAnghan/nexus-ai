@@ -241,7 +241,7 @@ export function NotificationsPage({
               key={t.key}
               type="button"
               onClick={() => setTab(t.key)}
-              className={`relative pb-3.5 text-xs font-mono-num uppercase tracking-[0.16em] transition-colors cursor-pointer ${
+              className={`relative pb-3.5 text-sm font-medium transition-colors cursor-pointer ${
                 active ? 'text-[var(--text)]' : 'text-[var(--text-muted)] hover:text-[var(--text-secondary)]'
               }`}
             >
@@ -277,7 +277,7 @@ export function NotificationsPage({
                     key={cat}
                     type="button"
                     onClick={() => setCategory(cat)}
-                    className={`px-3 py-1.5 font-mono-num text-[11px] uppercase tracking-wider border transition-colors cursor-pointer ${
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium capitalize border transition-colors cursor-pointer ${
                       active
                         ? 'border-[var(--signal)] text-[var(--signal)]'
                         : 'border-[var(--border)] text-[var(--text-muted)] hover:text-[var(--text)] hover:border-[var(--border-strong)]'
@@ -289,7 +289,7 @@ export function NotificationsPage({
                 );
               })}
             </div>
-            <label className="inline-flex items-center gap-2.5 text-xs font-mono-num uppercase tracking-wider text-[var(--text-secondary)] cursor-pointer shrink-0">
+            <label className="inline-flex items-center gap-2.5 text-xs font-medium text-[var(--text-secondary)] cursor-pointer shrink-0">
               <Toggle
                 checked={unreadOnly}
                 onChange={setUnreadOnly}
@@ -331,11 +331,11 @@ export function NotificationsPage({
                       </div>
                       <div className="min-w-0 space-y-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono-num text-[10px] uppercase tracking-wider px-2 py-0.5 border border-[var(--border-strong)] text-[var(--text-secondary)]">
+                          <span className="rounded-full text-[11px] font-medium capitalize px-2.5 py-0.5 border border-[var(--border-strong)] text-[var(--text-secondary)]">
                             {n.category}
                           </span>
                           <span
-                            className="font-mono-num text-[10px] uppercase tracking-wider px-2 py-0.5"
+                            className="rounded-full text-[11px] font-medium capitalize px-2.5 py-0.5"
                             style={{ backgroundColor: sev.bg, color: sev.fg }}
                           >
                             {n.severity}
@@ -394,7 +394,7 @@ export function NotificationsPage({
             <div className="overflow-x-auto border-b border-[var(--border)]">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--border-strong)] font-mono-num text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--border-strong)] text-xs font-semibold text-[var(--text-muted)]">
                     <th className="py-3 pr-4">Category</th>
                     <th className="py-3 px-4 text-center">In-App</th>
                     <th className="py-3 px-4 text-center">Email</th>
@@ -407,7 +407,7 @@ export function NotificationsPage({
                     return (
                       <tr key={p.category} className="hover:bg-[var(--surface-elevated)] transition-colors">
                         <td className="py-4 pr-4">
-                          <span className="font-mono-num text-xs uppercase tracking-wider text-[var(--text)]">
+                          <span className="text-sm font-medium capitalize text-[var(--text)]">
                             {p.category}
                           </span>
                         </td>
@@ -432,7 +432,7 @@ export function NotificationsPage({
                             value={p.min_severity}
                             disabled={busy}
                             onChange={(e) => void updatePref({ ...p, min_severity: e.target.value })}
-                            className="bg-[var(--bg)] border border-[var(--border-strong)] px-2.5 py-1.5 text-xs font-mono-num uppercase tracking-wider"
+                            className="rounded-lg bg-[var(--bg)] border border-[var(--border-strong)] px-3 py-1.5 text-xs font-medium capitalize"
                           >
                             {SEVERITIES.map((s) => (
                               <option key={s} value={s}>
@@ -475,7 +475,7 @@ export function NotificationsPage({
             <div className="overflow-x-auto border-b border-[var(--border)]">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-[var(--border-strong)] font-mono-num text-[10px] uppercase tracking-[0.16em] text-[var(--text-muted)]">
+                  <tr className="border-b border-[var(--border-strong)] text-xs font-semibold text-[var(--text-muted)]">
                     <th className="py-3 pr-4">Rule</th>
                     <th className="py-3 px-4">Event Trigger</th>
                     <th className="py-3 px-4">Category</th>
@@ -490,19 +490,19 @@ export function NotificationsPage({
                     return (
                       <tr key={r.id} className="hover:bg-[var(--surface-elevated)] transition-colors">
                         <td className="py-4 pr-4 font-medium text-[var(--text)]">{r.name}</td>
-                        <td className="py-4 px-4 font-mono-num text-xs text-[var(--signal)]">{r.event_type}</td>
-                        <td className="py-4 px-4 font-mono-num text-xs uppercase tracking-wider text-[var(--text-secondary)]">
+                        <td className="py-4 px-4 text-xs font-medium text-[var(--signal)]">{r.event_type}</td>
+                        <td className="py-4 px-4 text-xs font-medium capitalize text-[var(--text-secondary)]">
                           {r.category}
                         </td>
                         <td className="py-4 px-4">
                           <span
-                            className="inline-flex px-2 py-0.5 font-mono-num text-[10px] uppercase tracking-wider"
+                            className="inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-medium capitalize"
                             style={{ backgroundColor: sev.bg, color: sev.fg }}
                           >
                             {r.severity}
                           </span>
                         </td>
-                        <td className="py-4 px-4 font-mono-num text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                        <td className="py-4 px-4 text-xs font-medium capitalize text-[var(--text-muted)]">
                           {r.target_role}
                         </td>
                         <td className="py-4 pl-4 text-right">

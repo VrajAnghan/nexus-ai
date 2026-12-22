@@ -249,19 +249,21 @@ export function AssistantPanel({
   };
 
   return (
-    <div className="flex h-full flex-col min-h-0">
+    <div className="flex h-full flex-col min-h-0 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] overflow-hidden">
       {/* Scope Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-2.5 bg-[var(--surface)]">
-        <div className="flex items-center gap-1 border border-[var(--border)] p-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] px-4 py-3 bg-[var(--surface)]">
+        <div className="flex items-center gap-1 rounded-full bg-[var(--bg-subtle)] border border-[var(--border)] p-1">
           {(['unified', 'invoice', 'knowledge'] as ChatScope[]).map((s) => (
             <button
               key={s}
               onClick={() => setScope(s)}
-              className={`px-2.5 py-1 font-mono-num text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
-                scope === s ? 'bg-[var(--accent)] text-[var(--accent-ink)]' : 'text-[var(--text-muted)] hover:text-[var(--text)]'
+              className={`px-3.5 py-1 rounded-full text-xs font-medium capitalize cursor-pointer transition-all ${
+                scope === s
+                  ? 'bg-[var(--accent)] text-[var(--accent-ink)] shadow-sm'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text)]'
               }`}
             >
-              {s}
+              {s === 'unified' ? 'All' : s === 'invoice' ? 'Invoices' : 'Documents'}
             </button>
           ))}
         </div>
@@ -274,7 +276,7 @@ export function AssistantPanel({
             setFollowups([]);
             onConversationChange?.(null);
           }}
-          className="inline-flex items-center gap-1.5 font-mono-num text-[10px] uppercase tracking-wider text-[var(--text-secondary)] hover:text-[var(--signal)] cursor-pointer"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)] hover:border-[var(--border-strong)] transition-colors cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" /> New Thread
         </button>
@@ -282,19 +284,19 @@ export function AssistantPanel({
 
       {/* Collection Scope Chips */}
       {scope !== 'invoice' && collections.length > 0 && (
-        <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[var(--border)] px-4 py-2 text-[11px]">
-          <Layers className="h-3 w-3 text-[var(--text-muted)] shrink-0 mr-1" />
-          <span className="font-mono-num text-[10px] uppercase tracking-wider text-[var(--text-muted)] shrink-0">Scope:</span>
+        <div className="flex items-center gap-2 overflow-x-auto border-b border-[var(--border)] px-4 py-2.5 text-xs bg-[var(--surface)]/50">
+          <Layers className="h-3.5 w-3.5 text-[var(--text-muted)] shrink-0" />
+          <span className="text-xs font-medium text-[var(--text-muted)] shrink-0">Scope:</span>
           {collections.map((c) => {
             const active = selectedCols.includes(c.id);
             return (
               <button
                 key={c.id}
                 onClick={() => toggleCol(c.id)}
-                className={`px-2 py-0.5 border font-mono-num text-[10px] shrink-0 cursor-pointer transition-colors ${
+                className={`px-3 py-1 rounded-full border text-xs font-medium shrink-0 cursor-pointer transition-colors ${
                   active
-                    ? 'border-[var(--signal)] bg-[var(--signal-soft)] text-[var(--signal)]'
-                    : 'border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
+                    ? 'border-[#4338CA]/30 bg-[#4338CA]/10 text-[#4338CA]'
+                    : 'border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--text-secondary)] hover:border-[var(--border-strong)]'
                 }`}
               >
                 {c.name}
@@ -302,8 +304,8 @@ export function AssistantPanel({
             );
           })}
           {selectedCols.length > 0 && (
-            <button onClick={() => setSelectedCols([])} className="text-[10px] text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer ml-1">
-              <X className="h-3 w-3" />
+            <button onClick={() => setSelectedCols([])} className="text-xs text-[var(--text-muted)] hover:text-[var(--text)] cursor-pointer ml-1">
+              <X className="h-3.5 w-3.5" />
             </button>
           )}
         </div>
@@ -313,8 +315,8 @@ export function AssistantPanel({
       <div ref={scrollRef} className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 space-y-6">
         {messages.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-center max-w-lg mx-auto py-8">
-            <div className="h-11 w-11 border border-[var(--signal)]/50 bg-[var(--signal-soft)] flex items-center justify-center mb-4">
-              <Sparkles className="h-5 w-5 text-[var(--signal)]" />
+            <div className="h-11 w-11 rounded-xl border border-[#4338CA]/25 bg-[#4338CA]/10 flex items-center justify-center mb-4">
+              <Sparkles className="h-5 w-5 text-[#4338CA]" />
             </div>
             <h3 className="font-display text-2xl font-semibold tracking-tight">
               {scope === 'knowledge' ? 'Ask your Knowledge Base' : scope === 'invoice' ? 'Invoice Intelligence AI' : 'Unified NEXUS Assistant'}
@@ -322,12 +324,12 @@ export function AssistantPanel({
             <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed">
               Every financial total is calculated deterministically from SQLite. Every document answer cites exact retrieved passages. Sensitive actions always ask for confirmation first.
             </p>
-            <div className={`mt-7 grid gap-2 w-full ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
+            <div className={`mt-7 grid gap-2.5 w-full ${compact ? 'grid-cols-1' : 'sm:grid-cols-2'}`}>
               {SUGGESTED_STARTERS[scope].map((s) => (
                 <button
                   key={s}
                   onClick={() => sendMessage(s)}
-                  className="text-left border border-[var(--border)] hover:border-[var(--signal)] bg-[var(--surface)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
+                  className="text-left rounded-lg border border-[var(--border)] hover:border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text)] transition-colors cursor-pointer"
                 >
                   {s}
                 </button>
@@ -425,7 +427,7 @@ export function AssistantPanel({
 
         {/* Active tool telemetry */}
         {busy && (
-          <div className="flex items-center gap-2.5 font-mono-num text-xs text-[var(--signal)]">
+          <div className="flex items-center gap-2.5 text-xs font-medium text-[#4338CA]">
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
             <span>{activeTool || 'Thinking…'}</span>
           </div>
@@ -433,8 +435,8 @@ export function AssistantPanel({
 
         {/* Interactive Confirmation Card */}
         {pendingConf && (
-          <div className="max-w-xl border border-[var(--amber)] bg-[var(--amber-soft)] p-4 space-y-3">
-            <div className="flex items-center gap-2 font-mono-num text-[11px] uppercase tracking-wider text-[var(--amber)]">
+          <div className="max-w-xl rounded-xl border border-[var(--amber)]/40 bg-[var(--amber-soft)] p-4 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-semibold text-[var(--amber)]">
               <ShieldAlert className="h-4 w-4" /> Confirmation Required
             </div>
             <p className="text-sm text-[var(--text)]">
@@ -476,7 +478,7 @@ export function AssistantPanel({
         }}
         className="border-t border-[var(--border)] p-3 sm:p-4 bg-[var(--surface)]"
       >
-        <div className="flex items-end gap-2 border border-[var(--border-strong)] bg-[var(--bg)] px-3 py-2 focus-within:border-[var(--signal)]">
+        <div className="flex items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-elevated)] px-3.5 py-2 shadow-sm focus-within:border-[var(--border-strong)]">
           <textarea
             rows={1}
             value={input}
@@ -494,9 +496,9 @@ export function AssistantPanel({
                 ? 'Query spending, GST totals, or review pending invoices…'
                 : 'Ask across invoices & knowledge documents…'
             }
-            className="flex-1 resize-none bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] focus:outline-none max-h-32 py-1"
+            className="flex-1 resize-none border-0 bg-transparent text-sm text-[var(--text)] placeholder:text-[var(--text-muted)] outline-none ring-0 focus:outline-none focus:ring-0 focus:border-0 max-h-32 py-1"
           />
-          <Button type="submit" variant="signal" size="sm" disabled={busy || !input.trim()}>
+          <Button type="submit" variant="primary" size="sm" disabled={busy || !input.trim()} className="rounded-lg">
             <Send className="h-3.5 w-3.5" />
           </Button>
         </div>

@@ -26,7 +26,7 @@ import { Button, SkeletonRows, StatusPill } from '../components/ui/Primitives';
 import { api } from '../lib/api';
 import { ecoApi } from '../lib/ecosystemApi';
 import { formatCompactMoney, formatMoney, formatRelativeTime } from '../lib/format';
-import type { NavRoute, OverviewData } from '../types';
+import type { ConversationSummary, NavRoute, OverviewData } from '../types';
 
 export function OverviewPage({
   dark,
@@ -35,6 +35,7 @@ export function OverviewPage({
   onNavigate,
   onSelectInvoice,
   onOpenAssistant,
+  onResumeChat,
 }: {
   dark: boolean;
   workspaceName: string;
@@ -42,8 +43,10 @@ export function OverviewPage({
   onNavigate: (r: NavRoute) => void;
   onSelectInvoice: (id: number) => void;
   onOpenAssistant: () => void;
+  onResumeChat?: (convId: string) => void;
 }) {
   const [data, setData] = useState<OverviewData | null>(null);
+  const [recentChats, setRecentChats] = useState<ConversationSummary[]>([]);
   const [pulse, setPulse] = useState<{
     vendors: number;
     openRisks: number;
@@ -56,13 +59,15 @@ export function OverviewPage({
   useEffect(() => {
     Promise.all([
       api.overview(),
+      api.conversations().catch(() => []),
       ecoApi.vendors().catch(() => []),
       ecoApi.riskAlerts({ status: 'open' }).catch(() => ({ items: [], counts: {} })),
       ecoApi.tasks().catch(() => []),
       ecoApi.emails({ status: 'needs_reply' }).catch(() => []),
       ecoApi.meetings().catch(() => []),
     ])
-      .then(([ov, vendors, risks, tasks, emails, meetings]) => {
+      .then(([ov, convs, vendors, risks, tasks, emails, meetings]) => {
+        setRecentChats(convs.slice(0, 4));
         setData(ov);
         setPulse({
           vendors: vendors.length,
@@ -444,14 +449,50 @@ export function OverviewPage({
                   data.recent_activity.slice(0, 5).map((ev) => (
                     <div key={ev.id} className="py-2.5 first:pt-0 last:pb-0">
                       <div className="text-xs text-[var(--text)] leading-snug">{ev.summary}</div>
-                      <div className="mt-1 font-mono-num text-[10px] text-[var(--text-muted)]">
-                        {ev.module} · {ev.user_name || 'System'} · {formatRelativeTime(ev.created_at)}
+                      <div className="mt-1 text-[11px] text-[var(--text-muted)] tabular-nums">
+                        <span className="capitalize">{ev.module}</span> · {ev.user_name || 'System'} · {formatRelativeTime(ev.created_at)}
                       </div>
                     </div>
                   ))
                 )}
               </div>
             </div>
+
+            {recentChats.length > 0 && (
+              <div className="pt-4 border-t border-[var(--border)]">
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="font-display text-sm font-semibold flex items-center gap-2">
+                    <MessageSquare className="h-3.5 w-3.5 text-[#4338CA]" /> Recent AI chats
+                  </h2>
+                  <button
+                    onClick={() => onNavigate('assistant')}
+                    className="text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text)] cursor-pointer"
+                  >
+                    Open AI
+                  </button>
+                </div>
+                <div className="divide-y divide-[var(--border)]">
+                  {recentChats.map((chat) => (
+                    <button
+                      key={chat.conversation_id}
+                      type="button"
+                      onClick={() => {
+                        if (onResumeChat) onResumeChat(chat.conversation_id);
+                        else onNavigate('assistant');
+                      }}
+                      className="w-full py-2 first:pt-0 last:pb-0 flex items-center justify-between gap-3 text-left hover:opacity-80 cursor-pointer"
+                    >
+                      <span className="text-xs font-medium text-[var(--text)] truncate">
+                        {chat.title || 'Untitled chat'}
+                      </span>
+                      <span className="font-mono-num text-[10px] text-[var(--text-muted)] shrink-0">
+                        {formatRelativeTime(chat.updated_at)}
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {data.recent_documents.length > 0 && (
               <div className="pt-4 border-t border-[var(--border)]">

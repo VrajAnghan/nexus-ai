@@ -163,7 +163,7 @@ export const ecoApi = {
     return Array.isArray(r) ? r : r.preferences || [];
   },
   updateNotificationPreference: async (payload: NotificationPreference) => {
-    const r = await req<NotificationPreference | { preferences: NotificationPreference[] }>('/api/v1/notifications/preferences', { method: 'PUT', body: JSON.stringify(payload) });
+    const r = await req<NotificationPreference | { preferences: NotificationPreference[] }>('/api/v1/notifications/preferences', { method: 'PUT', body: JSON.stringify({ preferences: [payload] }) });
     if (Array.isArray((r as { preferences?: NotificationPreference[] }).preferences)) {
       return (r as { preferences: NotificationPreference[] }).preferences.find((p) => p.category === payload.category) || payload;
     }
